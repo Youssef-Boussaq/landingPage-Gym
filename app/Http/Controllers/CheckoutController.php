@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use App\Http\Requests\CheckoutRequest;
 use App\Models\Order;
 use App\Services\Checkout\CheckoutService;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
@@ -14,6 +16,8 @@ use App\Models\Product;
 
 class CheckoutController extends Controller
 {
+    use AuthorizesRequests;
+
     public function __construct(
         private CheckoutService $checkoutService
     ) {}
@@ -156,6 +160,25 @@ public function index(Request $request)
         // est appelé après redirect externe).
         session()->put('last_checkout_mode', $checkoutMode);
 
+        // ── Snapshot du panier AVANT nettoyage (Stripe uniquement) ───────────
+        // Si le client annule sur la page Stripe, on peut restaurer son panier.
+        // Pour Cash, le paiement est immédiat et le snapshot est inutile.
+        if ($result['type'] === 'stripe') {
+            if ($checkoutMode === 'buy_now') {
+                session()->put('stripe_cart_snapshot', [
+                    'mode'     => 'buy_now',
+                    'order_id' => $result['order']->id,
+                    'buy_now'  => session('buy_now'),
+                ]);
+            } else {
+                session()->put('stripe_cart_snapshot', [
+                    'mode'     => 'cart',
+                    'order_id' => $result['order']->id,
+                    'cart'     => session('cart'),
+                ]);
+            }
+        }
+
         if ($checkoutMode === 'buy_now') {
             Log::info('[CHECKOUT] buy_now: forgetting buy_now session, cart untouched', [
                 'cart' => session('cart'),
@@ -185,18 +208,7 @@ public function index(Request $request)
     |--------------------------------------------------------------------------
     */
 
-    if (auth()->check()) {
-        if ($order->user_id !== auth()->id()) {
-            abort(403);
-        }
-    } else {
-        if (
-            !$order->guest_token ||
-            $request->cookie('guest_token') !== $order->guest_token
-        ) {
-            abort(403);
-        }
-    }
+    $this->authorize('view', $order);
 
     /*
     |--------------------------------------------------------------------------
@@ -230,6 +242,9 @@ public function index(Request $request)
 
     $lastCheckoutMode = session()->pull('last_checkout_mode', 'cart');
 
+    // ── Clear any pending cart snapshot — payment succeeded ──────────────
+    session()->forget('stripe_cart_snapshot');
+
     Log::info('[CHECKOUT] success() session cleanup', [
         'order_id'          => $order->id,
         'last_checkout_mode'=> $lastCheckoutMode,
@@ -260,18 +275,7 @@ public function index(Request $request)
         |--------------------------------------------------------------------------
         */
 
-        if (auth()->check()) {
-            if ($order->user_id !== auth()->id()) {
-                abort(403);
-            }
-        } else {
-            if (
-                !$order->guest_token ||
-                request()->cookie('guest_token') !== $order->guest_token
-            ) {
-                abort(403);
-            }
-        }
+        $this->authorize('view', $order);
 
         /*
         |--------------------------------------------------------------------------
@@ -307,18 +311,7 @@ public function index(Request $request)
     |--------------------------------------------------------------------------
     */
 
-    if (auth()->check()) {
-        if ($order->user_id !== auth()->id()) {
-            abort(403);
-        }
-    } else {
-        if (
-            !$order->guest_token ||
-            $request->cookie('guest_token') !== $order->guest_token
-        ) {
-            abort(403);
-        }
-    }
+    $this->authorize('view', $order);
 
     return response()->json([
         'paid' => $order->status === OrderStatus::PAID,
@@ -326,6 +319,53 @@ public function index(Request $request)
         'payment_status' => $order->payment_status->value,
     ]);
 }
+
+    /**
+     * Handle customer return when cancelling a Stripe checkout session.
+     * Restores the cart/buy_now snapshot saved before the Stripe redirect,
+     * so the customer's cart is not lost on cancellation.
+     */
+    public function cancel(Request $request, Order $order)
+    {
+        $this->authorize('view', $order);
+
+        if (
+            $order->payment_status === PaymentStatus::PAID
+            || $order->status === OrderStatus::PAID
+        ) {
+            return redirect()->route('checkout.success', $order);
+        }
+
+        // ── Restore cart snapshot if it matches this order ───────────────────
+        $snapshot = session('stripe_cart_snapshot');
+        $cartRestored = false;
+
+        if (
+            is_array($snapshot)
+            && ($snapshot['order_id'] ?? null) === $order->id
+        ) {
+            if (($snapshot['mode'] ?? null) === 'buy_now') {
+                session()->put('buy_now', $snapshot['buy_now'] ?? []);
+            } else {
+                session()->put('cart', $snapshot['cart'] ?? []);
+            }
+            session()->forget('stripe_cart_snapshot');
+            $cartRestored = true;
+
+            Log::info('[CHECKOUT] cancel(): cart snapshot restored', [
+                'order_id' => $order->id,
+                'mode'     => $snapshot['mode'],
+            ]);
+        }
+
+        $message = $cartRestored
+            ? 'Le paiement a été annulé. Votre panier a été restauré.'
+            : 'Le paiement a été annulé.';
+
+        return redirect()
+            ->route('store.index')
+            ->with('error', $message);
+    }
 
 
 public function buyNow(Request $request)

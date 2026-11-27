@@ -71,6 +71,8 @@ Route::post('/checkout', [CheckoutController::class, 'store'])
     ->name('checkout.store');
 Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])
     ->name('checkout.success');
+Route::get('/checkout/success/{order}/status', [CheckoutController::class, 'status'])
+    ->name('checkout.status');
 Route::post('/checkout/buy-now', [CheckoutController::class, 'buyNow'])
     ->name('checkout.buy-now');
 

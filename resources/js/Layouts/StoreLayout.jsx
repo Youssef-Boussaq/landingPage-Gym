@@ -8,7 +8,7 @@ import CartDrawer from '@/Components/Store/Cart/CartDrawer';
 
 
 function StoreLayoutContent({ children }) {
-    const { auth } = usePage().props;
+    const { auth, flash } = usePage().props;
 
     const user = auth?.user ?? null;
 
@@ -27,7 +27,27 @@ function StoreLayoutContent({ children }) {
                 onOpenCart={openCart}
             />
 
-
+            {/* ── Flash messages ───────────────────────────────────────────── */}
+            {flash?.error && (
+                <div
+                    role="alert"
+                    className="border-b border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+                >
+                    <div className="mx-auto max-w-7xl">
+                        {flash.error}
+                    </div>
+                </div>
+            )}
+            {flash?.success && (
+                <div
+                    role="status"
+                    className="border-b border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+                >
+                    <div className="mx-auto max-w-7xl">
+                        {flash.success}
+                    </div>
+                </div>
+            )}
 
             <main>
                 {children}

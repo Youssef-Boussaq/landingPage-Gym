@@ -22,17 +22,38 @@ class OrderPolicy
             return true;
         }
 
-        $identity = CustomerIdentity::resolve(request());
+        $request = request();
+        $identity = CustomerIdentity::resolve($request);
 
         if ($identity->isAuthenticated()) {
-            return $identity->userId() === $order->user_id;
+            if ($order->user_id !== null) {
+                return (int) $order->user_id === $identity->userId();
+            }
+
+            // Fallback for newly authenticated users before/without guest order claiming.
+            return $this->matchesGuestToken($order, $request->cookie('guest_token'));
         }
 
         if ($identity->isGuest()) {
-            return $identity->guestToken() === $order->guest_token;
+            return $order->user_id === null
+                && $this->matchesGuestToken($order, $identity->guestToken());
         }
 
         return false;
+    }
+
+    private function matchesGuestToken(Order $order, mixed $guestToken): bool
+    {
+        if (
+            !is_string($order->guest_token)
+            || $order->guest_token === ''
+            || !is_string($guestToken)
+            || $guestToken === ''
+        ) {
+            return false;
+        }
+
+        return hash_equals($order->guest_token, $guestToken);
     }
 
     public function updateStatus(User $user, Order $order): bool

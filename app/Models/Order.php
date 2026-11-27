@@ -62,6 +62,21 @@ class Order extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * Attach unclaimed guest orders matching the browser guest token to the given user.
+     */
+    public static function claimGuestOrders(User $user, ?string $guestToken): int
+    {
+        if (!is_string($guestToken) || $guestToken === '') {
+            return 0;
+        }
+
+        return static::query()
+            ->whereNull('user_id')
+            ->where('guest_token', $guestToken)
+            ->update(['user_id' => $user->id]);
+    }
+
     // Lignes de commande
     public function items(): HasMany
     {
