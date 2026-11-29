@@ -38,10 +38,9 @@ class StripeWebhookService
             ]);
 
             match ($webhookEvent->event_type) {
-                'checkout.session.completed' => $this->checkoutCompleted($payload),
-                'checkout.session.async_payment_succeeded' => $this->paymentSucceeded($payload),
-                'checkout.session.async_payment_failed' => $this->paymentFailed($payload),
-                'payment_intent.payment_failed' => $this->paymentIntentFailed($payload),
+                'checkout.session.completed', 'checkout.session.async_payment_succeeded' => $this->checkoutCompleted($payload),
+                'checkout.session.async_payment_failed', 'checkout.session.expired' => $this->paymentFailed($payload),
+                'charge.refunded' => $this->chargeRefunded($payload),
                 default => null,
             };
 
@@ -69,57 +68,37 @@ class StripeWebhookService
     private function checkoutCompleted(array $session): void
     {
         $orderId = data_get($session, 'metadata.order_id');
+        $sessionId = $session['id'] ?? null;
+        $paymentIntent = $session['payment_intent'] ?? null;
+        $amount = $session['amount_total'] ?? null;
+        $currency = $session['currency'] ?? null;
 
-        if (!$orderId) {
-            Log::error('Stripe order_id missing', [
-                'session_id' => data_get($session, 'id'),
-            ]);
-            return;
-        }
-
-        if (data_get($session, 'payment_status') === 'paid') {
+        if ($orderId && data_get($session, 'payment_status') === 'paid'
+            && is_string($sessionId) && is_string($paymentIntent) && is_int($amount) && is_string($currency)) {
             $this->paymentService->markPaid(
                 (int) $orderId,
-                data_get($session, 'id'),
-                data_get($session, 'payment_intent')
+                $sessionId,
+                $paymentIntent,
+                $amount,
+                $currency,
             );
         }
-    }
-
-    private function paymentSucceeded(array $session): void
-    {
-        $orderId = data_get($session, 'metadata.order_id');
-
-        if (!$orderId) {
-            return;
-        }
-
-        $this->paymentService->markPaid(
-            (int) $orderId,
-            data_get($session, 'id'),
-            data_get($session, 'payment_intent')
-        );
     }
 
     private function paymentFailed(array $session): void
     {
         $orderId = data_get($session, 'metadata.order_id');
 
-        if (!$orderId) {
-            return;
+        if ($orderId && is_string($session['id'] ?? null)) {
+            $this->paymentService->markFailed((int) $orderId, $session['id']);
         }
-
-        $this->paymentService->markFailed((int) $orderId);
     }
 
-    private function paymentIntentFailed(array $paymentIntent): void
+    private function chargeRefunded(array $charge): void
     {
-        $orderId = data_get($paymentIntent, 'metadata.order_id');
-
-        if (!$orderId) {
-            return;
+        if (($charge['refunded'] ?? false) === true && is_string($charge['payment_intent'] ?? null)
+            && is_int($charge['amount_refunded'] ?? null) && is_string($charge['currency'] ?? null)) {
+            $this->paymentService->markRefunded($charge['payment_intent'], $charge['amount_refunded'], $charge['currency']);
         }
-
-        $this->paymentService->markFailed((int) $orderId);
     }
 }

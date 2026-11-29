@@ -112,7 +112,7 @@ export default function CartDrawer({
                             Mon panier
                         </h2>
 
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-slate-600">
                             {count} article
                             {count > 1 ? 's' : ''}
                         </p>
@@ -121,9 +121,10 @@ export default function CartDrawer({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 transition hover:bg-slate-200"
+                        aria-label="Fermer le panier"
+                        className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition hover:bg-slate-200"
                     >
-                        <X className="h-5 w-5" />
+                        <X className="h-5 w-5" aria-hidden="true" />
                     </button>
                 </div>
 

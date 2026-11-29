@@ -63,8 +63,12 @@ test('checkout renders delivery cities in both modes and handles an empty list',
         }
 
         const unavailable = renderToStaticMarkup(React.createElement(CheckoutForm));
-        assert.match(unavailable, /Delivery cities are unavailable/);
+        assert.match(unavailable, /Les villes de livraison sont indisponibles/);
         assert.match(unavailable, /<button[^>]*type="submit"[^>]* disabled=""/);
+        const digital = renderToStaticMarkup(React.createElement(CheckoutForm, { requiresShipping: false, requiresStripe: true }));
+        assert.doesNotMatch(digital, /<select|value="cash"/);
+        assert.match(digital, /Payer avec Stripe/);
+        assert.doesNotMatch(digital, /<button[^>]*type="submit"[^>]* disabled=""/);
     } finally {
         await server.close();
     }

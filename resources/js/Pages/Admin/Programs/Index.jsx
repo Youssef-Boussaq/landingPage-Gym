@@ -39,7 +39,7 @@ function BenefitsList({ benefits, onChange }) {
                         type="text"
                         value={b}
                         onChange={e => update(idx, e.target.value)}
-                        placeholder={`Benefit ${idx + 1}`}
+                        placeholder={`Avantage ${idx + 1}`}
                         maxLength={200}
                         className="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100"
                     />
@@ -51,7 +51,7 @@ function BenefitsList({ benefits, onChange }) {
             ))}
             <button type="button" onClick={add}
                 className="flex items-center gap-1.5 text-xs font-bold text-lime-700 hover:text-lime-800 transition">
-                <PlusCircle size={16} /> Add benefit
+                <PlusCircle size={16} /> Ajouter un avantage
             </button>
         </div>
     );
@@ -85,44 +85,44 @@ function ProgramModal({ program, onClose }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 overflow-y-auto max-h-[90vh]" onClick={e => e.stopPropagation()}>
                 <div className="flex items-center justify-between mb-5">
-                    <h2 className="text-lg font-black text-slate-900">{isEdit ? 'Edit Program' : 'New Program'}</h2>
+                    <h2 className="text-lg font-black text-slate-900">{isEdit ? 'Modifier le programme' : 'Nouveau programme'}</h2>
                     <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-700"><X size={20} /></button>
                 </div>
 
                 <form onSubmit={submit} className="space-y-4">
-                    <Field label="Title *" error={errors.title}>
-                        <TextInput value={data.title} onChange={v => setData('title', v)} placeholder="3 Months Coaching" maxLength={120} />
+                    <Field label="Titre *" error={errors.title}>
+                        <TextInput value={data.title} onChange={v => setData('title', v)} placeholder="Coaching de trois mois" maxLength={120} />
                     </Field>
                     <Field label="Description" error={errors.description}>
-                        <TextInput value={data.description} onChange={v => setData('description', v)} placeholder="The ideal timeframe…" maxLength={400} multiline />
+                        <TextInput value={data.description} onChange={v => setData('description', v)} placeholder="La durée du programme…" maxLength={400} multiline />
                     </Field>
 
                     <div className="grid grid-cols-2 gap-3">
-                        <Field label="Price *" error={errors.price}>
+                        <Field label="Prix *" error={errors.price}>
                             <TextInput value={data.price} onChange={v => setData('price', v)} placeholder="2,000" maxLength={30} />
                         </Field>
-                        <Field label="Currency" error={errors.currency}>
+                        <Field label="Devise" error={errors.currency}>
                             <TextInput value={data.currency} onChange={v => setData('currency', v)} placeholder="MAD" maxLength={10} />
                         </Field>
                     </div>
 
-                    <Field label="Period" error={errors.period}>
-                        <TextInput value={data.period} onChange={v => setData('period', v)} placeholder="/ 3 months" maxLength={40} />
+                    <Field label="Période" error={errors.period}>
+                        <TextInput value={data.period} onChange={v => setData('period', v)} placeholder="/ trois mois" maxLength={40} />
                     </Field>
 
-                    <Field label="Benefits" error={errors.benefits}>
+                    <Field label="Avantages" error={errors.benefits}>
                         <BenefitsList
                             benefits={data.benefits}
                             onChange={v => setData('benefits', v)}
                         />
                     </Field>
 
-                    <Field label="CTA Label" error={errors.cta_label}>
-                        <TextInput value={data.cta_label} onChange={v => setData('cta_label', v)} placeholder="Choose Plan" maxLength={80} />
+                    <Field label="Texte du bouton" error={errors.cta_label}>
+                        <TextInput value={data.cta_label} onChange={v => setData('cta_label', v)} placeholder="Choisir ce programme" maxLength={80} />
                     </Field>
 
-                    <Field label="WhatsApp message" error={errors.whatsapp_message}>
-                        <TextInput value={data.whatsapp_message} onChange={v => setData('whatsapp_message', v)} placeholder="Hello, I would like to start…" maxLength={500} multiline />
+                    <Field label="Message WhatsApp" error={errors.whatsapp_message}>
+                        <TextInput value={data.whatsapp_message} onChange={v => setData('whatsapp_message', v)} placeholder="Bonjour, je souhaite commencer…" maxLength={500} multiline />
                     </Field>
 
                     <div className="flex gap-4">
@@ -143,7 +143,7 @@ function ProgramModal({ program, onClose }) {
                         </button>
                         <button type="submit" disabled={processing}
                             className="flex-1 py-2.5 rounded-xl bg-lime-500 text-sm font-black text-slate-950 hover:bg-lime-400 shadow transition disabled:opacity-50">
-                            {processing ? 'Saving…' : isEdit ? 'Save Changes' : 'Create Program'}
+                            {processing ? 'Enregistrement…' : isEdit ? 'Enregistrer les modifications' : 'Créer le programme'}
                         </button>
                     </div>
                 </form>
@@ -173,19 +173,19 @@ function SectionSettingsPanel({ draft }) {
         <div className="fy-hero-editor__card mb-4">
             <button type="button" onClick={() => setOpen(o => !o)} className="fy-hero-editor__card-header w-full text-left">
                 <span className="fy-hero-editor__card-title">
-                    <Layers size={18} className="text-lime-600" /> Section Settings
+                    <Layers size={18} className="text-lime-600" /> Paramètres de la section
                 </span>
                 {open ? <ChevronUp size={18} className="text-slate-400" /> : <ChevronDown size={18} className="text-slate-400" />}
             </button>
             {open && (
                 <div className="space-y-4">
-                    <Field label="Eyebrow"><TextInput value={data.eyebrow} onChange={v => setData('eyebrow', v)} maxLength={120} /></Field>
-                    <Field label="Heading"><TextInput value={data.heading} onChange={v => setData('heading', v)} maxLength={120} /></Field>
-                    <Field label="WhatsApp Phone" error={null}>
+                    <Field label="Surtitre"><TextInput value={data.eyebrow} onChange={v => setData('eyebrow', v)} maxLength={120} /></Field>
+                    <Field label="Titre"><TextInput value={data.heading} onChange={v => setData('heading', v)} maxLength={120} /></Field>
+                    <Field label="Numéro WhatsApp" error={null}>
                         <TextInput value={data.whatsapp_phone} onChange={v => setData('whatsapp_phone', v)} placeholder="06 17 93 37 97" maxLength={30} />
                     </Field>
-                    <Field label="Popular badge label">
-                        <TextInput value={data.popular_label} onChange={v => setData('popular_label', v)} placeholder="Best Value" maxLength={60} />
+                    <Field label="Texte du badge populaire">
+                        <TextInput value={data.popular_label} onChange={v => setData('popular_label', v)} placeholder="Le plus populaire" maxLength={60} />
                     </Field>
                     <label className="flex items-center gap-2 cursor-pointer text-sm text-slate-700">
                         <input type="checkbox" checked={Boolean(data.is_visible)} onChange={e => setData('is_visible', e.target.checked)} className="w-4 h-4 rounded accent-lime-500" />
@@ -194,11 +194,11 @@ function SectionSettingsPanel({ draft }) {
                     <div className="flex gap-2">
                         <button type="button" onClick={() => save('draft')} disabled={processing}
                             className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50 transition disabled:opacity-50">
-                            <Save size={14} /> Save Draft
+                            <Save size={14} /> Enregistrer le brouillon
                         </button>
                         <button type="button" onClick={() => save('publish')} disabled={processing}
                             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-lime-500 text-xs font-black text-slate-950 hover:bg-lime-400 transition disabled:opacity-50">
-                            <Send size={14} /> Publish
+                            <Send size={14} /> Publier
                         </button>
                     </div>
                 </div>
@@ -240,7 +240,7 @@ export default function Index({ programs = [], sectionDraft = {}, publishedAt = 
 
     const handleToggle = p => router.patch(route('admin.programs.toggle', p.id), {}, { preserveScroll: true });
     const handleDelete = p => {
-        if (confirm(`Delete "${p.title}"?`)) {
+        if (confirm(`Supprimer « ${p.title} » ?`)) {
             router.delete(route('admin.programs.destroy', p.id), { preserveScroll: true });
         }
     };
@@ -248,8 +248,8 @@ export default function Index({ programs = [], sectionDraft = {}, publishedAt = 
     const enabledPrograms = programs.filter(p => p.isEnabled);
 
     return (
-        <AdminLayout title="Programs — Landing Page">
-            <Head title="Programs Editor" />
+        <AdminLayout title="Programmes de la page d’accueil">
+            <Head title="Gestion des programmes" />
 
             <div className="fy-hero-editor pb-12">
                 <div className="fy-hero-editor__toolbar">
@@ -258,18 +258,18 @@ export default function Index({ programs = [], sectionDraft = {}, publishedAt = 
                             <Layers size={20} />
                         </div>
                         <div>
-                            <h1 className="text-lg font-black text-slate-900">Programs Editor</h1>
+                            <h1 className="text-lg font-black text-slate-900">Gestion des programmes</h1>
                             <p className="text-xs text-slate-500">Dernière publication : <span className="font-semibold">{publishedAt}</span></p>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
                         <button type="button" onClick={() => setShowPreview(p => !p)}
                             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 transition">
-                            <Eye size={14} /> {showPreview ? 'Hide Preview' : 'Preview'}
+                            <Eye size={14} /> {showPreview ? 'Masquer l’aperçu' : 'Aperçu'}
                         </button>
                         <button type="button" onClick={() => setModal('create')}
                             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-lime-500 text-xs font-black text-slate-950 hover:bg-lime-400 shadow transition">
-                            <Plus size={15} /> Add Program
+                            <Plus size={15} /> Ajouter un programme
                         </button>
                         <a href="/#programs" target="_blank" rel="noreferrer" className="p-2.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition">
                             <Eye size={18} />

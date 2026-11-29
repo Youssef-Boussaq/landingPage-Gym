@@ -63,28 +63,28 @@ function ServiceModal({ service, onClose }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 overflow-y-auto max-h-[90vh]" onClick={e => e.stopPropagation()}>
                 <div className="flex items-center justify-between mb-5">
-                    <h2 className="text-lg font-black text-slate-900">{isEdit ? 'Edit Service' : 'New Service'}</h2>
+                    <h2 className="text-lg font-black text-slate-900">{isEdit ? 'Modifier le service' : 'Nouveau service'}</h2>
                     <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-700"><X size={20} /></button>
                 </div>
 
                 <form onSubmit={submit} className="space-y-4">
-                    <Field label="Title *" error={errors.title}>
-                        <TextInput value={data.title} onChange={v => setData('title', v)} placeholder="Powerlifting" maxLength={120} />
+                    <Field label="Titre *" error={errors.title}>
+                        <TextInput value={data.title} onChange={v => setData('title', v)} placeholder="Force athlétique" maxLength={120} />
                     </Field>
                     <Field label="Description" error={errors.description}>
-                        <TextInput value={data.description} onChange={v => setData('description', v)} placeholder="Master the big three…" maxLength={400} multiline />
+                        <TextInput value={data.description} onChange={v => setData('description', v)} placeholder="Progressez sur les trois mouvements…" maxLength={400} multiline />
                     </Field>
-                    <Field label="Icon" error={errors.icon}>
+                    <Field label="Icône" error={errors.icon}>
                         <select value={data.icon} onChange={e => setData('icon', e.target.value)}
                             className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm outline-none focus:border-lime-500 focus:ring-2 focus:ring-lime-100">
                             {ICON_OPTIONS.map(ic => <option key={ic} value={ic}>{ic}</option>)}
                         </select>
                     </Field>
-                    <Field label="CTA Label" error={errors.cta_label}>
-                        <TextInput value={data.cta_label} onChange={v => setData('cta_label', v)} placeholder="Learn More" maxLength={80} />
+                    <Field label="Texte du bouton" error={errors.cta_label}>
+                        <TextInput value={data.cta_label} onChange={v => setData('cta_label', v)} placeholder="En savoir plus" maxLength={80} />
                     </Field>
-                    <Field label="Image alt text" error={errors.image_alt}>
-                        <TextInput value={data.image_alt} onChange={v => setData('image_alt', v)} placeholder="Service image description" maxLength={255} />
+                    <Field label="Texte alternatif de l’image" error={errors.image_alt}>
+                        <TextInput value={data.image_alt} onChange={v => setData('image_alt', v)} placeholder="Description de l’image du service" maxLength={255} />
                     </Field>
 
                     {/* Image upload */}
@@ -92,7 +92,7 @@ function ServiceModal({ service, onClose }) {
                         <label className="block text-xs font-black uppercase tracking-wider text-slate-700 mb-2">Image</label>
                         {previewUrl && (
                             <div className="relative mb-3 inline-block">
-                                <img src={previewUrl} alt="Preview" className="h-28 w-auto rounded-xl border border-slate-200 object-cover bg-slate-50" />
+                                <img src={previewUrl} alt="Aperçu" className="h-28 w-auto rounded-xl border border-slate-200 object-cover bg-slate-50" />
                                 <button type="button" onClick={() => { setData('remove_image', true); setData('image', null); setPreviewUrl(null); }}
                                     className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-rose-500 text-white shadow hover:bg-rose-600">
                                     <Trash2 size={11} />
@@ -101,7 +101,7 @@ function ServiceModal({ service, onClose }) {
                         )}
                         <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-dashed border-slate-300 px-4 py-3 text-sm text-slate-500 hover:border-lime-400 hover:text-lime-700 transition">
                             <Upload size={16} />
-                            <span>{previewUrl ? 'Replace' : 'Upload image'}</span>
+                            <span>{previewUrl ? 'Remplacer' : 'Importer une image'}</span>
                             <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden"
                                 onChange={e => e.target.files?.[0] && handleFile(e.target.files[0])} />
                         </label>
@@ -126,7 +126,7 @@ function ServiceModal({ service, onClose }) {
                         </button>
                         <button type="submit" disabled={processing}
                             className="flex-1 py-2.5 rounded-xl bg-lime-500 text-sm font-black text-slate-950 hover:bg-lime-400 shadow transition disabled:opacity-50">
-                            {processing ? 'Saving…' : isEdit ? 'Save Changes' : 'Create Service'}
+                            {processing ? 'Enregistrement…' : isEdit ? 'Enregistrer les modifications' : 'Créer le service'}
                         </button>
                     </div>
                 </form>
@@ -156,20 +156,20 @@ function SectionSettingsPanel({ draft, onClose }) {
             <button type="button" onClick={() => setOpen(o => !o)}
                 className="fy-hero-editor__card-header w-full text-left">
                 <span className="fy-hero-editor__card-title">
-                    <Dumbbell size={18} className="text-lime-600" /> Section Settings
+                    <Dumbbell size={18} className="text-lime-600" /> Paramètres de la section
                 </span>
                 {open ? <ChevronUp size={18} className="text-slate-400" /> : <ChevronDown size={18} className="text-slate-400" />}
             </button>
             {open && (
                 <div className="space-y-4">
-                    <Field label="Eyebrow">
-                        <TextInput value={data.eyebrow} onChange={v => setData('eyebrow', v)} placeholder="Premium Coaching" maxLength={120} />
+                    <Field label="Surtitre">
+                        <TextInput value={data.eyebrow} onChange={v => setData('eyebrow', v)} placeholder="Coaching personnalisé" maxLength={120} />
                     </Field>
-                    <Field label="Heading">
-                        <TextInput value={data.heading} onChange={v => setData('heading', v)} placeholder="Specialized Services" maxLength={120} />
+                    <Field label="Titre">
+                        <TextInput value={data.heading} onChange={v => setData('heading', v)} placeholder="Services spécialisés" maxLength={120} />
                     </Field>
                     <Field label="Description">
-                        <TextInput value={data.description} onChange={v => setData('description', v)} placeholder="Tailored fitness programs…" maxLength={600} multiline />
+                        <TextInput value={data.description} onChange={v => setData('description', v)} placeholder="Programmes adaptés à vos objectifs…" maxLength={600} multiline />
                     </Field>
                     <label className="flex items-center gap-2 cursor-pointer text-sm text-slate-700">
                         <input type="checkbox" checked={Boolean(data.is_visible)} onChange={e => setData('is_visible', e.target.checked)} className="w-4 h-4 rounded accent-lime-500" />
@@ -178,11 +178,11 @@ function SectionSettingsPanel({ draft, onClose }) {
                     <div className="flex gap-2 pt-1">
                         <button type="button" onClick={() => save('draft')} disabled={processing}
                             className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50 transition disabled:opacity-50">
-                            <Save size={14} /> Save Draft
+                            <Save size={14} /> Enregistrer le brouillon
                         </button>
                         <button type="button" onClick={() => save('publish')} disabled={processing}
                             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-lime-500 text-xs font-black text-slate-950 hover:bg-lime-400 transition disabled:opacity-50">
-                            <Send size={14} /> Publish
+                            <Send size={14} /> Publier
                         </button>
                     </div>
                 </div>
@@ -221,15 +221,15 @@ function ServiceRow({ service, onEdit, onToggle, onDelete }) {
             <div className="flex items-center gap-1 shrink-0">
                 <button type="button" onClick={() => onToggle(service)}
                     className={`p-2 rounded-xl transition ${service.isEnabled ? 'text-emerald-600 bg-emerald-50 hover:bg-emerald-100' : 'text-slate-400 bg-slate-100 hover:bg-slate-200'}`}
-                    title={service.isEnabled ? 'Disable' : 'Enable'}>
+                    title={service.isEnabled ? 'Désactiver' : 'Activer'}>
                     <Power size={15} />
                 </button>
                 <button type="button" onClick={() => onEdit(service)}
-                    className="p-2 rounded-xl text-blue-600 bg-blue-50 hover:bg-blue-100 transition" title="Edit">
+                    className="p-2 rounded-xl text-blue-600 bg-blue-50 hover:bg-blue-100 transition" title="Modifier">
                     <Pencil size={15} />
                 </button>
                 <button type="button" onClick={() => onDelete(service)}
-                    className="p-2 rounded-xl text-rose-600 bg-rose-50 hover:bg-rose-100 transition" title="Delete">
+                    className="p-2 rounded-xl text-rose-600 bg-rose-50 hover:bg-rose-100 transition" title="Supprimer">
                     <Trash2 size={15} />
                 </button>
             </div>
@@ -247,7 +247,7 @@ export default function Index({ services = [], sectionDraft = {}, publishedAt = 
     };
 
     const handleDelete = service => {
-        if (confirm(`Delete "${service.title}"? This cannot be undone.`)) {
+        if (confirm(`Supprimer « ${service.title} » ? Cette action est définitive.`)) {
             router.delete(route('admin.services.destroy', service.id), { preserveScroll: true });
         }
     };
@@ -255,8 +255,8 @@ export default function Index({ services = [], sectionDraft = {}, publishedAt = 
     const enabledServices = services.filter(s => s.isEnabled);
 
     return (
-        <AdminLayout title="Services — Landing Page">
-            <Head title="Services Editor" />
+        <AdminLayout title="Services de la page d’accueil">
+            <Head title="Gestion des services" />
 
             <div className="fy-hero-editor pb-12">
                 {/* TOOLBAR */}
@@ -266,7 +266,7 @@ export default function Index({ services = [], sectionDraft = {}, publishedAt = 
                             <Dumbbell size={20} />
                         </div>
                         <div>
-                            <h1 className="text-lg font-black text-slate-900">Services Editor</h1>
+                            <h1 className="text-lg font-black text-slate-900">Gestion des services</h1>
                             <p className="text-xs text-slate-500">
                                 Dernière publication : <span className="font-semibold">{publishedAt}</span>
                             </p>
@@ -275,11 +275,11 @@ export default function Index({ services = [], sectionDraft = {}, publishedAt = 
                     <div className="flex items-center gap-2">
                         <button type="button" onClick={() => setShowPreview(p => !p)}
                             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 transition">
-                            <Eye size={14} /> {showPreview ? 'Hide Preview' : 'Preview'}
+                            <Eye size={14} /> {showPreview ? 'Masquer l’aperçu' : 'Aperçu'}
                         </button>
                         <button type="button" onClick={() => setModal('create')}
                             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-lime-500 text-xs font-black text-slate-950 hover:bg-lime-400 shadow transition">
-                            <Plus size={15} /> Add Service
+                            <Plus size={15} /> Ajouter un service
                         </button>
                         <a href="/#services" target="_blank" rel="noreferrer"
                             className="p-2.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition">
@@ -299,7 +299,7 @@ export default function Index({ services = [], sectionDraft = {}, publishedAt = 
                                 <div className="text-center py-12 text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">
                                     <Dumbbell size={32} className="mx-auto mb-3 opacity-30" />
                                     <p className="font-semibold">No services yet.</p>
-                                    <p className="text-sm">Click "Add Service" to create your first one.</p>
+                                    <p className="text-sm">Sélectionnez « Ajouter un service » pour commencer.</p>
                                 </div>
                             ) : (
                                 services.map(s => (

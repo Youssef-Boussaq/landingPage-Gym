@@ -150,6 +150,13 @@ class OrderStatusTransition
      */
     public static function shipToAmeex(Order $order): void
     {
+        if ($order->fulfillmentType() === 'digital') {
+            throw new RuntimeException('Les commandes numériques ne sont pas expédiées.');
+        }
+        if ($order->payment_method === 'stripe' && $order->payment_status !== PaymentStatus::PAID) {
+            throw new RuntimeException('Le paiement doit être confirmé avant l’expédition.');
+        }
+
         if ($order->status !== OrderStatus::PROCESSING) {
             throw new RuntimeException(
                 "La commande doit être en préparation avant l'expédition AMEEX."
@@ -243,7 +250,9 @@ class OrderStatusTransition
              * stock_quantity -= quantity
              * reserved_quantity -= quantity
              */
-            $inventoryService->shipStock($order);
+            if ($order->payment_method === 'cash') {
+                $inventoryService->shipStock($order);
+            }
 
             $order->update([
                 'status' => OrderStatus::SHIPPED,

@@ -10,13 +10,19 @@ const styles = {
     inactive: 'bg-slate-100 text-slate-600 border-slate-200',
 };
 
+const labels = {
+    pending: 'En attente', paid: 'Payé', confirmed: 'Confirmé', processing: 'En préparation',
+    shipped: 'Expédié', out_for_delivery: 'En livraison', delivered: 'Livré', returned: 'Retourné',
+    cancelled: 'Annulé', failed: 'Échec', refunded: 'Remboursé', active: 'Actif', inactive: 'Inactif',
+};
+
 export default function AdminStatusBadge({ status, label }) {
     const key = String(status || '').toLowerCase();
     const className = styles[key] ?? 'bg-slate-100 text-slate-700 border-slate-200';
 
     return (
         <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${className}`}>
-            {label || status || '—'}
+            {label || labels[key] || status || '—'}
         </span>
     );
 }

@@ -14,12 +14,12 @@ export default function Contact() {
 
                     {/* Info Column */}
                     <div>
-                        <h2 className="text-sm font-bold text-[var(--color-primary-dark)] uppercase tracking-widest mb-2">
+                        <h2 className="text-sm font-bold text-[var(--color-primary-text)] uppercase tracking-widest mb-2">
                             Get In Touch
                         </h2>
                         <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 uppercase italic tracking-tight leading-tight mb-6">
                             Ready To Build <br />
-                            <span className="text-[var(--color-primary-dark)]">Your Best Self?</span>
+                            <span className="text-[var(--color-primary-text)]">Your Best Self?</span>
                         </h3>
                         <p className="text-slate-600 mb-10 text-sm sm:text-base leading-relaxed max-w-md">
                             Fill out the form to ask a question, or reach out directly on social media. I usually respond within 24 hours.
@@ -32,7 +32,7 @@ export default function Contact() {
                                 <a
                                     href={whatsappLink}
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 hover:bg-[#25D366] hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 shadow-sm"
                                     aria-label="WhatsApp"
                                 >
@@ -41,7 +41,7 @@ export default function Contact() {
                                 <a
                                     href="https://instagram.com"
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 hover:bg-[#E1306C] hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 shadow-sm"
                                     aria-label="Instagram"
                                 >
@@ -50,7 +50,7 @@ export default function Contact() {
                                 <a
                                     href="https://facebook.com"
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 hover:bg-[#1877F2] hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 shadow-sm"
                                     aria-label="Facebook"
                                 >
@@ -59,7 +59,7 @@ export default function Contact() {
                                 <a
                                     href="https://youtube.com"
                                     target="_blank"
-                                    rel="noreferrer"
+                                    rel="noopener noreferrer"
                                     className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 hover:bg-[#FF0000] hover:text-white hover:scale-110 hover:-translate-y-1 transition-all duration-300 shadow-sm"
                                     aria-label="YouTube"
                                 >

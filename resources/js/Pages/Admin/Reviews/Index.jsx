@@ -70,27 +70,27 @@ function ReviewModal({ review, onClose }) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={onClose}>
             <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 overflow-y-auto max-h-[90vh]" onClick={e => e.stopPropagation()}>
                 <div className="flex items-center justify-between mb-5">
-                    <h2 className="text-lg font-black text-slate-900">{isEdit ? 'Edit Review' : 'New Review'}</h2>
+                    <h2 className="text-lg font-black text-slate-900">{isEdit ? 'Modifier le témoignage' : 'Nouveau témoignage'}</h2>
                     <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-700"><X size={20} /></button>
                 </div>
 
                 <form onSubmit={submit} className="space-y-4">
                     <div className="grid grid-cols-2 gap-3">
-                        <Field label="Name *" error={errors.name}>
+                        <Field label="Nom *" error={errors.name}>
                             <TextInput value={data.name} onChange={v => setData('name', v)} placeholder="Amine B." maxLength={120} />
                         </Field>
-                        <Field label="Role / Program" error={errors.role}>
-                            <TextInput value={data.role} onChange={v => setData('role', v)} placeholder="Weight Loss Program" maxLength={120} />
+                        <Field label="Rôle ou programme" error={errors.role}>
+                            <TextInput value={data.role} onChange={v => setData('role', v)} placeholder="Programme de perte de poids" maxLength={120} />
                         </Field>
                     </div>
 
-                    <Field label="Review text *" error={errors.text}>
+                    <Field label="Texte du témoignage *" error={errors.text}>
                         <TextInput value={data.text} onChange={v => setData('text', v)}
-                            placeholder="مدرب محترف… (Arabic supported)" maxLength={2000} multiline />
+                            placeholder="مدرب محترف… (l’arabe est pris en charge)" maxLength={2000} multiline />
                         <p className="mt-1 text-[11px] text-slate-400">Arabic text is fully supported — direction is set automatically.</p>
                     </Field>
 
-                    <Field label="Star rating" error={errors.rating}>
+                    <Field label="Note en étoiles" error={errors.rating}>
                         <StarPicker value={data.rating} onChange={v => setData('rating', v)} />
                     </Field>
 
@@ -109,7 +109,7 @@ function ReviewModal({ review, onClose }) {
                         ) : (
                             <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-dashed border-slate-300 px-4 py-3 text-sm text-slate-500 hover:border-lime-400 hover:text-lime-700 transition">
                                 <Upload size={16} />
-                                <span>Upload avatar</span>
+                                <span>Importer un avatar</span>
                                 <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" className="hidden"
                                     onChange={e => e.target.files?.[0] && handleAvatar(e.target.files[0])} />
                             </label>
@@ -129,7 +129,7 @@ function ReviewModal({ review, onClose }) {
                         </button>
                         <button type="submit" disabled={processing}
                             className="flex-1 py-2.5 rounded-xl bg-lime-500 text-sm font-black text-slate-950 hover:bg-lime-400 shadow transition disabled:opacity-50">
-                            {processing ? 'Saving…' : isEdit ? 'Save Changes' : 'Add Review'}
+                            {processing ? 'Enregistrement…' : isEdit ? 'Enregistrer les modifications' : 'Add Review'}
                         </button>
                     </div>
                 </form>
@@ -157,14 +157,14 @@ function SectionSettingsPanel({ draft }) {
         <div className="fy-hero-editor__card mb-4">
             <button type="button" onClick={() => setOpen(o => !o)} className="fy-hero-editor__card-header w-full text-left">
                 <span className="fy-hero-editor__card-title">
-                    <Star size={18} className="text-lime-600" /> Section Settings
+                    <Star size={18} className="text-lime-600" /> Paramètres de la section
                 </span>
                 {open ? <ChevronUp size={18} className="text-slate-400" /> : <ChevronDown size={18} className="text-slate-400" />}
             </button>
             {open && (
                 <div className="space-y-4">
-                    <Field label="Eyebrow"><TextInput value={data.eyebrow} onChange={v => setData('eyebrow', v)} maxLength={120} /></Field>
-                    <Field label="Heading"><TextInput value={data.heading} onChange={v => setData('heading', v)} maxLength={120} /></Field>
+                    <Field label="Surtitre"><TextInput value={data.eyebrow} onChange={v => setData('eyebrow', v)} maxLength={120} /></Field>
+                    <Field label="Titre"><TextInput value={data.heading} onChange={v => setData('heading', v)} maxLength={120} /></Field>
                     <label className="flex items-center gap-2 cursor-pointer text-sm text-slate-700">
                         <input type="checkbox" checked={Boolean(data.is_visible)} onChange={e => setData('is_visible', e.target.checked)} className="w-4 h-4 rounded accent-lime-500" />
                         Show Reviews section
@@ -172,11 +172,11 @@ function SectionSettingsPanel({ draft }) {
                     <div className="flex gap-2">
                         <button type="button" onClick={() => save('draft')} disabled={processing}
                             className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50 transition disabled:opacity-50">
-                            <Save size={14} /> Save Draft
+                            <Save size={14} /> Enregistrer le brouillon
                         </button>
                         <button type="button" onClick={() => save('publish')} disabled={processing}
                             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-lime-500 text-xs font-black text-slate-950 hover:bg-lime-400 transition disabled:opacity-50">
-                            <Send size={14} /> Publish
+                            <Send size={14} /> Publier
                         </button>
                     </div>
                 </div>
@@ -225,7 +225,7 @@ export default function Index({ reviews = [], sectionDraft = {}, publishedAt = '
 
     const handleToggle = r => router.patch(route('admin.reviews.toggle', r.id), {}, { preserveScroll: true });
     const handleDelete = r => {
-        if (confirm(`Delete review by "${r.name}"?`)) {
+        if (confirm(`Supprimer le témoignage de « ${r.name} » ?`)) {
             router.delete(route('admin.reviews.destroy', r.id), { preserveScroll: true });
         }
     };
@@ -233,8 +233,8 @@ export default function Index({ reviews = [], sectionDraft = {}, publishedAt = '
     const enabledReviews = reviews.filter(r => r.isEnabled);
 
     return (
-        <AdminLayout title="Reviews — Landing Page">
-            <Head title="Reviews Editor" />
+        <AdminLayout title="Témoignages de la page d’accueil">
+            <Head title="Gestion des témoignages" />
 
             <div className="fy-hero-editor pb-12">
                 <div className="fy-hero-editor__toolbar">
@@ -243,18 +243,18 @@ export default function Index({ reviews = [], sectionDraft = {}, publishedAt = '
                             <Star size={20} />
                         </div>
                         <div>
-                            <h1 className="text-lg font-black text-slate-900">Reviews Editor</h1>
+                            <h1 className="text-lg font-black text-slate-900">Gestion des témoignages</h1>
                             <p className="text-xs text-slate-500">Dernière publication : <span className="font-semibold">{publishedAt}</span></p>
                         </div>
                     </div>
                     <div className="flex items-center gap-2">
                         <button type="button" onClick={() => setShowPreview(p => !p)}
                             className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:bg-slate-50 transition">
-                            <Eye size={14} /> {showPreview ? 'Hide Preview' : 'Preview'}
+                            <Eye size={14} /> {showPreview ? 'Masquer l’aperçu' : 'Aperçu'}
                         </button>
                         <button type="button" onClick={() => setModal('create')}
                             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-lime-500 text-xs font-black text-slate-950 hover:bg-lime-400 shadow transition">
-                            <Plus size={15} /> Add Review
+                            <Plus size={15} /> Ajouter un témoignage
                         </button>
                         <a href="/#testimonials" target="_blank" rel="noreferrer" className="p-2.5 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition">
                             <Eye size={18} />
@@ -268,7 +268,7 @@ export default function Index({ reviews = [], sectionDraft = {}, publishedAt = '
                         {reviews.length === 0 ? (
                             <div className="text-center py-12 text-slate-400 bg-white rounded-2xl border border-dashed border-slate-200">
                                 <Star size={32} className="mx-auto mb-3 opacity-30" />
-                                <p className="font-semibold">No reviews yet.</p>
+                                <p className="font-semibold">Aucun témoignage pour le moment.</p>
                             </div>
                         ) : (
                             reviews.map(r => (

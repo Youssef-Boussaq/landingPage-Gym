@@ -120,7 +120,7 @@ export default function ProductReviewsIndex({
                 <div>
                     <AdminBreadcrumbs
                         items={[
-                            { label: 'Admin', href: route('admin.dashboard') },
+                            { label: 'Administration', href: route('admin.dashboard') },
                             { label: 'Commerce' },
                             { label: 'Avis Produits' },
                         ]}

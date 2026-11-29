@@ -180,8 +180,8 @@ export default function Edit({
     };
 
     return (
-        <AdminLayout title="Gestion du Hero">
-            <Head title="Gestion du Hero — Live Preview" />
+        <AdminLayout title="Bannière d’accueil">
+            <Head title="Aperçu de la bannière d’accueil" />
 
             <div className="fy-hero-editor pb-12">
                 {/* TOOLBAR */}

@@ -23,7 +23,7 @@ class AdminProductRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
-            'manage_stock' => $this->boolean('manage_stock'),
+            'manage_stock' => $this->input('type') !== ProductType::DIGITAL->value && $this->boolean('manage_stock'),
             'is_active'    => $this->boolean('is_active'),
 
             'category_ids' => array_values(
@@ -47,6 +47,9 @@ class AdminProductRequest extends FormRequest
             : null;
 
         $isUpdate = $productId !== null;
+        $isDigital = $this->input('type') === ProductType::DIGITAL->value;
+        $requiresFile = $isDigital && $this->boolean('is_active')
+            && (!$isUpdate || !$product->digitalDeliverable()->exists());
 
         return [
             /*
@@ -113,6 +116,15 @@ class AdminProductRequest extends FormRequest
             'manage_stock' => [
                 'required',
                 'boolean',
+            ],
+
+            'digital_file' => [
+                Rule::excludeIf(!$isDigital),
+                $requiresFile ? 'required' : 'nullable',
+                'file',
+                'extensions:pdf,zip,epub',
+                'mimetypes:application/pdf,application/zip,application/epub+zip',
+                'max:'.config('store.digital_file_max_kb'),
             ],
 
             'is_active' => [
@@ -205,6 +217,10 @@ class AdminProductRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'digital_file.required' => 'Ajoutez un fichier avant de publier ce produit numérique.',
+            'digital_file.extensions' => 'Le fichier numérique doit être au format PDF, ZIP ou EPUB.',
+            'digital_file.mimetypes' => 'Le contenu du fichier ne correspond pas à un format autorisé.',
+            'digital_file.max' => 'Le fichier numérique dépasse la taille autorisée.',
             'title.required' =>
                 'Le titre du produit est obligatoire.',
 

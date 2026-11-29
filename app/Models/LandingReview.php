@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ClearsHomeCache;
 use Illuminate\Database\Eloquent\Model;
 
 class LandingReview extends Model
 {
+    use ClearsHomeCache;
     protected $fillable = [
         'name',
         'role',

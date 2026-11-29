@@ -36,7 +36,7 @@ test('guest orders are claimed on registration and remain accessible to the new 
             'password_confirmation' => 'password',
         ]);
 
-    $registerResponse->assertRedirect(route('dashboard', absolute: false));
+    $registerResponse->assertRedirect(route('store.index', absolute: false));
     $this->assertAuthenticated();
 
     $user = User::where('email', 'guest-customer@example.com')->firstOrFail();
@@ -84,7 +84,7 @@ test('guest orders are claimed on login and remain accessible to the authenticat
             'password' => 'password',
         ]);
 
-    $loginResponse->assertRedirect(route('dashboard', absolute: false));
+    $loginResponse->assertRedirect(route('store.index', absolute: false));
     $this->assertAuthenticatedAs($user);
 
     expect($guestOrder->fresh()->user_id)->toBe($user->id);

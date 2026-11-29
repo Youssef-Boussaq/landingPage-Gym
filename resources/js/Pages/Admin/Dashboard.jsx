@@ -1,6 +1,7 @@
 import AdminBreadcrumbs from '@/Components/Admin/AdminBreadcrumbs';
 import DashboardFilterBar from '@/Components/Admin/DashboardFilterBar';
 import AdminStatusBadge from '@/Components/Admin/AdminStatusBadge';
+import OrderExport from '@/Components/Admin/OrderExport';
 import AdminLayout from '@/Layouts/AdminLayout';
 import { formatDate, formatDay, formatMoney } from '@/helpers/format';
 import { Link, router, usePage } from '@inertiajs/react';
@@ -11,7 +12,6 @@ import {
     CheckCircle2,
     CircleDollarSign,
     Clock3,
-    Download,
     Package,
     RefreshCw,
     ShoppingBag,
@@ -57,11 +57,11 @@ const PAYMENT_STATUS_BADGES = {
 
 function MetricCard({ label, value, note, hint, icon: Icon, comparison, compareLabel, valueClass = 'text-stone-950' }) {
     return (
-        <article className="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-[0_2px_10px_rgba(20,20,20,0.025)]">
+        <article className="rounded-2xl border border-stone-200/80 bg-white p-5 shadow-xs transition-all hover:border-[var(--color-primary)]/70 hover:shadow-md">
             <div className="flex items-start justify-between gap-3">
-                <p className="text-sm font-medium text-stone-500">{label}</p>
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-lime-50 text-stone-800">
-                    <Icon size={18} strokeWidth={1.8} />
+                <p className="text-sm font-semibold text-stone-500">{label}</p>
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-[var(--color-primary)] shadow-xs">
+                    <Icon size={18} strokeWidth={1.9} />
                 </span>
             </div>
             <p className={`mt-4 text-2xl font-semibold tracking-tight sm:text-3xl ${valueClass}`}>{value}</p>
@@ -272,6 +272,8 @@ export default function Dashboard({
         pending_orders: stats?.pending_orders ?? 0,
         paid_orders: stats?.paid_orders ?? 0,
         products_sold: stats?.products_sold ?? 0,
+        physical_products_sold: stats?.physical_products_sold ?? 0,
+        digital_products_sold: stats?.digital_products_sold ?? 0,
         total_customers: stats?.total_customers ?? 0,
         guest_orders: stats?.guest_orders ?? 0,
         products: stats?.products ?? 0,
@@ -309,16 +311,16 @@ export default function Dashboard({
         : null;
 
     return (
-        <AdminLayout title="Analytics Dashboard">
+        <AdminLayout title="Tableau de bord">
             <div className="mx-auto w-full max-w-[1500px] space-y-7 pb-10">
                 <AdminBreadcrumbs
-                    items={[{ label: 'Admin', href: route('admin.dashboard') }, { label: 'Analytics' }]}
+                    items={[{ label: 'Administration', href: route('admin.dashboard') }, { label: 'Tableau de bord' }]}
                 />
 
                 <header className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
                     <div>
                         <p className="text-xs font-bold uppercase tracking-[0.18em] text-lime-700">
-                            Vue d’ensemble / Analytics
+                            Vue d’ensemble
                         </p>
                         <h1 className="mt-2 text-3xl font-semibold tracking-tight text-stone-950 sm:text-4xl">
                             Performance du magasin
@@ -341,13 +343,7 @@ export default function Dashboard({
                         <button type="button" onClick={() => router.reload({ preserveScroll: true, onStart: () => setLoading(true), onFinish: () => setLoading(false) })} disabled={loading} className="inline-flex h-11 items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 text-sm font-semibold text-stone-700 shadow-sm hover:bg-stone-50 disabled:opacity-50">
                             <RefreshCw aria-hidden="true" size={15} className={loading ? 'animate-spin' : ''} /> Actualiser
                         </button>
-                        <button
-                            type="button"
-                            onClick={() => window.print()}
-                            className="inline-flex h-11 items-center gap-2 rounded-xl bg-stone-950 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-stone-800"
-                        >
-                            <Download size={16} /> Imprimer / PDF
-                        </button>
+                        <OrderExport />
                     </div>
                 </header>
 
@@ -355,7 +351,7 @@ export default function Dashboard({
 
                 <nav
                     className="flex w-full gap-1 overflow-x-auto rounded-2xl border border-stone-200 bg-stone-100/80 p-1.5 sm:w-fit"
-                    aria-label="Sections analytics"
+                    aria-label="Sections du tableau de bord"
                 >
                     <button
                         type="button"
@@ -433,7 +429,7 @@ export default function Dashboard({
                             <MetricCard
                                 label="Articles vendus"
                                 value={safeStats.products_sold}
-                                note="Commandes payées non annulées"
+                                note={`${safeStats.physical_products_sold} physiques · ${safeStats.digital_products_sold} numériques`}
                                 hint={filters.category_id ? 'Dans la catégorie sélectionnée' : 'Sur la période sélectionnée'}
                                 icon={Package}
                             />

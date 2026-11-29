@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Support\AuthRedirect;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
@@ -50,6 +51,6 @@ class RegisteredUserController extends Controller
 
         Order::claimGuestOrders($user, $request->cookie('guest_token'));
 
-        return redirect(route('dashboard', absolute: false));
+        return AuthRedirect::intended($request);
     }
 }

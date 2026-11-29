@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Support\AuthRedirect;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Models\Order;
 use Illuminate\Http\RedirectResponse;
@@ -38,7 +39,7 @@ class AuthenticatedSessionController extends Controller
             Order::claimGuestOrders($user, $request->cookie('guest_token'));
         }
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return AuthRedirect::intended($request);
     }
 
     /**

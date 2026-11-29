@@ -10,7 +10,7 @@ export default function DigitalProductActions({ onBuyNow }) {
                 Acheter et télécharger
             </button>
             <p className="text-center text-xs text-slate-500 mt-3 font-inter">
-                Le lien de téléchargement vous sera envoyé par email immédiatement après l'achat.
+                Téléchargez votre produit dès la confirmation du paiement. Le lien de commande vous sera également envoyé par e-mail.
             </p>
         </div>
     );

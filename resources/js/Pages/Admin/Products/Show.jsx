@@ -10,8 +10,8 @@ export default function ProductShow({ product }) {
         <AdminLayout title={product.title}>
             <AdminBreadcrumbs
                 items={[
-                    { label: 'Admin', href: route('admin.dashboard') },
-                    { label: 'Products', href: route('admin.products.index') },
+                    { label: 'Administration', href: route('admin.dashboard') },
+                    { label: 'Produits', href: route('admin.products.index') },
                     { label: product.title },
                 ]}
             />

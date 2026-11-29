@@ -1,5 +1,6 @@
 import { useReveal } from '@/hooks/useReveal';
 import { cn } from '@/lib/utils';
+import { toWebpUrl } from '@/lib/image';
 import {
     ArrowRight, Dumbbell, Flame, Activity, PersonStanding,
     Heart, Zap, Target, Trophy, Star, Timer, BarChart2,
@@ -23,6 +24,7 @@ function resolveIcon(name) {
 function ServiceCard({ service, className }) {
     const Icon = resolveIcon(service.icon);
     const hasImage = Boolean(service.image);
+    const webpImage = toWebpUrl(service.image);
 
     return (
         <div className={cn(
@@ -33,13 +35,18 @@ function ServiceCard({ service, className }) {
             {/* Background Image */}
             <div className="absolute inset-0">
                 {hasImage ? (
-                    <img
-                        src={service.image}
-                        alt={service.imageAlt || service.title}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40"
-                    />
+                    <picture className="block w-full h-full">
+                        {webpImage && <source srcSet={webpImage} type="image/webp" />}
+                        <img
+                            src={service.image}
+                            alt={service.imageAlt || service.title}
+                            width={600}
+                            height={400}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40"
+                        />
+                    </picture>
                 ) : (
                     /* Fallback gradient when no image */
                     <div className="w-full h-full bg-gradient-to-br from-slate-800 to-slate-900" />
@@ -90,10 +97,10 @@ export default function Services({ services = [], sectionConfig = {} }) {
 
     // Fallback to hardcoded defaults if DB is empty (graceful degradation)
     const items = services.length > 0 ? services : [
-        { id: 'powerlifting',    title: 'Powerlifting',          description: 'Master the big three lifts with proper form, programming, and safety. Build raw strength.',                                   image: '/images/8.png', imageAlt: 'Powerlifting', icon: 'Dumbbell',       ctaLabel: 'Learn More' },
-        { id: 'weight-loss',     title: 'Weight Loss',           description: 'Sustainable fat loss through customized nutrition plans and high-intensity training.',                                          image: '/images/7.png', imageAlt: 'Weight Loss',  icon: 'Flame',          ctaLabel: 'Learn More' },
-        { id: 'muscle-building', title: 'Muscle Building',       description: 'Hypertrophy-focused training designed to maximize muscle growth and aesthetic proportions.',                                     image: '/images/5.png', imageAlt: 'Muscle Building', icon: 'Activity',    ctaLabel: 'Learn More' },
-        { id: 'stretching',      title: 'Stretching & Mobility', description: 'Improve flexibility, prevent injuries, and enhance overall functional movement.',                                                image: '/images/6.png', imageAlt: 'Stretching', icon: 'PersonStanding', ctaLabel: 'Learn More' },
+        { id: 'powerlifting',    title: 'Powerlifting',          description: 'Master the big three lifts with proper form, programming, and safety. Build raw strength.',                                   image: '/images/8.webp', imageAlt: 'Powerlifting', icon: 'Dumbbell',       ctaLabel: 'Learn More' },
+        { id: 'weight-loss',     title: 'Weight Loss',           description: 'Sustainable fat loss through customized nutrition plans and high-intensity training.',                                          image: '/images/7.webp', imageAlt: 'Weight Loss',  icon: 'Flame',          ctaLabel: 'Learn More' },
+        { id: 'muscle-building', title: 'Muscle Building',       description: 'Hypertrophy-focused training designed to maximize muscle growth and aesthetic proportions.',                                     image: '/images/5.webp', imageAlt: 'Muscle Building', icon: 'Activity',    ctaLabel: 'Learn More' },
+        { id: 'stretching',      title: 'Stretching & Mobility', description: 'Improve flexibility, prevent injuries, and enhance overall functional movement.',                                                image: '/images/6.webp', imageAlt: 'Stretching', icon: 'PersonStanding', ctaLabel: 'Learn More' },
     ];
 
     return (
@@ -102,7 +109,7 @@ export default function Services({ services = [], sectionConfig = {} }) {
 
                 <div ref={titleRef} className="reveal-up flex flex-col lg:flex-row justify-between items-end gap-6 mb-12 lg:mb-20">
                     <div className="max-w-2xl">
-                        <h2 className="text-sm font-bold text-[var(--color-primary-dark)] uppercase tracking-widest mb-2">
+                        <h2 className="text-sm font-bold text-[var(--color-primary-text)] uppercase tracking-widest mb-2">
                             {eyebrow}
                         </h2>
                         <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 uppercase italic tracking-tight">

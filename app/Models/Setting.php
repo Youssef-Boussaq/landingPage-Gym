@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
@@ -11,4 +12,11 @@ class Setting extends Model
         'value',
         'type',
     ];
+
+    protected static function booted(): void
+    {
+        $clearCache = static fn () => Cache::forget('settings.appearance');
+        static::saved($clearCache);
+        static::deleted($clearCache);
+    }
 }

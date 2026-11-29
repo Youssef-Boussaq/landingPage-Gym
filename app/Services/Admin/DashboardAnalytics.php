@@ -40,6 +40,7 @@ class DashboardAnalytics
             ->all();
 
         $recentOrders = (clone $orders)
+            ->with('items.product')
             ->latest('created_at')
             ->latest('id')
             ->limit(8)
@@ -99,13 +100,22 @@ class DashboardAnalytics
             ? (float) $this->paidItems($filters, $start, $end)->sum(DB::raw('quantity * unit_price'))
             : (float) ($row->total_revenue ?? 0);
         $paidOrders = (int) ($row->paid_orders ?? 0);
+        $paidItems = $this->paidItems($filters, $start, $end)
+            ->leftJoin('products', 'products.id', '=', 'order_items.product_id')
+            ->selectRaw("SUM(CASE WHEN COALESCE(order_items.product_type, products.type, 'physical') = 'digital' THEN order_items.quantity ELSE 0 END) as digital")
+            ->selectRaw('SUM(order_items.quantity) as total')
+            ->first();
+        $totalItems = (int) ($paidItems->total ?? 0);
+        $digitalItems = (int) ($paidItems->digital ?? 0);
 
         return [
             'total_revenue' => $revenue,
             'total_orders' => (int) ($row->total_orders ?? 0),
             'average_order_value' => $paidOrders > 0 ? round($revenue / $paidOrders, 2) : 0.0,
             'paid_orders' => $paidOrders,
-            'products_sold' => (int) $this->paidItems($filters, $start, $end)->sum('quantity'),
+            'products_sold' => $totalItems,
+            'digital_products_sold' => $digitalItems,
+            'physical_products_sold' => $totalItems - $digitalItems,
             'pending_orders' => (int) ($row->pending_orders ?? 0),
             'cancelled_orders' => (int) ($row->cancelled_orders ?? 0),
             'total_customers' => (int) ($row->total_customers ?? 0),

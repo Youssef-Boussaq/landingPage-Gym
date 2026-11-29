@@ -16,6 +16,9 @@ class StripeWebhookController extends Controller
         $payload = $request->getContent();
         $signature = $request->header('Stripe-Signature');
         $webhookSecret = config('services.stripe.webhook_secret');
+        if (!is_string($webhookSecret) || trim($webhookSecret) === '') {
+            return response()->json(['message' => 'Stripe webhook unavailable'], 503);
+        }
 
         try {
             $event = Webhook::constructEvent(
@@ -56,7 +59,7 @@ class StripeWebhookController extends Controller
             ]
         );
 
-        if ($webhookEvent->wasAlreadyProcessed() || $webhookEvent->status === 'processing') {
+        if ($webhookEvent->wasAlreadyProcessed()) {
             return response()->json([
                 'received' => true,
             ]);

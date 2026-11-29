@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight, Award, Dumbbell } from "lucide-react";
 import { useReveal } from "@/hooks/useReveal";
+import { toWebpUrl } from "@/lib/image";
 
 /**
  * About / AboutCoach landing section.
@@ -24,7 +25,7 @@ const About = ({ config = {} }) => {
     const coachHeading         = config.coach_heading        ?? "Discipline.\nExperience.\nResults.";
     const coachDescription     = config.coach_description    ?? "A passion for fitness built through discipline, consistency, and the constant pursuit of becoming stronger — both physically and mentally.";
     const coachStatement       = config.coach_statement      ?? "Strength is built daily";
-    const coachImageUrl        = config.coach_image_url      ?? "/images/3.png";
+    const coachImageUrl        = config.coach_image_url      ?? "/images/3.webp";
     const coachImageAlt        = config.coach_image_alt      ?? "Fit Youness coach";
     const coachNumber          = config.coach_number         ?? "01";
 
@@ -33,7 +34,7 @@ const About = ({ config = {} }) => {
     const certHeadingHighlight = config.cert_heading_highlight ?? "Certified.";
     const certDescription      = config.cert_description     ?? "Knowledge behind the training. Professional certification in fitness and nutrition, combining proven training principles with a personalized approach to help every client progress with confidence.";
     const certStatement        = config.cert_statement       ?? "Knowledge • Training • Nutrition";
-    const certImageUrl         = config.cert_image_url       ?? "/images/4.png";
+    const certImageUrl         = config.cert_image_url       ?? "/images/4.webp";
     const certImageAlt         = config.cert_image_alt       ?? "IFBB certified coach";
     const certNumber           = config.cert_number          ?? "02";
 
@@ -42,8 +43,11 @@ const About = ({ config = {} }) => {
     const ctaLabel             = config.cta_label            ?? "Start your journey";
     const ctaHref              = config.cta_href             ?? "#contact";
 
+    const coachImageWebp = toWebpUrl(coachImageUrl);
+    const certImageWebp = toWebpUrl(certImageUrl);
+
     // Render multi-line headings respecting \n
-    const renderLines = (text, highlightText, highlightClass = "text-[var(--color-primary)]") => {
+    const renderLines = (text, highlightText, highlightClass = "text-[var(--color-primary-text)]") => {
         const lines = text.split("\n");
         return lines.map((line, i) => {
             const isLast = i === lines.length - 1;
@@ -72,20 +76,20 @@ const About = ({ config = {} }) => {
                     className="reveal mb-16 max-w-3xl lg:mb-24"
                 >
                     <div className="mb-5 flex items-center gap-3">
-                        <span className="h-px w-10 bg-[var(--color-primary)]" />
-                        <span className="font-inter text-xs font-semibold uppercase tracking-[0.25em] text-black/50">
+                        <span className="h-px w-10 bg-[var(--color-primary-text)]" />
+                        <span className="font-inter text-xs font-semibold uppercase tracking-[0.25em] text-slate-600">
                             {eyebrow}
                         </span>
                     </div>
 
                     <h2 className="font-archivo text-5xl uppercase leading-[0.9] tracking-[-0.04em] sm:text-6xl lg:text-8xl">
                         {heading}
-                        <span className="block text-[var(--color-primary)]">
+                        <span className="block text-[var(--color-primary-text)]">
                             {headingHighlight}
                         </span>
                     </h2>
 
-                    <p className="mt-7 max-w-xl font-inter text-base leading-7 text-black/60 sm:text-lg">
+                    <p className="mt-7 max-w-xl font-inter text-base leading-7 text-slate-700 sm:text-lg">
                         {description}
                     </p>
                 </div>
@@ -98,13 +102,18 @@ const About = ({ config = {} }) => {
                     {/* IMAGE */}
                     <div ref={coachImageRef} className="reveal reveal-left relative mx-auto w-full max-w-[300px] sm:max-w-[320px] lg:max-w-[350px]">
                         <div className="group relative aspect-[9/16]">
-                            <img
-                                src={coachImageUrl}
-                                alt={coachImageAlt}
-                                loading="lazy"
-                                decoding="async"
-                                className="h-full w-full object-contain object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:-translate-y-1 group-hover:scale-[1.015]"
-                            />
+                            <picture className="block h-full w-full">
+                                {coachImageWebp && <source srcSet={coachImageWebp} type="image/webp" />}
+                                <img
+                                    src={coachImageUrl}
+                                    alt={coachImageAlt}
+                                    width={350}
+                                    height={622}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="h-full w-full object-contain object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:-translate-y-1 group-hover:scale-[1.015]"
+                                />
+                            </picture>
                             <span className="absolute left-0 top-4 font-archivo text-4xl leading-none text-black/[0.06] transition-all duration-700 ease-out group-hover:-translate-x-1 group-hover:text-[var(--color-primary)]/30">
                                 {coachNumber}
                             </span>
@@ -123,22 +132,22 @@ const About = ({ config = {} }) => {
                             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-primary)]/15">
                                 <Dumbbell size={18} />
                             </span>
-                            <span className="font-inter text-xs font-bold uppercase tracking-[0.2em] text-black/45">
+                            <span className="font-inter text-xs font-bold uppercase tracking-[0.2em] text-slate-600">
                                 {coachLabel}
                             </span>
                         </div>
 
                         <h3 className="font-archivo text-4xl uppercase leading-[0.95] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
-                            {renderLines(coachHeading, "Results.", "text-black/25")}
+                            {renderLines(coachHeading, "Results.", "text-slate-600")}
                         </h3>
 
-                        <p className="mt-7 max-w-lg font-inter text-base leading-8 text-black/60 sm:text-lg">
+                        <p className="mt-7 max-w-lg font-inter text-base leading-8 text-slate-700 sm:text-lg">
                             {coachDescription}
                         </p>
 
                         <div className="mt-9 flex items-center gap-4">
-                            <span className="h-px w-14 bg-[var(--color-primary)]" />
-                            <span className="font-inter text-xs font-semibold uppercase tracking-[0.18em] text-black/40">
+                            <span className="h-px w-14 bg-[var(--color-primary-text)]" />
+                            <span className="font-inter text-xs font-semibold uppercase tracking-[0.18em] text-slate-600">
                                 {coachStatement}
                             </span>
                         </div>
@@ -157,9 +166,9 @@ const About = ({ config = {} }) => {
                     >
                         <div className="mb-6 flex items-center gap-3">
                             <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--color-primary)]/15">
-                                <Award size={19} />
+                                <Award size={19} aria-hidden="true" />
                             </span>
-                            <span className="font-inter text-xs font-bold uppercase tracking-[0.2em] text-black/45">
+                            <span className="font-inter text-xs font-bold uppercase tracking-[0.2em] text-slate-600">
                                 {certEyebrow}
                             </span>
                         </div>
@@ -167,18 +176,18 @@ const About = ({ config = {} }) => {
                         <h3 className="font-archivo text-4xl uppercase leading-[0.95] tracking-[-0.03em] sm:text-5xl lg:text-6xl">
                             {certHeading}
                             <br />
-                            <span className="text-[var(--color-primary)]">
+                            <span className="text-[var(--color-primary-text)]">
                                 {certHeadingHighlight}
                             </span>
                         </h3>
 
-                        <p className="mt-7 max-w-lg font-inter text-base leading-8 text-black/60 sm:text-lg">
+                        <p className="mt-7 max-w-lg font-inter text-base leading-8 text-slate-700 sm:text-lg">
                             {certDescription}
                         </p>
 
                         <div className="mt-9 inline-flex items-center gap-3">
-                            <span className="h-2 w-2 rounded-full bg-[var(--color-primary)]" />
-                            <span className="font-inter text-xs font-bold uppercase tracking-[0.15em] text-black/45">
+                            <span className="h-2 w-2 rounded-full bg-[var(--color-primary-text)]" />
+                            <span className="font-inter text-xs font-bold uppercase tracking-[0.15em] text-slate-600">
                                 {certStatement}
                             </span>
                         </div>
@@ -187,13 +196,18 @@ const About = ({ config = {} }) => {
                     {/* CERTIFICATE IMAGE */}
                     <div ref={certificateImageRef} className="reveal reveal-right order-1 relative mx-auto w-full max-w-[300px] sm:max-w-[320px] lg:max-w-[350px] lg:order-2">
                         <div className="group relative aspect-[9/16]">
-                            <img
-                                src={certImageUrl}
-                                alt={certImageAlt}
-                                loading="lazy"
-                                decoding="async"
-                                className="h-full w-full object-contain object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:-translate-y-1 group-hover:scale-[1.015]"
-                            />
+                            <picture className="block h-full w-full">
+                                {certImageWebp && <source srcSet={certImageWebp} type="image/webp" />}
+                                <img
+                                    src={certImageUrl}
+                                    alt={certImageAlt}
+                                    width={350}
+                                    height={622}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="h-full w-full object-contain object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform group-hover:-translate-y-1 group-hover:scale-[1.015]"
+                                />
+                            </picture>
                             <span className="absolute right-0 top-4 font-archivo text-4xl leading-none text-black/[0.06] transition-all duration-700 ease-out group-hover:translate-x-1 group-hover:text-[var(--color-primary)]/30">
                                 {certNumber}
                             </span>
@@ -211,7 +225,7 @@ const About = ({ config = {} }) => {
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
 
                         <p className="font-archivo text-2xl uppercase leading-tight tracking-[-0.02em] sm:text-3xl">
-                            {renderLines(bottomStatement, bottomHighlight, "text-black/25")}
+                            {renderLines(bottomStatement, bottomHighlight, "text-slate-600")}
                         </p>
 
                         <a

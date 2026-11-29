@@ -3,6 +3,7 @@ import InputError from '@/Components/InputError';
 import InputLabel from '@/Components/InputLabel';
 import RichTextEditor from '@/Components/Admin/RichTextEditor';
 import ProductCategorySelector from '@/Components/Admin/Product/ProductCategorySelector';
+import DigitalFileField from '@/Components/Admin/Product/DigitalFileField';
 
 import { useEffect, useMemo, useState } from 'react';
 export default function ProductForm({
@@ -12,6 +13,9 @@ export default function ProductForm({
     existingImages = [],
     filesRef,
     uploadToken,
+    digitalFile,
+    uploadProgress,
+    submitting,
 }) {
     /*
     |--------------------------------------------------------------------------
@@ -311,7 +315,7 @@ export default function ProductForm({
                                         key={type.value ?? type}
                                         value={type.value ?? type}
                                     >
-                                        {type.label ?? type}
+                                        {type.label ?? (type === 'digital' ? 'Produit numérique' : 'Produit physique')}
                                     </option>
                                 ))}
                             </select>
@@ -433,8 +437,7 @@ export default function ProductForm({
                         />
                     </div>
 
-                    {/* Stock */}
-                    <div>
+                    {form.data.type !== 'digital' && <div>
                         <InputLabel
                             htmlFor="stock_quantity"
                             value="Stock"
@@ -463,10 +466,14 @@ export default function ProductForm({
                             }
                             className="mt-2"
                         />
-                    </div>
+                    </div>}
                 </div>
 
-                {/* Manage stock */}
+                {form.data.type === 'digital' ? (
+                    <DigitalFileField file={form.data.digital_file} existing={digitalFile}
+                        onChange={(file) => form.setData('digital_file', file)} progress={uploadProgress}
+                        disabled={submitting} error={form.errors.digital_file} />
+                ) : <>
                 <label className="mt-6 flex cursor-pointer items-center gap-3">
                     <input
                         type="checkbox"
@@ -491,6 +498,7 @@ export default function ProductForm({
                     message={form.errors.manage_stock}
                     className="mt-2"
                 />
+                </>}
             </section>
 
             {/* =========================================================

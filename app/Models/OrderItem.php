@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ProductType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -16,6 +17,8 @@ class OrderItem extends Model
     protected $fillable = [
         'order_id',
         'product_id',
+        'product_type',
+        'digital_deliverable_id',
         'quantity',
         'unit_price',
     ];
@@ -35,6 +38,16 @@ class OrderItem extends Model
 
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Product::class)->withTrashed();
+    }
+
+    public function digitalDeliverable(): BelongsTo
+    {
+        return $this->belongsTo(DigitalDeliverable::class);
+    }
+
+    public function isDigital(): bool
+    {
+        return ($this->product_type ?? $this->product?->type?->value) === ProductType::DIGITAL->value;
     }
 }

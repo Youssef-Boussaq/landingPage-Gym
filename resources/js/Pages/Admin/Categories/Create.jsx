@@ -16,19 +16,19 @@ export default function CategoryCreate({ parentOptions = [] }) {
     });
 
     return (
-        <AdminLayout title="Create category">
+        <AdminLayout title="Créer une catégorie">
             <AdminBreadcrumbs
                 items={[
-                    { label: 'Admin', href: route('admin.dashboard') },
-                    { label: 'Categories', href: route('admin.categories.index') },
-                    { label: 'Create' },
+                    { label: 'Administration', href: route('admin.dashboard') },
+                    { label: 'Catégories', href: route('admin.categories.index') },
+                    { label: 'Créer' },
                 ]}
             />
-            <h1 className="mb-6 font-archivo text-2xl uppercase text-slate-900">Create category</h1>
+            <h1 className="mb-6 font-archivo text-2xl uppercase text-slate-900">Créer une catégorie</h1>
             <CategoryForm
                 form={form}
                 parentOptions={parentOptions}
-                submitLabel="Create category"
+                submitLabel="Créer la catégorie"
                 onSubmit={(event) => {
                     event.preventDefault();
                     form.post(route('admin.categories.store'), { forceFormData: true });

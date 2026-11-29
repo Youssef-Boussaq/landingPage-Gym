@@ -6,6 +6,7 @@ import ProductCarousel from './ProductCarousel';
 export default function CategoryShowcase({
     category,
     products = [],
+    isFirstShowcase = false,
 }) {
     const primaryMedia = category?.media?.find(
         (media) => media.is_primary
@@ -393,7 +394,7 @@ export default function CategoryShowcase({
                                     font-semibold
                                     uppercase
                                     tracking-[0.3em]
-                                    text-black/40
+                                    text-slate-600
                                 "
                             >
                                 Shop
@@ -434,7 +435,7 @@ export default function CategoryShowcase({
                                 sm:inline-flex
                             "
                         >
-                            View all
+                            Tout voir
 
                             <ArrowRight
                                 className="
@@ -455,7 +456,7 @@ export default function CategoryShowcase({
                     {/* =================================================
                         PRODUCT CAROUSEL
                     ================================================== */}
-                    <ProductCarousel products={products} />
+                    <ProductCarousel products={products} prioritizeFirst={isFirstShowcase} />
                 </div>
             )}
         </section>

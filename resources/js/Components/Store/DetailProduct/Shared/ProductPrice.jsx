@@ -54,9 +54,9 @@ export default function ProductPrice({
                         className="
                             text-lg
                             font-medium
-                            text-slate-400
+                            text-slate-600
                             line-through
-                            dark:text-slate-500
+                            dark:text-slate-400
                             sm:text-xl
                         "
                     >
@@ -76,7 +76,7 @@ export default function ProductPrice({
                             py-0.5
                             text-xs
                             font-bold
-                            text-rose-600
+                            text-rose-700
                             dark:border-rose-500/30
                             dark:bg-rose-500/20
                             dark:text-rose-400

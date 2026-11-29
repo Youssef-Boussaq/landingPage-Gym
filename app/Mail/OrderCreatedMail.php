@@ -18,6 +18,8 @@ class OrderCreatedMail extends Mailable
 
     public function build()
     {
+        $this->order->loadMissing('items.product', 'items.digitalDeliverable');
+
         return $this
             ->subject(
                 "Nouvelle commande {$this->order->order_number}"

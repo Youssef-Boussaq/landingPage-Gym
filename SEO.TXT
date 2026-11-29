@@ -1,0 +1,700 @@
+# Full Project Optimization — Lighthouse, SEO, Performance & Code Quality
+
+## 1. Role and objective
+
+Act as a senior full-stack software engineer, web performance specialist, technical SEO expert, accessibility specialist, and software architect.
+
+Your mission is to analyze my entire existing project and implement comprehensive improvements to make it production-ready, fast, accessible, search-engine-friendly, secure, and maintainable.
+
+Target the following Lighthouse scores on both mobile and desktop:
+
+- Performance: 95–100
+- Accessibility: 100
+- Best Practices: 100
+- SEO: 100
+
+These are optimization targets, not scores to fabricate or guarantee.
+
+Do not simply provide recommendations. Inspect the actual codebase, identify problems, and implement the necessary improvements directly.
+
+## 2. Analyze the existing project
+
+Before modifying anything, thoroughly inspect:
+
+- Project architecture and folder structure.
+- Existing architecture and design documentation.
+- Frontend and backend technologies.
+- Routes and navigation.
+- Components, layouts, and templates.
+- Database models, relationships, and queries.
+- API endpoints and network requests.
+- Authentication and authorization.
+- CSS, JavaScript, and third-party dependencies.
+- Images, icons, fonts, and static assets.
+- Build configuration.
+- Existing SEO implementation.
+- Public pages and authenticated pages.
+- Production deployment configuration.
+
+Identify the root causes of performance, accessibility, SEO, and maintainability problems.
+
+Adapt your implementation to the existing technology stack. Do not migrate the project to another framework unnecessarily.
+
+## 3. Important constraints
+
+Throughout the optimization process:
+
+- Preserve the existing visual identity and UI/UX.
+- Do not remove existing functional features.
+- Do not break authentication or authorization.
+- Do not break database relationships or existing user data.
+- Do not break API contracts.
+- Preserve existing business logic.
+- Preserve payment, checkout, and digital product delivery functionality where applicable.
+- Do not introduce unnecessary dependencies.
+- Do not expose environment variables, credentials, API keys, or sensitive information.
+- Do not perform destructive database operations.
+- Do not commit or deploy changes without explicit authorization.
+- Follow the conventions and coding standards of the existing project.
+
+Improve the design only where necessary to address accessibility, responsiveness, layout stability, or performance issues.
+
+## 4. Establish a performance baseline
+
+Before implementing optimizations, run the existing application and establish a baseline whenever the environment supports it.
+
+Use appropriate tools such as:
+
+- Google Lighthouse.
+- Lighthouse CLI.
+- Chrome DevTools.
+- Bundle analyzers.
+- Browser performance profiling.
+- Network request analysis.
+- Automated accessibility testing.
+
+Test representative pages, including:
+
+- Homepage.
+- Product or service listing pages.
+- Product or service detail pages.
+- Category pages.
+- Login and registration.
+- Contact page.
+- Shopping cart and checkout, if applicable.
+- Dashboard and administration pages for performance and accessibility.
+
+Use a production build rather than relying exclusively on a development server.
+
+Record the initial scores and metrics in the optimization report. If measurements cannot be performed, clearly explain the limitation.
+
+## 5. Core Web Vitals optimization
+
+Prioritize the following Core Web Vitals targets:
+
+- Largest Contentful Paint (LCP): 2.5 seconds or less.
+- Interaction to Next Paint (INP): 200 milliseconds or less.
+- Cumulative Layout Shift (CLS): 0.1 or less.
+
+Also optimize:
+
+- First Contentful Paint (FCP).
+- Speed Index.
+- Total Blocking Time (TBT).
+- Time to First Byte (TTFB).
+- Main-thread execution time.
+- JavaScript execution time.
+
+Identify the actual causes of poor performance rather than applying generic optimizations blindly.
+
+Distinguish Lighthouse laboratory measurements from real-user Core Web Vitals data.
+
+## 6. Frontend performance optimization
+
+### JavaScript optimization
+
+- Identify and remove unused JavaScript.
+- Remove unnecessary imports and dependencies.
+- Enable effective tree shaking.
+- Implement route-based code splitting where appropriate.
+- Lazy-load non-critical components.
+- Dynamically import heavy libraries when beneficial.
+- Avoid loading scripts that are unnecessary on the current page.
+- Reduce JavaScript bundle sizes.
+- Minimize long-running main-thread tasks.
+- Optimize expensive event handlers.
+- Prevent redundant API calls.
+- Eliminate unnecessary component re-renders.
+- Apply memoization only when there is a measurable benefit.
+- Clean up event listeners and subscriptions.
+- Avoid excessive DOM manipulation.
+- Reduce unnecessary client-side computation.
+
+### CSS optimization
+
+- Remove unused CSS safely.
+- Eliminate duplicate styles.
+- Minify production CSS.
+- Reduce render-blocking stylesheets.
+- Optimize critical CSS where beneficial.
+- Review Tailwind CSS content scanning or the equivalent configuration.
+- Avoid overly complex CSS selectors.
+- Reduce unnecessary animations and transitions.
+- Prefer transform and opacity for performant animations.
+- Respect the user's reduced-motion preferences.
+
+### Rendering optimization
+
+- Reduce unnecessary DOM depth and node count.
+- Optimize large lists and tables.
+- Use pagination or virtualization where appropriate.
+- Prevent layout thrashing.
+- Avoid unnecessary synchronous rendering.
+- Implement appropriate loading and skeleton states.
+- Reserve space for dynamically loaded content to prevent layout shifts.
+
+## 7. Image and media optimization
+
+Audit every image and media asset.
+
+Implement:
+
+- WebP or AVIF image formats where appropriate.
+- Optimized image compression without unacceptable visual degradation.
+- Responsive images using srcset and sizes.
+- Correct image width and height attributes.
+- Appropriate image aspect ratios.
+- Lazy loading for below-the-fold images.
+- Efficient thumbnails for product listings.
+- Responsive image variants when needed.
+- Descriptive alternative text for meaningful images.
+- Empty alternative text for purely decorative images.
+- Optimized SVG icons.
+- Removal of genuinely unused assets.
+
+For the main above-the-fold or LCP image:
+
+- Do not apply lazy loading.
+- Ensure it is discoverable early by the browser.
+- Consider fetchpriority="high" when appropriate.
+- Preload it only when testing demonstrates a benefit.
+
+Avoid downloading oversized images for small display containers.
+
+## 8. Font optimization
+
+Review all local and external fonts.
+
+- Prefer optimized WOFF2 files.
+- Remove unused font families and weights.
+- Use font-display appropriately.
+- Preload only genuinely critical fonts.
+- Avoid excessive font requests.
+- Implement suitable fallback fonts.
+- Prevent layout shifts when custom fonts load.
+- Consider self-hosting external fonts when licensing permits and performance benefits justify it.
+
+Maintain the existing typography and visual identity.
+
+## 9. Network and resource optimization
+
+Optimize how the application requests and downloads resources.
+
+- Reduce unnecessary HTTP requests.
+- Remove duplicate network requests.
+- Defer non-critical resources.
+- Review third-party scripts and trackers.
+- Load integrations only when needed.
+- Implement appropriate browser caching.
+- Configure compression using Brotli or Gzip where supported.
+- Use fingerprinted filenames for versioned static assets.
+- Configure efficient Cache-Control headers.
+- Use preconnect, preload, and dns-prefetch selectively.
+- Avoid unnecessary redirects.
+- Identify and resolve failed requests.
+- Avoid unnecessary request waterfalls.
+
+Do not cache sensitive, private, personalized, or payment-related responses publicly.
+
+## 10. Backend performance optimization
+
+Analyze backend performance and identify bottlenecks.
+
+- Eliminate N+1 database queries.
+- Use eager loading where appropriate.
+- Optimize expensive SQL queries.
+- Select only required database columns.
+- Review database indexes based on real query patterns.
+- Optimize filtering, searching, and sorting.
+- Implement server-side pagination.
+- Avoid retrieving unnecessary records.
+- Reduce oversized API responses.
+- Cache frequently accessed public data where appropriate.
+- Implement safe cache invalidation.
+- Optimize serializers and API resources.
+- Move suitable expensive background operations to queues when supported.
+- Avoid blocking requests with unnecessary external operations.
+- Review session and middleware overhead.
+
+Do not introduce caching that causes stale prices, incorrect stock information, authentication problems, or data leakage.
+
+## 11. Laravel-specific optimization
+
+If the project uses Laravel, review and optimize:
+
+- Eloquent relationships.
+- Eager loading.
+- Query builders.
+- Controllers and services.
+- Middleware.
+- API resources.
+- Blade templates and components.
+- Configuration files.
+- Route registration.
+- Vite integration.
+- Cache configuration.
+- Queue configuration.
+- Database migrations and indexes.
+
+Evaluate appropriate production optimization commands, including:
+
+- php artisan optimize
+- php artisan config:cache
+- php artisan route:cache
+- php artisan view:cache
+
+Only apply commands that are compatible with the existing Laravel version and application architecture.
+
+Ensure that production debug mode is disabled.
+
+Review whether unnecessary service providers, packages, or middleware are affecting response time.
+
+Do not introduce infrastructure requirements such as Redis, Docker, or a dedicated server unless there is a clear need and existing hosting supports them.
+
+## 12. Technical SEO optimization
+
+Implement comprehensive technical SEO across all public, indexable pages.
+
+### Page metadata
+
+Every relevant page should have:
+
+- A unique and descriptive HTML title.
+- A unique and meaningful meta description.
+- A correct canonical URL.
+- Appropriate robots directives.
+- A correct HTML lang attribute.
+- Correct character encoding.
+- A responsive viewport declaration.
+- Relevant Open Graph metadata.
+- Relevant Twitter/X card metadata.
+
+Generate metadata dynamically for products, categories, articles, and other database-driven pages.
+
+Avoid duplicate titles, duplicate descriptions, keyword stuffing, and misleading metadata.
+
+### Semantic HTML
+
+Use meaningful HTML elements, including:
+
+- header
+- nav
+- main
+- section
+- article
+- aside
+- footer
+
+Maintain a logical heading hierarchy with a clear primary page heading.
+
+Use links for navigation and buttons for interactive actions.
+
+Ensure important page content is understandable without relying entirely on JavaScript execution.
+
+### URL optimization
+
+Implement and verify:
+
+- Clean and descriptive URLs.
+- Human-readable slugs.
+- Consistent URL formatting.
+- Correct canonicalization.
+- Correct HTTP status codes.
+- Permanent redirects when existing public URLs must change.
+- No unnecessary redirect chains.
+- No broken internal links.
+
+Avoid changing existing indexed URLs unless necessary.
+
+### Sitemap
+
+Create or improve a valid XML sitemap.
+
+The sitemap must:
+
+- Include only canonical, public, indexable URLs.
+- Include relevant products, categories, articles, and public pages.
+- Exclude authentication, private, and administrative pages.
+- Use absolute production URLs.
+- Use accurate lastmod values when available.
+- Update appropriately when content changes.
+
+Ensure the sitemap is referenced in robots.txt.
+
+### Robots.txt and indexing
+
+Create or review robots.txt.
+
+- Allow search engines to access legitimate public content.
+- Avoid accidentally blocking important CSS and JavaScript resources.
+- Review duplicate and low-value URL patterns.
+- Reference the XML sitemap.
+- Apply noindex directives where pages should not appear in search results.
+
+Exclude private dashboards, account pages, checkout pages, and administrative pages from indexing where appropriate.
+
+Never treat robots.txt or noindex as a substitute for authentication and authorization.
+
+### JavaScript SEO
+
+If the project uses React or another client-side framework:
+
+- Determine whether important public content is rendered only on the client.
+- Review whether search engines can access meaningful page content.
+- Ensure public pages have correct page-specific metadata.
+- Evaluate server-side rendering, static generation, or prerendering if necessary.
+- Ensure pages return correct HTTP status codes.
+- Avoid serving identical metadata across all public routes.
+
+Do not migrate the entire application unnecessarily. Choose an approach compatible with the existing architecture.
+
+## 13. Structured data and rich results
+
+Implement valid JSON-LD structured data where appropriate.
+
+Consider the following Schema.org types:
+
+- Organization
+- WebSite
+- Product
+- Offer
+- BreadcrumbList
+- Article
+- BlogPosting
+- LocalBusiness
+
+For e-commerce product pages, include accurate information such as:
+
+- Product name.
+- Product description.
+- Product images.
+- Price.
+- Currency.
+- Availability.
+- Brand, when applicable.
+- SKU, when available.
+- Genuine ratings and reviews, when available.
+
+Generate structured data dynamically from actual application data.
+
+Never invent ratings, reviews, prices, or business information.
+
+Validate the structured data using appropriate validation tools when available.
+
+## 14. E-commerce SEO optimization
+
+If the application includes e-commerce functionality:
+
+- Optimize individual product pages.
+- Optimize category and collection pages.
+- Implement breadcrumb navigation.
+- Improve internal linking between related products.
+- Ensure unique product metadata.
+- Ensure products have meaningful descriptions.
+- Handle product variants and duplicate URLs correctly.
+- Review faceted navigation and filter-generated URLs.
+- Prevent unnecessary indexing of duplicate search and filter pages.
+- Ensure unavailable products are handled appropriately.
+- Maintain accurate pricing and availability metadata.
+- Protect private digital product download URLs.
+- Ensure checkout and payment functionality remain secure.
+
+Do not modify Stripe or other payment verification logic merely to improve performance scores.
+
+Do not invent business information or product descriptions that misrepresent the actual products.
+
+## 15. Accessibility optimization
+
+Audit the application against WCAG 2.2 Level AA principles where applicable.
+
+Improve:
+
+- Text and background color contrast.
+- Keyboard navigation.
+- Visible focus indicators.
+- Form labels and descriptions.
+- Accessible validation messages.
+- Semantic buttons and links.
+- Image alternative text.
+- Accessible icons.
+- Dialog and modal accessibility.
+- Dropdown and menu accessibility.
+- Heading hierarchy.
+- Screen-reader compatibility.
+- Responsive layouts.
+- Touch target sizes.
+- Reduced-motion support.
+- Accessible loading and status messages.
+
+Ensure interactive components can be operated using a keyboard.
+
+For modals, implement appropriate focus management, Escape-key behavior, and focus restoration.
+
+Use ARIA attributes only when necessary and prefer native HTML semantics.
+
+Test accessibility beyond automated Lighthouse checks because a perfect automated score does not guarantee complete accessibility.
+
+## 16. Mobile and responsive optimization
+
+Adopt a mobile-first optimization approach.
+
+Test the application across representative viewport widths:
+
+- 320px
+- 375px
+- 390px
+- 768px
+- 1024px
+- 1440px
+- 1920px
+
+Ensure:
+
+- No unintended horizontal scrolling.
+- No overlapping elements.
+- No clipped or inaccessible content.
+- Readable typography.
+- Appropriate spacing.
+- Accessible mobile navigation.
+- Responsive images.
+- Functional forms.
+- Stable layouts.
+- Responsive tables and dashboards.
+- Fast loading on slower mobile connections.
+
+Preserve the existing design across different screen sizes.
+
+## 17. Best practices and security
+
+Improve browser and application best practices.
+
+- Resolve browser console errors.
+- Resolve failed resource requests.
+- Review deprecated APIs.
+- Remove unnecessary debugging code.
+- Review outdated or vulnerable dependencies.
+- Ensure HTTPS compatibility.
+- Prevent mixed-content issues.
+- Review CSRF protection.
+- Review XSS prevention.
+- Review input validation.
+- Review output escaping.
+- Verify authorization on protected routes.
+- Review cookie security.
+- Review CORS configuration.
+- Review safe file upload and download handling.
+
+Evaluate suitable security headers, including:
+
+- Content-Security-Policy.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+- Frame protection using CSP frame-ancestors or appropriate alternatives.
+
+Enable HSTS only when the HTTPS production configuration supports it safely.
+
+Ensure security policies remain compatible with required integrations such as Stripe.
+
+Do not disable security features to improve performance metrics.
+
+## 18. Code quality and architecture
+
+Refactor problematic code while respecting the existing architecture.
+
+- Remove confirmed dead code.
+- Remove unused imports.
+- Reduce duplicated logic.
+- Improve component reusability.
+- Separate business logic from presentation.
+- Simplify unnecessarily complex functions.
+- Improve naming conventions.
+- Improve error handling.
+- Improve maintainability.
+- Follow existing formatting and linting standards.
+- Review unnecessary dependencies.
+- Use consistent project conventions.
+- Preserve backward compatibility.
+
+Avoid excessive abstraction, unnecessary design patterns, and complete rewrites of functional modules.
+
+Prioritize changes that provide measurable benefits.
+
+## 19. Production build and hosting optimization
+
+Review the complete production build configuration.
+
+If applicable:
+
+- Optimize Vite configuration.
+- Enable JavaScript and CSS minification.
+- Optimize asset hashing.
+- Review source map exposure.
+- Verify production environment settings.
+- Review Apache or Nginx configuration.
+- Review .htaccess rules.
+- Configure static resource caching.
+- Review compression configuration.
+- Optimize production asset delivery.
+- Verify production URLs and canonical domains.
+
+Keep the implementation compatible with the actual hosting environment, including shared hosting where applicable.
+
+Do not assume that root access, custom server software, or paid infrastructure is available.
+
+If an optimization requires unavailable hosting permissions, document it separately.
+
+## 20. Testing and regression prevention
+
+After implementing improvements, verify that all existing functionality still works.
+
+Run available:
+
+- Unit tests.
+- Integration tests.
+- Feature tests.
+- End-to-end tests.
+- Linting.
+- Type checking.
+- Production build checks.
+- Accessibility audits.
+- Lighthouse audits.
+
+Manually or automatically verify critical user flows:
+
+- Navigation.
+- Authentication.
+- Registration.
+- Profile management.
+- Product browsing.
+- Search and filtering.
+- Form submissions.
+- Shopping cart.
+- Checkout using the payment provider's test mode.
+- Digital product delivery and authorization.
+- Administration functionality.
+- Error pages.
+- Mobile responsiveness.
+
+Fix regressions introduced by the optimization work.
+
+Do not perform real payment transactions during testing.
+
+## 21. Final Lighthouse validation
+
+Run Lighthouse again after completing the implementation.
+
+Test representative public pages on mobile and desktop.
+
+Where possible, perform at least three runs under consistent conditions and report median results.
+
+Compare the before and after values for:
+
+- Performance score.
+- Accessibility score.
+- Best Practices score.
+- SEO score.
+- LCP.
+- FCP.
+- CLS.
+- TBT.
+- Speed Index.
+- JavaScript bundle size.
+- CSS bundle size.
+- Transferred resource size.
+- Network request count.
+
+Measure INP using suitable interaction testing or real-user data when available, rather than incorrectly treating TBT as INP.
+
+Investigate remaining significant Lighthouse warnings and resolve them when reasonably possible.
+
+Do not manipulate Lighthouse detection, hide content from the audit, or fabricate test results.
+
+## 22. Documentation and final report
+
+Create a file named OPTIMIZATION_REPORT.md in the project root.
+
+Include the following sections:
+
+1. Executive summary.
+2. Initial project audit.
+3. Identified performance bottlenecks.
+4. Implemented frontend optimizations.
+5. Implemented backend optimizations.
+6. Technical SEO improvements.
+7. Accessibility improvements.
+8. Security and best-practice improvements.
+9. Modified files and explanations.
+10. Before-and-after Lighthouse results.
+11. Core Web Vitals measurements.
+12. Bundle size comparison.
+13. Tests performed and their results.
+14. Remaining issues and limitations.
+15. Production deployment instructions.
+16. Recommended future improvements.
+
+Clearly distinguish measured results from estimated improvements.
+
+If a tool, environment, or hosting limitation prevents verification, report it explicitly.
+
+## 23. Execution strategy
+
+Execute the work in the following order:
+
+Phase 1 — Inspect the complete project and establish baseline measurements.
+
+Phase 2 — Identify and prioritize issues by impact, effort, and risk.
+
+Phase 3 — Optimize frontend performance and resource loading.
+
+Phase 4 — Optimize backend performance and database queries.
+
+Phase 5 — Implement comprehensive technical SEO.
+
+Phase 6 — Improve accessibility, responsiveness, and best practices.
+
+Phase 7 — Refactor code and improve production configuration.
+
+Phase 8 — Run tests and fix regressions.
+
+Phase 9 — Re-run Lighthouse and compare measured results.
+
+Phase 10 — Generate the final optimization report.
+
+Start with high-impact, low-risk improvements before making architectural changes.
+
+## Final instructions
+
+Do not stop after analyzing the project or generating a list of recommendations.
+
+Make the actual code changes necessary to achieve the objectives.
+
+Work autonomously through the optimization phases, preserve existing functionality, and verify changes continuously.
+
+Avoid unnecessary questions when the answer can be determined by inspecting the codebase.
+
+Request confirmation before destructive operations, major architectural migrations, or changes requiring additional paid infrastructure.
+
+The final result should be a fast, professional, accessible, SEO-friendly, secure, maintainable, and production-ready web application.
+
+Start by inspecting the entire repository and establishing the initial optimization plan, then proceed with implementation.

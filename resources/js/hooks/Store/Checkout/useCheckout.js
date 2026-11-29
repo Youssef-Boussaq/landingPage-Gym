@@ -1,7 +1,9 @@
 
 import { useForm } from '@inertiajs/react';
+import { useState } from 'react';
 
 export default function useCheckout(checkoutMode = 'cart') {
+    const [checkoutToken] = useState(() => globalThis.crypto?.randomUUID?.() ?? null);
     const {
         data,
         setData,
@@ -11,6 +13,7 @@ export default function useCheckout(checkoutMode = 'cart') {
         reset,
     } = useForm({
         checkout_mode: checkoutMode,
+        checkout_token: checkoutToken,
 
         customer_name: '',
         customer_email: '',

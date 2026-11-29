@@ -52,7 +52,7 @@ class CartController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        if ($product->manage_stock) {
+        if ($product->tracksStock()) {
             $availableStock = $this->getAvailableStock($product);
 
             if ($availableStock <= 0) {
@@ -128,7 +128,7 @@ class CartController extends Controller
         |--------------------------------------------------------------------------
         */
 
-        if ($product->manage_stock) {
+        if ($product->tracksStock()) {
             $availableStock = $this->getAvailableStock($product);
 
             if ($availableStock <= 0) {
@@ -168,7 +168,7 @@ class CartController extends Controller
             continue;
         }
 
-        if (!$product->manage_stock) {
+        if (!$product->tracksStock()) {
             $item['stock_available'] = true;
             $item['available_stock'] = null;
             continue;

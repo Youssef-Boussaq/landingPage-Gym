@@ -16,7 +16,7 @@ export default function ProductInfo({
         <div className="flex flex-col space-y-4">
             <div>
                 {categoryName && (
-                    <span className="inline-block mb-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--color-primary)] font-inter">
+                    <span className="inline-block mb-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[var(--color-primary-text)] dark:text-[var(--color-primary)] font-inter">
                         {categoryName}
                     </span>
                 )}

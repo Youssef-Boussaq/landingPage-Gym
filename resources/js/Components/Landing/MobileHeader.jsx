@@ -1,6 +1,6 @@
 
 
-import { User } from 'lucide-react';
+import { LayoutDashboard, User } from 'lucide-react';
 import { Link } from '@inertiajs/react';
 
 import CartButton from '../Store/Cart/CartButton';
@@ -13,6 +13,7 @@ export default function MobileHeader({
 }) {
     const profileHref = user ? '/profile' : '/login';
     const profileLabel = user ? 'Profile' : 'Login';
+    const isAdmin = user?.role === 'admin';
 
     return (
         <header
@@ -34,14 +35,28 @@ export default function MobileHeader({
             "
         >
             {/* LEFT */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
+                {isAdmin && (
+                    <Link
+                        href={route('admin.dashboard')}
+                        aria-label="Tableau de bord Admin"
+                        title="Tableau de bord Admin"
+                        className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-950 text-[var(--color-primary)] shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95"
+                    >
+                        <LayoutDashboard aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                )}
+
                 <Link
                     href={profileHref}
                     aria-label={profileLabel}
+                    title={user ? 'Mon profil' : 'Connexion'}
                     className="
-                        transition-transform
-                        duration-300
-                        hover:-translate-y-1
+                        flex h-9 w-9 items-center justify-center rounded-full
+                        bg-slate-100 text-slate-800
+                        transition-all
+                        duration-200
+                        hover:bg-slate-200
                         active:scale-95
                     "
                 >
@@ -64,12 +79,7 @@ export default function MobileHeader({
                     ) : (
                         <User
                             aria-hidden="true"
-                            className="
-                                h-5
-                                w-5
-                                text-primary
-                                drop-shadow-md
-                            "
+                            className="h-4 w-4"
                         />
                     )}
                 </Link>

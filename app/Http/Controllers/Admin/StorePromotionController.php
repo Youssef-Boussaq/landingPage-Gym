@@ -7,21 +7,31 @@ use App\Http\Requests\Admin\StorePromotionRequest;
 use App\Http\Requests\Admin\UpdateStorePromotionRequest;
 use App\Models\StorePromotion;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class StorePromotionController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:120'],
+            'status' => ['nullable', 'in:active,inactive'],
+        ]);
+
         $promotions = StorePromotion::query()
+            ->when($filters['search'] ?? null, fn ($query, $search) => $query->where('title', 'like', "%{$search}%"))
+            ->when($filters['status'] ?? null, fn ($query, $status) => $query->where('is_active', $status === 'active'))
             ->orderBy('sort_order')
             ->orderByDesc('id')
-            ->get();
+            ->paginate(15)
+            ->withQueryString();
 
         return Inertia::render('Admin/StorePromotions/Index', [
             'promotions' => $promotions,
+            'filters' => $filters,
         ]);
     }
 

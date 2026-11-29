@@ -120,8 +120,8 @@ test('dashboard quick presets resolve to the expected calendar dates', function 
 test('dashboard category analytics count and rank only paid items in the selected category', function () {
     $admin = User::factory()->admin()->create();
     $category = Category::factory()->create();
-    $selectedProduct = Product::factory()->create(['title' => 'Selected product']);
-    $otherProduct = Product::factory()->create(['title' => 'Other product']);
+    $selectedProduct = Product::factory()->create(['title' => 'Selected product', 'type' => 'physical']);
+    $otherProduct = Product::factory()->create(['title' => 'Other product', 'type' => 'digital']);
     $selectedProduct->categories()->attach($category);
     $order = Order::factory()->create([
         'status' => OrderStatus::DELIVERED,
@@ -144,6 +144,8 @@ test('dashboard category analytics count and rank only paid items in the selecte
             ->where('stats.total_orders', 1)
             ->where('stats.total_revenue', 200)
             ->where('stats.products_sold', 2)
+            ->where('stats.physical_products_sold', 2)
+            ->where('stats.digital_products_sold', 0)
             ->has('topProducts', 1)
             ->where('topProducts.0.id', $selectedProduct->id)
         );

@@ -8,65 +8,67 @@ use App\Models\LandingService;
 use App\Models\LandingProgram;
 use App\Models\LandingReview;
 use App\Models\LandingTransformation;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class HomeController extends Controller
 {
+    public const CACHE_KEY = 'landing.home_payload';
+
     public function index(): Response
     {
-        // Hero
-        $heroSetting    = HeroSetting::query()->firstOrCreate(['id' => 1]);
-        $publishedHero  = $heroSetting->getEffectivePublishedConfig();
-        $heroConfig     = HeroSetting::formatForFrontend($publishedHero);
+        $payload = Cache::remember(self::CACHE_KEY, now()->addHours(6), function () {
+            $heroSetting    = HeroSetting::query()->firstOrCreate(['id' => 1]);
+            $publishedHero  = $heroSetting->getEffectivePublishedConfig();
+            $heroConfig     = HeroSetting::formatForFrontend($publishedHero);
 
-        // About
-        $aboutSetting = LandingSectionSetting::forSection('about');
-        $aboutConfig  = $aboutSetting->getEffectivePublishedConfig();
+            $aboutSetting = LandingSectionSetting::forSection('about');
+            $aboutConfig  = $aboutSetting->getEffectivePublishedConfig();
+            $aboutConfig['coach_image_url'] = LandingSectionSetting::resolveImageUrl(
+                $aboutConfig['coach_image'] ?? null, 'images/3.webp'
+            );
+            $aboutConfig['cert_image_url'] = LandingSectionSetting::resolveImageUrl(
+                $aboutConfig['cert_image'] ?? null, 'images/4.webp'
+            );
 
-        // Resolve image URLs for About
-        $aboutConfig['coach_image_url'] = LandingSectionSetting::resolveImageUrl(
-            $aboutConfig['coach_image'] ?? null, 'images/3.png'
-        );
-        $aboutConfig['cert_image_url'] = LandingSectionSetting::resolveImageUrl(
-            $aboutConfig['cert_image'] ?? null, 'images/4.png'
-        );
+            $servicesSetting = LandingSectionSetting::forSection('services');
+            $servicesConfig  = $servicesSetting->getEffectivePublishedConfig();
+            $services        = LandingService::enabled()->ordered()->get()->map->toFrontend()->values()->all();
 
-        // Services
-        $servicesSetting = LandingSectionSetting::forSection('services');
-        $servicesConfig  = $servicesSetting->getEffectivePublishedConfig();
-        $services        = LandingService::enabled()->ordered()->get()->map->toFrontend()->values();
+            $programsSetting = LandingSectionSetting::forSection('programs');
+            $programsConfig  = $programsSetting->getEffectivePublishedConfig();
+            $programs        = LandingProgram::enabled()->ordered()->get()->map->toFrontend()->values()->all();
 
-        // Programs
-        $programsSetting = LandingSectionSetting::forSection('programs');
-        $programsConfig  = $programsSetting->getEffectivePublishedConfig();
-        $programs        = LandingProgram::enabled()->ordered()->get()->map->toFrontend()->values();
+            $reviewsSetting = LandingSectionSetting::forSection('reviews');
+            $reviewsConfig  = $reviewsSetting->getEffectivePublishedConfig();
+            $reviews        = LandingReview::enabled()->ordered()->get()->map->toFrontend()->values()->all();
 
-        // Reviews
-        $reviewsSetting = LandingSectionSetting::forSection('reviews');
-        $reviewsConfig  = $reviewsSetting->getEffectivePublishedConfig();
-        $reviews        = LandingReview::enabled()->ordered()->get()->map->toFrontend()->values();
+            $transformationsSetting = LandingSectionSetting::forSection('transformations');
+            $transformationsConfig  = $transformationsSetting->getEffectivePublishedConfig();
+            $transformations        = LandingTransformation::enabled()->ordered()->get()->map->toFrontend()->values()->all();
 
-        // Transformations
-        $transformationsSetting = LandingSectionSetting::forSection('transformations');
-        $transformationsConfig  = $transformationsSetting->getEffectivePublishedConfig();
-        $transformations        = LandingTransformation::enabled()->ordered()->get()->map->toFrontend()->values();
+            return [
+                'heroConfig'             => $heroConfig,
+                'aboutConfig'            => $aboutConfig,
+                'services'               => $services,
+                'servicesConfig'         => $servicesConfig,
+                'programs'               => $programs,
+                'programsConfig'         => $programsConfig,
+                'reviews'                => $reviews,
+                'reviewsConfig'          => $reviewsConfig,
+                'transformations'        => $transformations,
+                'transformationsConfig'  => $transformationsConfig,
+            ];
+        });
 
         return Inertia::render('Welcome', [
-            'canLogin'               => \Illuminate\Support\Facades\Route::has('login'),
-            'canRegister'            => \Illuminate\Support\Facades\Route::has('register'),
-            'laravelVersion'         => app()->version(),
-            'phpVersion'             => PHP_VERSION,
-            'heroConfig'             => $heroConfig,
-            'aboutConfig'            => $aboutConfig,
-            'services'               => $services,
-            'servicesConfig'         => $servicesConfig,
-            'programs'               => $programs,
-            'programsConfig'         => $programsConfig,
-            'reviews'                => $reviews,
-            'reviewsConfig'          => $reviewsConfig,
-            'transformations'        => $transformations,
-            'transformationsConfig'  => $transformationsConfig,
+            'canLogin'       => Route::has('login'),
+            'canRegister'    => Route::has('register'),
+            'laravelVersion' => app()->version(),
+            'phpVersion'     => PHP_VERSION,
+            ...$payload,
         ]);
     }
 }

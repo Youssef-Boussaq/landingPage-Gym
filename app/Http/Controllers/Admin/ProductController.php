@@ -214,8 +214,7 @@ class ProductController extends Controller
     public function store(
         AdminProductRequest $request
     ): RedirectResponse {
-        $product = DB::transaction(
-            function () use ($request) {
+        $product = $this->persistProduct($request, function (?array $digitalFile) use ($request) {
 
                 $validated =
                     $request->validated();
@@ -246,8 +245,9 @@ class ProductController extends Controller
                         ?? null,
 
                     'stock_quantity' =>
-                        $validated['stock_quantity']
-                        ?? null,
+                        $validated['type'] === ProductType::DIGITAL->value
+                            ? null
+                            : ($validated['stock_quantity'] ?? null),
 
                     'manage_stock' =>
                         $validated['manage_stock'],
@@ -276,9 +276,12 @@ class ProductController extends Controller
                     )
                 );
 
+                if ($digitalFile) {
+                    $product->digitalDeliverable()->create($digitalFile);
+                }
+
                 return $product;
-            }
-        );
+        });
 
         return redirect()
             ->route(
@@ -341,6 +344,7 @@ class ProductController extends Controller
             'Admin/Products/Edit',
             [
                 'product' => $product,
+                'digitalFile' => $product->digitalDeliverable?->only(['original_name', 'mime_type', 'size']),
 
                 'categories' =>
                     $this->categoryOptions(),
@@ -365,8 +369,9 @@ class ProductController extends Controller
         AdminProductRequest $request,
         Product $product
     ): RedirectResponse {
-        DB::transaction(
-            function () use (
+        $this->persistProduct(
+            $request,
+            function (?array $digitalFile) use (
                 $request,
                 $product
             ) {
@@ -407,8 +412,9 @@ class ProductController extends Controller
                         ?? null,
 
                     'stock_quantity' =>
-                        $validated['stock_quantity']
-                        ?? null,
+                        $validated['type'] === ProductType::DIGITAL->value
+                            ? null
+                            : ($validated['stock_quantity'] ?? null),
 
                     'manage_stock' =>
                         $validated['manage_stock'],
@@ -513,6 +519,10 @@ class ProductController extends Controller
                         'upload_token'
                     )
                 );
+
+                if ($digitalFile) {
+                    $product->digitalDeliverable()->create($digitalFile);
+                }
             }
         );
 
@@ -532,6 +542,28 @@ class ProductController extends Controller
     | DESTROY
     |--------------------------------------------------------------------------
     */
+
+    private function persistProduct(AdminProductRequest $request, callable $persist): mixed
+    {
+        $file = $request->validated('digital_file');
+        if ($file === null) {
+            return DB::transaction(fn () => $persist(null));
+        }
+
+        $path = $file->store('files', 'digital');
+
+        try {
+            return DB::transaction(fn () => $persist([
+                'path' => $path,
+                'original_name' => $file->getClientOriginalName(),
+                'mime_type' => $file->getMimeType(),
+                'size' => $file->getSize(),
+            ]));
+        } catch (\Throwable $exception) {
+            Storage::disk('digital')->delete($path);
+            throw $exception;
+        }
+    }
 
     public function destroy(
         Product $product
@@ -973,4 +1005,4 @@ private function storeProductImage(
             "products/tmp/{$uploadToken}"
         );
     }
-} 
+}

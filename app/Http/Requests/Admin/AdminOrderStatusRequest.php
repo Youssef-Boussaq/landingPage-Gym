@@ -17,7 +17,8 @@ class AdminOrderStatusRequest extends FormRequest
         $order = $this->route('order');
 
         return $order instanceof Order
-            && ($this->user()?->can('updateStatus', $order) ?? false);
+            && ($this->user()?->can('updateStatus', $order) ?? false)
+            && $order->fulfillmentType() !== 'digital';
     }
 
     public function rules(): array

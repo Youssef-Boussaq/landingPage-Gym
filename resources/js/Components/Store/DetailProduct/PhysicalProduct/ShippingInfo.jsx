@@ -9,10 +9,10 @@ export default function ShippingInfo() {
                 </svg>
             </div>
             <div>
-                <h4 className="font-semibold text-slate-900 text-sm font-inter">
+                <h3 className="font-semibold text-slate-900 text-sm font-inter">
                     Livraison gratuite
-                </h4>
-                <p className="text-sm text-slate-500 font-inter mt-1">
+                </h3>
+                <p className="text-sm text-slate-600 font-inter mt-1">
                     Livraison estimée sous 3 à 5 jours ouvrés. Retours acceptés sous 30 jours.
                 </p>
             </div>

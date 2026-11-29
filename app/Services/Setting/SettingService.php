@@ -4,9 +4,12 @@ namespace App\Services\Setting;
 
 use App\Models\Setting;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 
 class SettingService
 {
+    public const APPEARANCE_CACHE_KEY = 'settings.appearance';
+
     /**
      * Get all settings as key => value.
      */
@@ -29,30 +32,28 @@ class SettingService
     }
 
     /**
-     * Get appearance settings.
+     * Get appearance settings (cached with model-level invalidation).
      */
     public function appearance(): array
     {
-        return [
-            'primary' => $this->get(
+        return Cache::remember(self::APPEARANCE_CACHE_KEY, now()->addHours(12), function () {
+            $keys = [
                 'appearance.primary',
-                '#9de500'
-            ),
-
-            'primary_hover' => $this->get(
                 'appearance.primary_hover',
-                '#8cd000'
-            ),
-
-            'primary_dark' => $this->get(
                 'appearance.primary_dark',
-                '#7ec000'
-            ),
-
-            'primary_light' => $this->get(
                 'appearance.primary_light',
-                '#b8f526'
-            ),
-        ];
+            ];
+
+            $values = Setting::query()
+                ->whereIn('key', $keys)
+                ->pluck('value', 'key');
+
+            return [
+                'primary'       => $values['appearance.primary'] ?? '#9de500',
+                'primary_hover' => $values['appearance.primary_hover'] ?? '#8cd000',
+                'primary_dark'  => $values['appearance.primary_dark'] ?? '#7ec000',
+                'primary_light' => $values['appearance.primary_light'] ?? '#b8f526',
+            ];
+        });
     }
 }

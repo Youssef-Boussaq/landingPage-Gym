@@ -15,10 +15,12 @@ class EnsureGuestToken
         Closure $next
     ): Response {
         if (!$request->cookie('guest_token')) {
+            $guestToken = (string) Str::uuid();
+            $request->cookies->set('guest_token', $guestToken);
             Cookie::queue(
                 Cookie::make(
                     'guest_token',
-                    (string) Str::uuid(),
+                    $guestToken,
                     60 * 24 * 30,
                     '/',
                     null,

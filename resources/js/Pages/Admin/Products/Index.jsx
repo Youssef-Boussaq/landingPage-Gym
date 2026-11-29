@@ -5,6 +5,7 @@ import AdminPagination from '@/Components/Admin/AdminPagination';
 import AdminSearchBar, { visitWithQuery } from '@/Components/Admin/AdminSearchBar';
 import AdminStatusBadge from '@/Components/Admin/AdminStatusBadge';
 import AdminLayout from '@/Layouts/AdminLayout';
+import AdminTable from '@/Components/Admin/AdminTable';
 import { formatMoney } from '@/helpers/format';
 import { Link, router } from '@inertiajs/react';
 import { useState } from 'react';
@@ -21,9 +22,9 @@ export default function ProductsIndex({ products, filters, categories, lowStockT
 
     return (
         <AdminLayout title="Produits">
-            <AdminBreadcrumbs items={[{ label: 'Admin', href: route('admin.dashboard') }, { label: 'Products' }]} />
+            <AdminBreadcrumbs items={[{ label: 'Administration', href: route('admin.dashboard') }, { label: 'Produits' }]} />
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <h1 className="font-archivo text-2xl uppercase text-slate-900">Products</h1>
+                <h1 className="font-archivo text-2xl uppercase text-slate-900">Produits</h1>
                 <Link
                     href={route('admin.products.create')}
                     className="inline-flex rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-[var(--color-primary)]"
@@ -57,19 +58,19 @@ export default function ProductsIndex({ products, filters, categories, lowStockT
             <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
                 {products.data.length === 0 ? (
                     <div className="p-6">
-                        <AdminEmptyState title="No products found." />
+                        <AdminEmptyState title="Aucun produit trouvé." />
                     </div>
                 ) : (
-                    <table className="min-w-full text-left text-sm">
+                    <AdminTable label="Produits">
                         <thead className="bg-slate-50 text-xs uppercase text-slate-400">
                             <tr>
                                 <th className="px-4 py-3">Image</th>
                                 <th className="px-4 py-3">Title</th>
                                 <th className="px-4 py-3">Category</th>
-                                <th className="px-4 py-3">Price</th>
+                                <th className="px-4 py-3">Prix</th>
                                 <th className="px-4 py-3">Sale</th>
                                 <th className="px-4 py-3">Stock</th>
-                                <th className="px-4 py-3">Status</th>
+                                <th className="px-4 py-3">Statut</th>
                                 <th className="px-4 py-3"></th>
                             </tr>
                         </thead>
@@ -117,7 +118,7 @@ export default function ProductsIndex({ products, filters, categories, lowStockT
                                 </tr>
                             ))}
                         </tbody>
-                    </table>
+                    </AdminTable>
                 )}
             </div>
             <AdminPagination links={products.links} />

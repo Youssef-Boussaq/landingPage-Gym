@@ -71,7 +71,8 @@ class CartSynchronizer
                 continue;
             }
 
-            $manageStock = (bool) $product->manage_stock;
+            $manageStock = $product->tracksStock();
+            $item['type'] = $product->type->value;
 
             // Stock non géré : aucune limitation de quantité
             if (!$manageStock) {

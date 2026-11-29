@@ -1759,13 +1759,20 @@ body {
     }
 }
 
-/* Hero entrance animations */
+/* Hero entrance animations — keep LCP headline & primary slot immediately visible on initial paint */
 .fy-hero__enter {
     opacity: 0;
     transform: translateY(18px);
     transition:
         opacity 0.65s var(--ease-premium),
         transform 0.65s var(--ease-premium);
+}
+
+.fy-hero__enter--0,
+.fy-hero__enter--1,
+.fy-hero__enter--2 {
+    opacity: 1;
+    transform: none;
 }
 
 .fy-hero--visible .fy-hero__enter {

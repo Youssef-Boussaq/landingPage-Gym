@@ -11,6 +11,18 @@ export default defineConfig({
         react(),
     ],
 
+    build: {
+        sourcemap: false,
+        cssCodeSplit: true,
+        target: 'es2020',
+    },
+
+    build: {
+        sourcemap: false,
+        cssCodeSplit: true,
+        target: 'es2020',
+    },
+
     server: {
         watch: {
             usePolling: false,

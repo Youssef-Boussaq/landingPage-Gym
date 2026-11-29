@@ -1,112 +1,71 @@
-import InputError from '@/Components/InputError';
-import InputLabel from '@/Components/InputLabel';
-import PrimaryButton from '@/Components/PrimaryButton';
-import TextInput from '@/Components/TextInput';
-import { Transition } from '@headlessui/react';
+import { AuthField, AuthNotice, AuthSubmit } from '@/Components/Auth/AuthForm';
 import { Link, useForm, usePage } from '@inertiajs/react';
+import { AlertCircle, UserRound } from 'lucide-react';
 
-export default function UpdateProfileInformation({
-    mustVerifyEmail,
-    status,
-    className = '',
-}) {
+export default function UpdateProfileInformationForm({ mustVerifyEmail, status, className }) {
     const user = usePage().props.auth.user;
+    const { data, setData, patch, errors, processing, recentlySuccessful } = useForm({
+        name: user.name,
+        email: user.email,
+    });
 
-    const { data, setData, patch, errors, processing, recentlySuccessful } =
-        useForm({
-            name: user.name,
-            email: user.email,
-        });
-
-    const submit = (e) => {
-        e.preventDefault();
-
-        patch(route('profile.update'));
-    };
+    function submit(event) {
+        event.preventDefault();
+        patch(route('profile.update'), { preserveScroll: true });
+    }
 
     return (
         <section className={className}>
-            <header>
-                <h2 className="text-lg font-medium text-gray-900 dark:text-gray-100">
-                    Profile Information
-                </h2>
-
-                <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                    Update your account's profile information and email address.
-                </p>
-            </header>
-
-            <form onSubmit={submit} className="mt-6 space-y-6">
+            <div className="mb-5 flex items-center gap-3 border-b border-slate-100 pb-4">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-[var(--color-primary)]">
+                    <UserRound className="h-5 w-5" aria-hidden="true" />
+                </span>
                 <div>
-                    <InputLabel htmlFor="name" value="Name" />
-
-                    <TextInput
-                        id="name"
-                        className="mt-1 block w-full"
-                        value={data.name}
-                        onChange={(e) => setData('name', e.target.value)}
-                        required
-                        isFocused
-                        autoComplete="name"
-                    />
-
-                    <InputError className="mt-2" message={errors.name} />
+                    <h2 className="font-archivo text-base uppercase tracking-wide text-slate-950">
+                        Informations personnelles
+                    </h2>
+                    <p className="text-xs text-slate-500">Mettez à jour votre nom et votre adresse e-mail.</p>
                 </div>
+            </div>
 
-                <div>
-                    <InputLabel htmlFor="email" value="Email" />
+            <AuthNotice>{recentlySuccessful && 'Vos informations ont été enregistrées.'}</AuthNotice>
+            <AuthNotice>{status === 'verification-link-sent' && 'Un lien de vérification vous a été envoyé.'}</AuthNotice>
 
-                    <TextInput
-                        id="email"
-                        type="email"
-                        className="mt-1 block w-full"
-                        value={data.email}
-                        onChange={(e) => setData('email', e.target.value)}
-                        required
-                        autoComplete="username"
-                    />
-
-                    <InputError className="mt-2" message={errors.email} />
-                </div>
-
+            <form onSubmit={submit} className="space-y-4">
+                <AuthField
+                    id="name"
+                    label="Nom complet"
+                    autoComplete="name"
+                    value={data.name}
+                    error={errors.name}
+                    onChange={(e) => setData('name', e.target.value)}
+                />
+                <AuthField
+                    id="email"
+                    label="Adresse e-mail"
+                    type="email"
+                    autoComplete="email"
+                    value={data.email}
+                    error={errors.email}
+                    onChange={(e) => setData('email', e.target.value)}
+                />
                 {mustVerifyEmail && user.email_verified_at === null && (
-                    <div>
-                        <p className="mt-2 text-sm text-gray-800 dark:text-gray-200">
-                            Your email address is unverified.
+                    <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">
+                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden="true" />
+                        <p>
+                            Adresse e-mail à vérifier.{' '}
                             <Link
                                 href={route('verification.send')}
                                 method="post"
                                 as="button"
-                                className="rounded-md text-sm text-gray-600 underline hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:text-gray-400 dark:hover:text-gray-100 dark:focus:ring-offset-gray-800"
+                                className="font-bold underline hover:text-amber-950"
                             >
-                                Click here to re-send the verification email.
+                                Renvoyer le lien
                             </Link>
                         </p>
-
-                        {status === 'verification-link-sent' && (
-                            <div className="mt-2 text-sm font-medium text-green-600 dark:text-green-400">
-                                A new verification link has been sent to your
-                                email address.
-                            </div>
-                        )}
                     </div>
                 )}
-
-                <div className="flex items-center gap-4">
-                    <PrimaryButton disabled={processing}>Save</PrimaryButton>
-
-                    <Transition
-                        show={recentlySuccessful}
-                        enter="transition ease-in-out"
-                        enterFrom="opacity-0"
-                        leave="transition ease-in-out"
-                        leaveTo="opacity-0"
-                    >
-                        <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Saved.
-                        </p>
-                    </Transition>
-                </div>
+                <AuthSubmit processing={processing}>Enregistrer mes informations</AuthSubmit>
             </form>
         </section>
     );

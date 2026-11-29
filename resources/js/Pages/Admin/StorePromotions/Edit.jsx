@@ -110,9 +110,9 @@ export default function Edit({ promotion }) {
         <AdminLayout title="Modifier la promotion">
             <AdminBreadcrumbs
                 items={[
-                    { label: 'Admin', href: route('admin.dashboard') },
-                    { label: 'Store Promotions', href: route('admin.store-promotions.index') },
-                    { label: 'Edit' },
+                    { label: 'Administration', href: route('admin.dashboard') },
+                    { label: 'Promotions', href: route('admin.store-promotions.index') },
+                    { label: 'Modifier' },
                 ]}
             />
 

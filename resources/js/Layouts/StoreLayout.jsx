@@ -1,9 +1,11 @@
+import { lazy, Suspense } from 'react';
 import { usePage } from '@inertiajs/react';
 
 import { CartProvider, useCart } from '@/context/CartContext';
 
 import Header from '@/Components/Store/Header';
-import CartDrawer from '@/Components/Store/Cart/CartDrawer';
+
+const CartDrawer = lazy(() => import('@/Components/Store/Cart/CartDrawer'));
 
 
 
@@ -53,12 +55,16 @@ function StoreLayoutContent({ children }) {
                 {children}
             </main>
 
-            <CartDrawer
-                isOpen={isCartOpen}
-                items={cartItems}
-                count={cartCount}
-                onClose={closeCart}
-            />
+            {isCartOpen && (
+                <Suspense fallback={null}>
+                    <CartDrawer
+                        isOpen={isCartOpen}
+                        items={cartItems}
+                        count={cartCount}
+                        onClose={closeCart}
+                    />
+                </Suspense>
+            )}
 
 
 

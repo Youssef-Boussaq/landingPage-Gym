@@ -176,7 +176,7 @@ class AmeexShipmentService
 
         $order->loadMissing('items');
 
-        if ($order->items->isEmpty()) {
+        if ($order->items->isEmpty() || $order->fulfillmentType() === 'digital') {
             throw new RuntimeException(
                 'The order has no items.'
             );
@@ -249,6 +249,7 @@ class AmeexShipmentService
         Order $order
     ): string {
         return $order->items
+            ->reject(fn ($item) => $item->isDigital())
             ->map(function ($item): string {
                 $title = $item->product?->title
                     ?? 'Product';

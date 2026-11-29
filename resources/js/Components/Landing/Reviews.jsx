@@ -1,11 +1,13 @@
 import { Star } from 'lucide-react';
 import { useReveal } from '@/hooks/useReveal';
 import { cn } from '@/lib/utils';
+import { toWebpUrl } from '@/lib/image';
 
 function ReviewCard({ review, className }) {
     const rating      = Math.min(5, Math.max(1, Number(review.rating) || 5));
     const initial     = (review.name || '?').charAt(0).toUpperCase();
     const hasAvatar   = Boolean(review.avatar);
+    const avatarWebp  = toWebpUrl(review.avatar);
 
     return (
         <div className={cn(
@@ -14,7 +16,7 @@ function ReviewCard({ review, className }) {
             className
         )}>
             {/* Star rating */}
-            <div className="flex items-center gap-1 mb-4" aria-label={`${rating} out of 5 stars`}>
+            <div className="flex items-center gap-1 mb-4" role="img" aria-label={`${rating} out of 5 stars`}>
                 {[...Array(5)].map((_, i) => (
                     <Star
                         key={i}
@@ -42,12 +44,18 @@ function ReviewCard({ review, className }) {
             <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center font-bold text-slate-900 overflow-hidden shrink-0">
                     {hasAvatar ? (
-                        <img
-                            src={review.avatar}
-                            alt={review.name}
-                            className="w-full h-full object-cover"
-                            loading="lazy"
-                        />
+                        <picture className="block w-full h-full">
+                            {avatarWebp && <source srcSet={avatarWebp} type="image/webp" />}
+                            <img
+                                src={review.avatar}
+                                alt={review.name}
+                                width={40}
+                                height={40}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover"
+                            />
+                        </picture>
                     ) : (
                         <span aria-hidden="true">{initial}</span>
                     )}
@@ -55,7 +63,7 @@ function ReviewCard({ review, className }) {
                 <div>
                     <h4 className="font-bold text-slate-900 text-sm">{review.name}</h4>
                     {review.role && (
-                        <p className="text-xs text-slate-500">{review.role}</p>
+                        <p className="text-xs text-slate-600">{review.role}</p>
                     )}
                 </div>
             </div>
@@ -86,7 +94,7 @@ export default function Reviews({ reviews = [], sectionConfig = {} }) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 <div ref={titleRef} className="reveal-up text-center max-w-2xl mx-auto mb-12 lg:mb-20">
-                    <h2 className="text-sm font-bold text-[var(--color-primary-dark)] uppercase tracking-widest mb-2">
+                    <h2 className="text-sm font-bold text-[var(--color-primary-text)] uppercase tracking-widest mb-2">
                         {eyebrow}
                     </h2>
                     <h3 className="text-3xl sm:text-4xl font-black text-slate-900 uppercase italic tracking-tight">

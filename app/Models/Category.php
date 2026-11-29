@@ -78,4 +78,11 @@ class Category extends Model
 
         return in_array($parentId, $this->descendantIds(), true);
     }
+
+    protected static function booted(): void
+    {
+        $clearTreeCache = static fn () => \Illuminate\Support\Facades\Cache::forget('categories.nav_tree');
+        static::saved($clearTreeCache);
+        static::deleted($clearTreeCache);
+    }
 }

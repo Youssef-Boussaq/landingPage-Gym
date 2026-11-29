@@ -17,20 +17,20 @@ export default function CategoryEdit({ category, parentOptions = [] }) {
     });
 
     return (
-        <AdminLayout title={`Edit ${category.name}`}>
+        <AdminLayout title={`Modifier ${category.name}`}>
             <AdminBreadcrumbs
                 items={[
-                    { label: 'Admin', href: route('admin.dashboard') },
-                    { label: 'Categories', href: route('admin.categories.index') },
+                    { label: 'Administration', href: route('admin.dashboard') },
+                    { label: 'Catégories', href: route('admin.categories.index') },
                     { label: category.name },
                 ]}
             />
-            <h1 className="mb-6 font-archivo text-2xl uppercase text-slate-900">Edit category</h1>
+            <h1 className="mb-6 font-archivo text-2xl uppercase text-slate-900">Modifier la catégorie</h1>
             <CategoryForm
                 form={form}
                 parentOptions={parentOptions}
                 existingMedia={category.media || []}
-                submitLabel="Save category"
+                submitLabel="Enregistrer la catégorie"
                 onSubmit={(event) => {
                     event.preventDefault();
                     form.post(route('admin.categories.update', category.id), { forceFormData: true });

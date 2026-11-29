@@ -21,7 +21,7 @@ function ProgramCard({ program, whatsappPhone, popularLabel, className }) {
 
             <div className="mb-8 text-center pt-4">
                 <h4 className="text-lg sm:text-xl font-bold text-slate-900 mb-2">{program.title}</h4>
-                <p className="text-slate-500 text-sm mb-6 h-10">{program.description}</p>
+                <p className="text-slate-600 text-sm mb-6 h-10">{program.description}</p>
                 <div className="flex items-baseline justify-center gap-1">
                     <span className="text-4xl sm:text-5xl font-black text-slate-900 italic tracking-tighter">
                         {program.price}
@@ -45,7 +45,7 @@ function ProgramCard({ program, whatsappPhone, popularLabel, className }) {
             <a
                 href={ctaLink}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className={cn(
                     "w-full flex items-center justify-center gap-2 py-4 rounded-xl font-bold text-sm uppercase tracking-wider transition-all duration-200 active:scale-95",
                     program.isPopular
@@ -103,7 +103,7 @@ export default function Programs({ programs = [], sectionConfig = {} }) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
                 <div ref={titleRef} className="reveal-up text-center max-w-2xl mx-auto mb-16 lg:mb-24">
-                    <h2 className="text-sm font-bold text-[var(--color-primary-dark)] uppercase tracking-widest mb-2">
+                    <h2 className="text-sm font-bold text-[var(--color-primary-text)] uppercase tracking-widest mb-2">
                         {eyebrow}
                     </h2>
                     <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 uppercase italic tracking-tight">

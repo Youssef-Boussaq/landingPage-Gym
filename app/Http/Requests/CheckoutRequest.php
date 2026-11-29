@@ -3,6 +3,9 @@
 namespace App\Http\Requests;
 
 use App\Support\CustomerIdentity;
+use App\Enums\ProductType;
+use App\Models\Product;
+use App\Services\Checkout\CartCalculator;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -18,31 +21,10 @@ class CheckoutRequest extends FormRequest
      */
     protected function prepareForValidation(): void
     {
-        $this->merge([
-            'customer_name' => $this->filled('customer_name')
-                ? trim($this->input('customer_name'))
-                : null,
-
-            'customer_email' => $this->filled('customer_email')
-                ? strtolower(trim($this->input('customer_email')))
-                : null,
-
-            'customer_phone' => $this->filled('customer_phone')
-                ? trim($this->input('customer_phone'))
-                : null,
-
-            'shipping_address' => $this->filled('shipping_address')
-                ? trim($this->input('shipping_address'))
-                : null,
-
-            'city' => $this->filled('city')
-                ? trim($this->input('city'))
-                : null,
-
-            'shipping_postal_code' => $this->filled('shipping_postal_code')
-                ? trim($this->input('shipping_postal_code'))
-                : null,
-        ]);
+        $email = $this->input('customer_email');
+        if (is_string($email)) {
+            $this->merge(['customer_email' => strtolower($email)]);
+        }
     }
 
     /**
@@ -51,8 +33,14 @@ class CheckoutRequest extends FormRequest
     public function rules(): array
     {
         $identity = CustomerIdentity::resolve($this);
+        $mode = $this->input('checkout_mode');
+        $cart = CartCalculator::sessionCart(is_string($mode) ? $mode : '');
+        $types = Product::whereIn('id', array_column($cart, 'id'))->pluck('type');
+        $digital = $types->contains(ProductType::DIGITAL);
+        $shipping = $types->isEmpty() || $types->contains(ProductType::PHYSICAL);
 
         return [
+            'checkout_token' => ['nullable', 'uuid'],
             /*
             |--------------------------------------------------------------------------
             | Customer
@@ -76,13 +64,13 @@ class CheckoutRequest extends FormRequest
             ],
 
             'customer_email' => [
-                'nullable',
+                $digital && $identity->isGuest() ? 'required' : 'nullable',
                 'email:rfc',
                 'max:255',
             ],
 
             'customer_phone' => [
-                'required',
+                $shipping ? 'required' : 'exclude',
                 'string',
                 'min:8',
                 'max:30',
@@ -95,21 +83,21 @@ class CheckoutRequest extends FormRequest
             */
 
             'shipping_address' => [
-                'required',
+                $shipping ? 'required' : 'exclude',
                 'string',
                 'min:5',
                 'max:500',
             ],
 
             'city' => [
-                'required',
+                $shipping ? 'required' : 'exclude',
                 'integer',
                 Rule::exists('ameex_cities', 'id')
                     ->where('active', true),
             ],
 
             'shipping_postal_code' => [
-                'nullable',
+                $shipping ? 'nullable' : 'exclude',
                 'string',
                 'max:20',
             ],
@@ -123,10 +111,7 @@ class CheckoutRequest extends FormRequest
             'payment_method' => [
                 'required',
                 'string',
-                Rule::in([
-                    'cash',
-                    'stripe',
-                ]),
+                Rule::in($digital ? ['stripe'] : ['cash', 'stripe']),
             ],
         ];
     }

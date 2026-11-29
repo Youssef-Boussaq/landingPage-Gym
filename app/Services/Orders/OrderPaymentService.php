@@ -20,47 +20,45 @@ class OrderPaymentService
     public function markPaid(
         int $orderId,
         string $stripeSessionId,
-        ?string $paymentIntentId = null
+        string $paymentIntentId,
+        int $amount,
+        string $currency,
     ): void {
         $result = DB::transaction(function () use (
             $orderId,
             $stripeSessionId,
-            $paymentIntentId
+            $paymentIntentId,
+            $amount,
+            $currency,
         ) {
             $order = Order::with('items')
                 ->lockForUpdate()
                 ->find($orderId);
 
-            if (!$order) {
+            if (!$order || $order->payment_method !== 'stripe') {
                 return ['status' => 'missing'];
             }
 
-            // Update Stripe IDs if needed
-            $updates = [];
-            
-            // Allow fallback to transaction_id for legacy orders
-            if ($order->stripe_session_id) {
-                if ($order->stripe_session_id !== $stripeSessionId) {
-                    return ['status' => 'invalid_session'];
-                }
-            } elseif ($order->transaction_id) {
-                if ($order->transaction_id !== $stripeSessionId) {
-                    return ['status' => 'invalid_session'];
-                }
+            $expectedSessionId = $order->stripe_session_id ?? $order->transaction_id;
+            if (!$expectedSessionId && $order->payment_status === PaymentStatus::PENDING) {
+                throw new \RuntimeException('Stripe Checkout Session has not been persisted for this order yet.');
             }
-
-            if ($paymentIntentId && $order->stripe_payment_intent_id !== $paymentIntentId) {
-                $updates['stripe_payment_intent_id'] = $paymentIntentId;
+            if ($expectedSessionId !== $stripeSessionId
+                || ($order->stripe_payment_intent_id && $order->stripe_payment_intent_id !== $paymentIntentId)
+                || $currency !== 'mad' || $amount !== (int) round((float) $order->total_amount * 100)) {
+                return ['status' => 'mismatch'];
             }
 
             /*
              * Idempotency
              */
-            if ($order->payment_status === PaymentStatus::PAID) {
-                if (!empty($updates)) {
-                    $order->update($updates);
-                }
+            if (in_array($order->payment_status, [PaymentStatus::PAID, PaymentStatus::REFUNDED], true)) {
                 return ['status' => 'already_paid'];
+            }
+
+            $order->update(['stripe_payment_intent_id' => $paymentIntentId]);
+            if ($order->status === OrderStatus::CANCELLED) {
+                return ['status' => 'stock_failed'];
             }
 
             /*
@@ -75,15 +73,23 @@ class OrderPaymentService
             /*
              * Mark Paid
              */
-            $updates['status'] = OrderStatus::PAID;
-            $updates['payment_status'] = PaymentStatus::PAID;
-            
-            $order->update($updates);
+            $digitalOnly = $order->items->isNotEmpty() && $order->items->every(fn ($item) => $item->isDigital());
+            $order->update([
+                'status' => $digitalOnly ? OrderStatus::DELIVERED : OrderStatus::PAID,
+                'payment_status' => PaymentStatus::PAID,
+                'delivered_at' => $digitalOnly ? now() : $order->delivered_at,
+            ]);
 
-            event(new PaymentSuccessful($order));
-
-            return ['status' => 'paid'];
+            return ['status' => 'paid', 'order' => $order->fresh()];
         });
+
+        if (($result['status'] ?? null) === 'paid' && isset($result['order'])) {
+            try {
+                event(new PaymentSuccessful($result['order']));
+            } catch (\Throwable $exception) {
+                report($exception);
+            }
+        }
 
         /*
          * Refund OUTSIDE DB transaction
@@ -94,23 +100,20 @@ class OrderPaymentService
         }
     }
 
-    public function markFailed(int $orderId): void
+    public function markFailed(int $orderId, ?string $sessionId = null): void
     {
-        DB::transaction(function () use ($orderId) {
+        DB::transaction(function () use ($orderId, $sessionId) {
             $order = Order::lockForUpdate()->find($orderId);
 
-            if (!$order) {
+            if (!$order || $order->payment_method !== 'stripe'
+                || ($sessionId !== null && ($order->stripe_session_id ?? $order->transaction_id) !== $sessionId)) {
                 return;
             }
 
             /*
              * Never overwrite PAID
              */
-            if ($order->payment_status === PaymentStatus::PAID) {
-                return;
-            }
-
-            if ($order->payment_status === PaymentStatus::FAILED) {
+            if ($order->payment_status !== PaymentStatus::PENDING) {
                 return;
             }
 
@@ -120,6 +123,17 @@ class OrderPaymentService
             ]);
 
             event(new PaymentFailed($order));
+        });
+    }
+
+    public function markRefunded(string $paymentIntentId, int $amount, string $currency): void
+    {
+        DB::transaction(function () use ($paymentIntentId, $amount, $currency): void {
+            $order = Order::where('payment_method', 'stripe')
+                ->where('stripe_payment_intent_id', $paymentIntentId)->lockForUpdate()->first();
+            if ($order && $currency === 'mad' && $amount >= (int) round((float) $order->total_amount * 100)) {
+                $order->update(['payment_status' => PaymentStatus::REFUNDED]);
+            }
         });
     }
 }

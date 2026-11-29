@@ -1,6 +1,7 @@
 import { useReveal } from '@/hooks/useReveal';
 import { cn } from '@/lib/utils';
 import { ArrowRight } from 'lucide-react';
+import { PLACEHOLDER_IMAGE, toWebpUrl } from '@/lib/image';
 
 // Static fallback data — used when no dynamic props are passed (SSG, storybook, etc.)
 const STATIC_TRANSFORMATIONS = [
@@ -8,8 +9,8 @@ const STATIC_TRANSFORMATIONS = [
         id: 1,
         title: '12 Weeks Transformation',
         program: 'Weight Loss',
-        beforeImg: '/images/tran1.jpeg',
-        afterImg: '/images/tran1after.jpeg',
+        beforeImg: '/images/tran1.webp',
+        afterImg: '/images/tran1after.webp',
         resultBadge: 'Real Result',
         shape: 'fashion-card-shape-1',
         offset: '',
@@ -18,8 +19,8 @@ const STATIC_TRANSFORMATIONS = [
         id: 2,
         title: '3 Months Progress',
         program: 'Muscle Building',
-        afterImg: '/images/after_fog.jpg',
-        beforeImg: '/images/before_fog.jpg',
+        afterImg: '/images/after_fog.webp',
+        beforeImg: '/images/before_fog.webp',
         resultBadge: 'Real Result',
         shape: 'fashion-card-shape-2',
         offset: 'lg:translate-y-8',
@@ -28,8 +29,8 @@ const STATIC_TRANSFORMATIONS = [
         id: 3,
         title: '1 year Progress',
         program: 'Strength & Power',
-        afterImg: '/images/man_right_fog.jpg',
-        beforeImg: '/images/man_left_fog.jpg',
+        afterImg: '/images/man_right_fog.webp',
+        beforeImg: '/images/man_left_fog.webp',
         resultBadge: 'Real Result',
         shape: 'fashion-card-shape-3',
         offset: '',
@@ -41,6 +42,9 @@ const SHAPES = ['fashion-card-shape-1', 'fashion-card-shape-2', 'fashion-card-sh
 const OFFSETS = ['', 'lg:translate-y-8', ''];
 
 function TransformationCard({ data, className }) {
+    const beforeWebp = toWebpUrl(data.beforeImg);
+    const afterWebp = toWebpUrl(data.afterImg);
+
     return (
         <article
             className={cn(
@@ -70,24 +74,30 @@ function TransformationCard({ data, className }) {
                         'group-hover:-translate-y-2'
                     )}
                 >
-                    <img
-                        src={data.beforeImg}
-                        alt={`${data.title} before`}
-                        className="
-                            w-full
-                            h-full
-                            object-cover
-                            grayscale
-                            transition-all
-                            duration-700
-                            group-hover:scale-105
-                            group-hover:grayscale-0
-                        "
-                        onError={(e) => {
-                            e.currentTarget.src =
-                                '/images/placeholder.jpg';
-                        }}
-                    />
+                    <picture className="block w-full h-full">
+                        {beforeWebp && <source srcSet={beforeWebp} type="image/webp" />}
+                        <img
+                            src={data.beforeImg}
+                            alt={`${data.title} before`}
+                            width={350}
+                            height={700}
+                            loading="lazy"
+                            decoding="async"
+                            className="
+                                w-full
+                                h-full
+                                object-cover
+                                grayscale
+                                transition-all
+                                duration-700
+                                group-hover:scale-105
+                                group-hover:grayscale-0
+                            "
+                            onError={(e) => {
+                                e.currentTarget.src = PLACEHOLDER_IMAGE;
+                            }}
+                        />
+                    </picture>
 
                     <span
                         className="
@@ -124,22 +134,28 @@ function TransformationCard({ data, className }) {
                         'group-hover:-translate-y-2'
                     )}
                 >
-                    <img
-                        src={data.afterImg}
-                        alt={`${data.title} after`}
-                        className="
-                            w-full
-                            h-full
-                            object-cover
-                            transition-transform
-                            duration-700
-                            group-hover:scale-105
-                        "
-                        onError={(e) => {
-                            e.currentTarget.src =
-                                '/images/placeholder.jpg';
-                        }}
-                    />
+                    <picture className="block w-full h-full">
+                        {afterWebp && <source srcSet={afterWebp} type="image/webp" />}
+                        <img
+                            src={data.afterImg}
+                            alt={`${data.title} after`}
+                            width={400}
+                            height={700}
+                            loading="lazy"
+                            decoding="async"
+                            className="
+                                w-full
+                                h-full
+                                object-cover
+                                transition-transform
+                                duration-700
+                                group-hover:scale-105
+                            "
+                            onError={(e) => {
+                                e.currentTarget.src = PLACEHOLDER_IMAGE;
+                            }}
+                        />
+                    </picture>
 
                     {/* subtle image overlay */}
                     <div
@@ -247,46 +263,46 @@ function TransformationCard({ data, className }) {
             <div className="px-1">
                 <div className="flex items-start justify-between gap-4">
                     <div>
-                        <p
+                            <p
+                                className="
+                                    mb-1
+                                    text-[9px]
+                                    font-black
+                                    uppercase
+                                    tracking-[0.2em]
+                                    text-[var(--color-primary-text)]
+                                "
+                            >
+                                {data.program}
+                            </p>
+
+                            <h3
+                                className="
+                                    text-lg
+                                    sm:text-xl
+                                    font-black
+                                    uppercase
+                                    italic
+                                    leading-tight
+                                    tracking-tight
+                                    text-slate-950
+                                "
+                            >
+                                {data.title}
+                            </h3>
+                        </div>
+
+                        <span
                             className="
-                                mb-1
+                                pt-1
                                 text-[9px]
                                 font-black
-                                uppercase
-                                tracking-[0.2em]
-                                text-[var(--color-primary-dark)]
+                                tracking-[0.15em]
+                                text-slate-500
                             "
                         >
-                            {data.program}
-                        </p>
-
-                        <h3
-                            className="
-                                text-lg
-                                sm:text-xl
-                                font-black
-                                uppercase
-                                italic
-                                leading-tight
-                                tracking-tight
-                                text-slate-950
-                            "
-                        >
-                            {data.title}
-                        </h3>
-                    </div>
-
-                    <span
-                        className="
-                            pt-1
-                            text-[9px]
-                            font-black
-                            tracking-[0.15em]
-                            text-slate-300
-                        "
-                    >
-                        0{data.id}
-                    </span>
+                            0{data.id}
+                        </span>
                 </div>
             </div>
         </article>
@@ -351,7 +367,7 @@ export default function Transformations({ transformations: dynamicItems, section
                             font-black
                             uppercase
                             tracking-[0.3em]
-                            text-[var(--color-primary-dark)]
+                            text-[var(--color-primary-text)]
                         "
                     >
                         {eyebrow}
@@ -372,7 +388,7 @@ export default function Transformations({ transformations: dynamicItems, section
                     >
                         {heading}
                         <br />
-                        <span className="text-slate-300">
+                        <span className="text-slate-600">
                             Transformations
                         </span>
                     </h2>

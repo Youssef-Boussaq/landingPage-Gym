@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\EnsureGuestToken;
+use App\Http\Middleware\SecurityHeaders;
+use App\Support\AuthRedirect;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -16,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
 
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->redirectUsersTo(AuthRedirect::destination(...));
 
         /*
         |--------------------------------------------------------------------------
@@ -30,6 +33,8 @@ return Application::configure(basePath: dirname(__DIR__))
                 \Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets::class,
 
                 EnsureGuestToken::class,
+
+                SecurityHeaders::class,
             ],
         );
 
@@ -54,7 +59,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
 
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*'),
+            fn (Request $request) => $request->is('api/*')
+                || ($request->routeIs('admin.orders.export') && $request->expectsJson()),
         );
     })
 

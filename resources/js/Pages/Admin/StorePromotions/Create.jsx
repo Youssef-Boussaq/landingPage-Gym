@@ -91,15 +91,15 @@ export default function Create() {
         <AdminLayout title="Nouvelle promotion">
             <AdminBreadcrumbs
                 items={[
-                    { label: 'Admin', href: route('admin.dashboard') },
-                    { label: 'Store Promotions', href: route('admin.store-promotions.index') },
-                    { label: 'Create' },
+                    { label: 'Administration', href: route('admin.dashboard') },
+                    { label: 'Promotions', href: route('admin.store-promotions.index') },
+                    { label: 'Créer' },
                 ]}
             />
 
 
             <h1 className="mb-6 font-archivo text-2xl uppercase text-slate-900">
-                Create promotion
+                Créer une promotion
             </h1>
 
             <form
@@ -235,7 +235,7 @@ export default function Create() {
                             <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-slate-50">
                                 <img
                                     src={preview}
-                                    alt="Preview"
+                                    alt="Aperçu"
                                     className="h-64 w-full object-cover"
                                 />
 

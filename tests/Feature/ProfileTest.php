@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Order;
 use App\Models\User;
+use Inertia\Testing\AssertableInertia as Assert;
 
 test('profile page is displayed', function () {
     $user = User::factory()->create();
@@ -10,6 +12,20 @@ test('profile page is displayed', function () {
         ->get('/profile');
 
     $response->assertOk();
+});
+
+test('profile shows only orders owned by the signed-in customer', function () {
+    $customer = User::factory()->create();
+    $order = Order::factory()->for($customer)->create();
+    Order::factory()->for(User::factory())->create();
+
+    $this->actingAs($customer)->get(route('profile.edit'))->assertInertia(fn (Assert $page) => $page
+        ->component('Profile/Edit')
+        ->has('orders.data', 1)
+        ->where('orders.data.0.id', $order->id)
+        ->where('orders.data.0.order_number', $order->order_number)
+        ->missing('orders.data.0.customer_email')
+    );
 });
 
 test('profile information can be updated', function () {

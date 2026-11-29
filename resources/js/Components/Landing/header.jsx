@@ -1,5 +1,5 @@
 import React from 'react';
-import { Search, Heart, User } from 'lucide-react';
+import { Search, User, LayoutDashboard } from 'lucide-react';
 import { Link, usePage } from '@inertiajs/react';
 import HeaderLogo from '../Logo';
 import CartButton from '../Store/Cart/CartButton';
@@ -67,31 +67,36 @@ export default function Header({ user, onOpenCart }) {
 
                 {/* ACTIONS */}
                 <div className="flex items-center gap-1 sm:gap-2">
-                    {/* Search */}
-                    <button
-                        type="button"
-                        aria-label="Search"
+                    {/* Browse Store */}
+                    <Link
+                        href={route('store.index')}
+                        aria-label="Explorer la boutique"
+                        title="Boutique"
                         className={actionIconClass}
                     >
-                        <Search className="h-5 w-5" />
-                    </button>
+                        <Search className="h-5 w-5" aria-hidden="true" />
+                    </Link>
 
-                    {/* Wishlist */}
-                    <button
-                        type="button"
-                        aria-label="Wishlist"
-                        className={actionIconClass}
-                    >
-                        <Heart className="h-5 w-5" />
-                    </button>
+                    {/* Admin Dashboard (admins only, directly in front of Profile) */}
+                    {currentUser?.role === 'admin' && (
+                        <Link
+                            href={route('admin.dashboard')}
+                            aria-label="Tableau de bord Admin"
+                            title="Tableau de bord Admin"
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-[var(--color-primary)] shadow-sm transition-all duration-200 hover:bg-slate-800 hover:scale-105 active:scale-95"
+                        >
+                            <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                        </Link>
+                    )}
 
                     {/* Profile / Auth */}
                     <Link
                         href={currentUser ? '/profile' : '/login'}
-                        aria-label={currentUser ? 'Profile' : 'Login'}
+                        aria-label={currentUser ? 'Mon profil' : 'Connexion'}
+                        title={currentUser ? 'Mon profil' : 'Connexion'}
                         className={actionIconClass}
                     >
-                        <User className="h-5 w-5" />
+                        <User className="h-5 w-5" aria-hidden="true" />
                     </Link>
 
                     {/* Notification Bell */}

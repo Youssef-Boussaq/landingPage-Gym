@@ -10,6 +10,10 @@ export default function PromotionBanner({ promotion }) {
                     <img
                         src={`/storage/${promotion.image}`}
                         alt={promotion.title}
+                        width={1440}
+                        height={192}
+                        loading="eager"
+                        decoding="async"
                         className="h-32 w-full object-cover sm:h-40 md:h-48"
                     />
                 )}

@@ -75,7 +75,7 @@ function ImageUploadField({ label, previewUrl, fieldName, removeFieldName, onFil
             )}
             <label className="flex cursor-pointer items-center gap-2 rounded-xl border-2 border-dashed border-slate-300 px-4 py-3 text-sm text-slate-500 transition hover:border-lime-400 hover:text-lime-700">
                 <Upload size={16} />
-                <span>{previewUrl ? 'Replace image' : 'Upload image'}</span>
+                <span>{previewUrl ? 'Remplacer l’image' : 'Importer une image'}</span>
                 <input
                     type="file"
                     accept="image/jpeg,image/png,image/webp,image/avif"
@@ -153,38 +153,38 @@ function TransformationModal({ transformation, onClose }) {
 
                 <form onSubmit={submit} className="space-y-4">
                     {/* Title */}
-                    <Field label="Title *" error={errors.title}>
+                    <Field label="Titre *" error={errors.title}>
                         <TextInput
                             value={data.title}
                             onChange={(v) => setData('title', v)}
-                            placeholder="12 Weeks Transformation"
+                            placeholder="Transformation sur douze semaines"
                             maxLength={120}
                         />
                     </Field>
 
                     {/* Program */}
-                    <Field label="Program / Category" error={errors.program}>
+                    <Field label="Programme ou catégorie" error={errors.program}>
                         <TextInput
                             value={data.program}
                             onChange={(v) => setData('program', v)}
-                            placeholder="Weight Loss"
+                            placeholder="Perte de poids"
                             maxLength={120}
                         />
                     </Field>
 
                     {/* Result Badge */}
-                    <Field label='Floating badge text' error={errors.result_badge}>
+                    <Field label='Texte du badge' error={errors.result_badge}>
                         <TextInput
                             value={data.result_badge}
                             onChange={(v) => setData('result_badge', v)}
-                            placeholder="Real Result"
+                            placeholder="Résultat réel"
                             maxLength={60}
                         />
                     </Field>
 
                     {/* Before Image */}
                     <ImageUploadField
-                        label="Before Image"
+                        label="Image avant"
                         previewUrl={beforePreview}
                         fieldName="before_image"
                         error={errors.before_image}
@@ -193,18 +193,18 @@ function TransformationModal({ transformation, onClose }) {
                     />
 
                     {/* Before Alt */}
-                    <Field label="Before image alt text" error={errors.before_image_alt}>
+                    <Field label="Texte alternatif de l’image avant" error={errors.before_image_alt}>
                         <TextInput
                             value={data.before_image_alt}
                             onChange={(v) => setData('before_image_alt', v)}
-                            placeholder="Client before transformation"
+                            placeholder="Client avant la transformation"
                             maxLength={255}
                         />
                     </Field>
 
                     {/* After Image */}
                     <ImageUploadField
-                        label="After Image"
+                        label="Image après"
                         previewUrl={afterPreview}
                         fieldName="after_image"
                         error={errors.after_image}
@@ -213,11 +213,11 @@ function TransformationModal({ transformation, onClose }) {
                     />
 
                     {/* After Alt */}
-                    <Field label="After image alt text" error={errors.after_image_alt}>
+                    <Field label="Texte alternatif de l’image après" error={errors.after_image_alt}>
                         <TextInput
                             value={data.after_image_alt}
                             onChange={(v) => setData('after_image_alt', v)}
-                            placeholder="Client after transformation"
+                            placeholder="Client après la transformation"
                             maxLength={255}
                         />
                     </Field>
@@ -248,10 +248,10 @@ function TransformationModal({ transformation, onClose }) {
                             className="flex-1 rounded-xl bg-lime-500 py-2.5 text-sm font-black text-slate-950 shadow transition hover:bg-lime-400 disabled:opacity-50"
                         >
                             {processing
-                                ? 'Saving…'
+                                ? 'Enregistrement…'
                                 : isEdit
-                                    ? 'Save Changes'
-                                    : 'Create Transformation'}
+                                    ? 'Enregistrer les modifications'
+                                    : 'Créer la transformation'}
                         </button>
                     </div>
                 </form>
@@ -295,7 +295,7 @@ function SectionSettingsPanel({ draft }) {
 
             {open && (
                 <div className="space-y-4">
-                    <Field label="Eyebrow label">
+                    <Field label="Surtitre">
                         <TextInput
                             value={data.eyebrow}
                             onChange={(v) => setData('eyebrow', v)}
@@ -303,7 +303,7 @@ function SectionSettingsPanel({ draft }) {
                             maxLength={120}
                         />
                     </Field>
-                    <Field label="Section heading">
+                    <Field label="Titre de la section">
                         <TextInput
                             value={data.heading}
                             onChange={(v) => setData('heading', v)}
@@ -327,7 +327,7 @@ function SectionSettingsPanel({ draft }) {
                             disabled={processing}
                             className="flex items-center gap-1.5 rounded-xl border border-slate-300 px-4 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-50 disabled:opacity-50"
                         >
-                            <Save size={14} /> Save Draft
+                            <Save size={14} /> Enregistrer le brouillon
                         </button>
                         <button
                             type="button"
@@ -335,7 +335,7 @@ function SectionSettingsPanel({ draft }) {
                             disabled={processing}
                             className="flex items-center gap-1.5 rounded-xl bg-lime-500 px-4 py-2 text-xs font-black text-slate-950 transition hover:bg-lime-400 disabled:opacity-50"
                         >
-                            <Send size={14} /> Publish
+                            <Send size={14} /> Publier
                         </button>
                     </div>
                 </div>
@@ -398,7 +398,7 @@ function TransformationRow({ transformation, onEdit, onToggle, onDelete }) {
                 <button
                     type="button"
                     onClick={() => onToggle(transformation)}
-                    title={transformation.isEnabled ? 'Disable' : 'Enable'}
+                    title={transformation.isEnabled ? 'Désactiver' : 'Activer'}
                     className={`rounded-xl p-2 transition ${
                         transformation.isEnabled
                             ? 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100'
@@ -411,7 +411,7 @@ function TransformationRow({ transformation, onEdit, onToggle, onDelete }) {
                     type="button"
                     onClick={() => onEdit(transformation)}
                     className="rounded-xl bg-blue-50 p-2 text-blue-600 transition hover:bg-blue-100"
-                    title="Edit"
+                    title="Modifier"
                 >
                     <Pencil size={15} />
                 </button>
@@ -419,7 +419,7 @@ function TransformationRow({ transformation, onEdit, onToggle, onDelete }) {
                     type="button"
                     onClick={() => onDelete(transformation)}
                     className="rounded-xl bg-rose-50 p-2 text-rose-600 transition hover:bg-rose-100"
-                    title="Delete"
+                    title="Supprimer"
                 >
                     <Trash2 size={15} />
                 </button>
@@ -445,7 +445,7 @@ export default function Index({
     };
 
     const handleDelete = (t) => {
-        if (confirm(`Delete "${t.title}"? This cannot be undone.`)) {
+        if (confirm(`Supprimer « ${t.title} » ? Cette action est définitive.`)) {
             router.delete(route('admin.transformations.destroy', t.id), { preserveScroll: true });
         }
     };
@@ -461,8 +461,8 @@ export default function Index({
         }));
 
     return (
-        <AdminLayout title="Transformations — Landing Page">
-            <Head title="Transformations Editor" />
+        <AdminLayout title="Transformations de la page d’accueil">
+            <Head title="Gestion des transformations" />
 
             <div className="fy-hero-editor pb-12">
                 {/* ── TOOLBAR ── */}
@@ -494,7 +494,7 @@ export default function Index({
                             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs font-bold text-slate-700 transition hover:bg-slate-50"
                         >
                             <Eye size={14} />
-                            {showPreview ? 'Hide Preview' : 'Preview'}
+                            {showPreview ? 'Masquer l’aperçu' : 'Aperçu'}
                         </button>
                         <button
                             type="button"
@@ -502,14 +502,14 @@ export default function Index({
                             className="inline-flex items-center gap-1.5 rounded-xl bg-lime-500 px-4 py-2.5 text-xs font-black text-slate-950 shadow transition hover:bg-lime-400"
                         >
                             <Plus size={15} />
-                            Add Transformation
+                            Ajouter une transformation
                         </button>
                         <a
                             href="/#transformations"
                             target="_blank"
                             rel="noreferrer"
                             className="rounded-xl p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
-                            title="View live section"
+                            title="Voir la section publiée"
                         >
                             <Eye size={18} />
                         </a>
@@ -527,9 +527,9 @@ export default function Index({
                             {transformations.length === 0 ? (
                                 <div className="rounded-2xl border border-dashed border-slate-200 bg-white py-12 text-center text-slate-400">
                                     <Images size={32} className="mx-auto mb-3 opacity-30" />
-                                    <p className="font-semibold">No transformations yet.</p>
+                                    <p className="font-semibold">Aucune transformation.</p>
                                     <p className="text-sm">
-                                        Click &quot;Add Transformation&quot; to create the first one.
+                                        Sélectionnez « Ajouter une transformation » pour commencer.
                                     </p>
                                 </div>
                             ) : (

@@ -25,7 +25,7 @@ class InventoryService
                     ->lockForUpdate()
                     ->first();
 
-                if (!$product || !$product->manage_stock) {
+                if ($item->product_type === 'digital' || !$product || !$product->tracksStock()) {
                     continue;
                 }
 
@@ -74,7 +74,7 @@ class InventoryService
                     ->lockForUpdate()
                     ->first();
 
-                if (!$product || !$product->manage_stock) {
+                if ($item->product_type === 'digital' || !$product || !$product->tracksStock()) {
                     continue;
                 }
 
@@ -125,7 +125,7 @@ class InventoryService
                     ->lockForUpdate()
                     ->first();
 
-                if (!$product || !$product->manage_stock) {
+                if ($item->product_type === 'digital' || !$product || !$product->tracksStock()) {
                     continue;
                 }
 
@@ -182,7 +182,7 @@ class InventoryService
                     ->lockForUpdate()
                     ->first();
 
-                if (!$product || !$product->manage_stock) {
+                if ($item->product_type === 'digital' || !$product || !$product->tracksStock()) {
                     continue;
                 }
 

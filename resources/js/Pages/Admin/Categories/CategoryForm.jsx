@@ -100,7 +100,7 @@ export default function CategoryForm({
                     value={form.data.parent_id ?? ''}
                     onChange={(event) => form.setData('parent_id', event.target.value === '' ? '' : Number(event.target.value))}
                 >
-                    <option value="">No parent</option>
+                    <option value="">Aucune catégorie parente</option>
                     {parentOptions.map((option) => (
                         <option key={option.id} value={option.id}>
                             {option.label}
@@ -226,7 +226,7 @@ export default function CategoryForm({
                 disabled={form.processing}
                 className="rounded-xl bg-slate-900 px-5 py-2.5 text-sm font-bold text-[var(--color-primary)]"
             >
-                {form.processing ? 'Saving…' : submitLabel}
+                {form.processing ? 'Enregistrement…' : submitLabel}
             </button>
         </form>
     );

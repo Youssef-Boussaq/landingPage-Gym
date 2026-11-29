@@ -3,6 +3,7 @@ import AdminEmptyState from '@/Components/Admin/AdminEmptyState';
 import AdminPagination from '@/Components/Admin/AdminPagination';
 import AdminSearchBar, { visitWithQuery } from '@/Components/Admin/AdminSearchBar';
 import AdminLayout from '@/Layouts/AdminLayout';
+import AdminTable from '@/Components/Admin/AdminTable';
 import { formatDate, formatMoney } from '@/helpers/format';
 import { Link } from '@inertiajs/react';
 
@@ -13,8 +14,8 @@ export default function CustomersIndex({ customers, filters }) {
 
     return (
         <AdminLayout title="Clients">
-            <AdminBreadcrumbs items={[{ label: 'Admin', href: route('admin.dashboard') }, { label: 'Customers' }]} />
-            <h1 className="font-archivo text-2xl uppercase text-slate-900">Customers</h1>
+            <AdminBreadcrumbs items={[{ label: 'Administration', href: route('admin.dashboard') }, { label: 'Clients' }]} />
+            <h1 className="font-archivo text-2xl uppercase text-slate-900">Clients</h1>
 
             <div className="mt-5 flex flex-col gap-3 lg:flex-row">
                 <AdminSearchBar value={filters.search} placeholder="Nom ou email…" onSearch={(search) => applyFilters({ search })} />
@@ -28,18 +29,18 @@ export default function CustomersIndex({ customers, filters }) {
             <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
                 {customers.data.length === 0 ? (
                     <div className="p-6">
-                        <AdminEmptyState title="No customers found." />
+                        <AdminEmptyState title="Aucun client trouvé." />
                     </div>
                 ) : (
-                    <table className="min-w-full text-left text-sm">
+                    <AdminTable label="Clients">
                         <thead className="bg-slate-50 text-xs uppercase text-slate-400">
                             <tr>
-                                <th className="px-4 py-3">Name</th>
+                                <th className="px-4 py-3">Nom</th>
                                 <th className="px-4 py-3">Email</th>
                                 <th className="px-4 py-3">Role</th>
-                                <th className="px-4 py-3">Orders</th>
-                                <th className="px-4 py-3">Total spent</th>
-                                <th className="px-4 py-3">Created at</th>
+                                <th className="px-4 py-3">Commandes</th>
+                                <th className="px-4 py-3">Total dépensé</th>
+                                <th className="px-4 py-3">Inscription</th>
                                 <th className="px-4 py-3"></th>
                             </tr>
                         </thead>
@@ -60,7 +61,7 @@ export default function CustomersIndex({ customers, filters }) {
                                 </tr>
                             ))}
                         </tbody>
-                    </table>
+                    </AdminTable>
                 )}
             </div>
             <AdminPagination links={customers.links} />

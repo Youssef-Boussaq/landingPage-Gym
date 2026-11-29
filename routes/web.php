@@ -3,7 +3,6 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\StripeWebhookController;
@@ -24,6 +23,9 @@ use App\Http\Controllers\Admin\LandingTransformationController;
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
+
+Route::get('/sitemap.xml', [App\Http\Controllers\SitemapController::class, 'index'])
+    ->name('sitemap');
  
 use App\Http\Controllers\AmeexWebhookController;
 
@@ -47,10 +49,6 @@ Route::post('/store/products/{product}/reviews', [App\Http\Controllers\Store\Pro
     ->middleware('throttle:10,1')
     ->name('store.products.reviews.store');
 
-Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -68,7 +66,7 @@ Route::delete('/cart/remove', [CartController::class, 'remove'])
 Route::get('/checkout', [CheckoutController::class, 'index'])
     ->name('checkout.index');
 Route::post('/checkout', [CheckoutController::class, 'store'])
-    ->name('checkout.store');
+    ->name('checkout.store')->block(60, 15);
 Route::get('/checkout/success/{order}', [CheckoutController::class, 'success'])
     ->name('checkout.success');
 Route::get('/checkout/success/{order}/status', [CheckoutController::class, 'status'])
@@ -93,6 +91,10 @@ Route::post(
 
 Route::get('/orders/{order}', [OrderController::class, 'show'])
     ->name('orders.show');
+Route::get('/orders/{order}/downloads/{item}', App\Http\Controllers\DigitalDownloadController::class)
+    ->scopeBindings()->name('orders.download');
+Route::get('/orders/{order}/guest-access', [OrderController::class, 'guestAccess'])
+    ->middleware(['signed', 'throttle:10,1'])->name('orders.guest-access');
 
 
 
@@ -135,6 +137,8 @@ Route::patch('/settings/appearance', [
 
         Route::get('/orders', [App\Http\Controllers\Admin\OrderController::class, 'index'])
             ->name('orders.index');
+        Route::get('/orders/export', App\Http\Controllers\Admin\OrderExportController::class)
+            ->name('orders.export');
         Route::get('/orders/{order}', [App\Http\Controllers\Admin\OrderController::class, 'show'])
             ->name('orders.show');
         Route::patch('/orders/{order}/status', [App\Http\Controllers\Admin\OrderController::class, 'updateStatus'])

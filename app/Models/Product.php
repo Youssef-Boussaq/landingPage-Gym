@@ -53,6 +53,11 @@ use HasFactory, SoftDeletes;
         return max(0, $this->stock_quantity - $this->reserved_quantity);
     }
 
+    public function tracksStock(): bool
+    {
+        return $this->type !== ProductType::DIGITAL && $this->manage_stock;
+    }
+
     // Catégories du produit
     public function categories(): BelongsToMany
     {
@@ -82,7 +87,7 @@ public function primaryImage(): HasOne
     // Fichier digital associé (si produit digital)
     public function digitalDeliverable(): HasOne
     {
-        return $this->hasOne(DigitalDeliverable::class);
+        return $this->hasOne(DigitalDeliverable::class)->latestOfMany();
     }
 
     // Tous les avis

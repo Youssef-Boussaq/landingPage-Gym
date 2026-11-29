@@ -4,8 +4,8 @@ import AdminLayout from '@/Layouts/AdminLayout';
 export default function Settings({ settings }) {
     return (
         <AdminLayout title="Paramètres">
-            <AdminBreadcrumbs items={[{ label: 'Admin', href: route('admin.dashboard') }, { label: 'Settings' }]} />
-            <h1 className="font-archivo text-2xl uppercase text-slate-900">Settings</h1>
+            <AdminBreadcrumbs items={[{ label: 'Administration', href: route('admin.dashboard') }, { label: 'Paramètres' }]} />
+            <h1 className="font-archivo text-2xl uppercase text-slate-900">Paramètres</h1>
             <div className="mt-6 max-w-xl space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm text-sm">
                 <div className="flex justify-between gap-4">
                     <span className="text-slate-500">Application</span>

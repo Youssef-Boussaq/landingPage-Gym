@@ -29,6 +29,7 @@ class AdminOrderPresenter
             'pending' => 'En attente',
             'paid' => 'Payé',
             'failed' => 'Échoué',
+            'refunded' => 'Remboursé',
             default => $status ?? 'Inconnu',
         };
     }
@@ -40,6 +41,7 @@ class AdminOrderPresenter
         return [
             'id' => $order->id,
             'order_number' => $order->order_number,
+            'fulfillment_type' => $order->fulfillmentType(),
             'customer_name' => $order->customer_name,
             'customer_email' => $order->customer_email,
             'customer_type' => $isClient ? 'client' : 'guest',
@@ -62,6 +64,7 @@ class AdminOrderPresenter
         return [
             'id' => $order->id,
             'order_number' => $order->order_number,
+            'fulfillment_type' => $order->fulfillmentType(),
             
             'created_at' => $order->created_at?->toIso8601String(),
             'updated_at' => $order->updated_at?->toIso8601String(),
@@ -101,10 +104,12 @@ class AdminOrderPresenter
     'sandbox' => (bool) $order->ameexShipment->sandbox,
 ] : null,
             
-            'items' => $order->items->map(function ($item) {
+            'items' => $order->items->map(function ($item) use ($order) {
                 $product = $item->product;
                 return [
                     'id' => $item->id,
+                    'digital' => $item->isDigital(),
+                    'download_available' => $order->allowsDigitalDownloads() && $item->isDigital() && $item->digital_deliverable_id !== null,
                     'quantity' => $item->quantity,
                     'unit_price' => (float) $item->unit_price,
                     'subtotal' => (float) $item->unit_price * (int) $item->quantity,

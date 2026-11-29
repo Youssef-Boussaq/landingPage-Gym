@@ -69,9 +69,9 @@ export default function ProductReviewCard({ review }) {
 
                 {/* Review Title (only if provided) */}
                 {review.title && (
-                    <h4 className="font-bold text-slate-900 text-sm sm:text-base mb-1.5 font-inter">
+                    <h3 className="font-bold text-slate-900 text-sm sm:text-base mb-1.5 font-inter">
                         {review.title}
-                    </h4>
+                    </h3>
                 )}
 
                 {/* Review Message / Content */}

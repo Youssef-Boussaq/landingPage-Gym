@@ -3,6 +3,7 @@ import AdminBreadcrumbs from '@/Components/Admin/AdminBreadcrumbs';
 import AdminOrderTimeline from '@/Components/Admin/AdminOrderTimeline';
 
 import OrderHeader from '@/Components/Admin/Orders/OrderHeader';
+import OrderTypeBadge from '@/Components/Admin/Orders/OrderTypeBadge';
 import OrderCustomerCard from '@/Components/Admin/Orders/OrderCustomerCard';
 import OrderShippingCard from '@/Components/Admin/Orders/OrderShippingCard';
 import OrderPaymentCard from '@/Components/Admin/Orders/OrderPaymentCard';
@@ -24,7 +25,7 @@ export default function OrderShow({ order }) {
                         <AdminBreadcrumbs
                             items={[
                                 {
-                                    label: 'Admin',
+                                    label: 'Administration',
                                     href: route('admin.dashboard'),
                                 },
                                 {
@@ -41,11 +42,12 @@ export default function OrderShow({ order }) {
                     {/* Header */}
                     <div className="mb-6">
                         <OrderHeader order={order} />
+                        <div className="mt-3"><OrderTypeBadge type={order.fulfillment_type} /></div>
                     </div>
 
                     {/* Status */}
                     <div className="mb-6">
-                        <OrderStatusStepper status={order.status} />
+                        {order.fulfillment_type !== 'digital' && <OrderStatusStepper status={order.status} />}
                     </div>
 
                     {/* Main layout */}
@@ -60,9 +62,9 @@ export default function OrderShow({ order }) {
                                     customer={order.customer}
                                 />
 
-                                <OrderShippingCard
+                                {order.fulfillment_type !== 'digital' && <OrderShippingCard
                                     shipping={order.shipping}
-                                />
+                                />}
 
                                 <OrderPaymentCard
                                     order={order}
@@ -70,12 +72,22 @@ export default function OrderShow({ order }) {
                             </div>
 
                             {/* WhatsApp */}
-                            <OrderWhatsApp order={order} />
+                            {order.customer.phone && <OrderWhatsApp order={order} />}
 
                             {/* Items */}
                             <OrderItems
                                 items={order.items}
                             />
+                            {order.fulfillment_type !== 'physical' && (
+                                <section className="rounded-lg border border-slate-200 bg-white p-5">
+                                    <h2 className="font-semibold">Livraison numérique</h2>
+                                    <ul className="mt-3 space-y-2 text-sm">
+                                        {order.items.filter((item) => item.digital).map((item) => (
+                                            <li key={item.id}>{item.product.title} · {item.download_available ? 'Accès accordé' : 'Accès indisponible'}</li>
+                                        ))}
+                                    </ul>
+                                </section>
+                            )}
 
                             {/* Timeline */}
                             <section
@@ -127,15 +139,15 @@ export default function OrderShow({ order }) {
                             <div className="space-y-6">
                                 <OrderSummary summary={order.summary} />
 
-                                <OrderActions order={order} />
+                                {order.fulfillment_type !== 'digital' && <OrderActions order={order} />}
 
                                 {/* Attribution */}
                             </div>
 
                             {/* AMEEX */}
-                            <div className="mb-6">
+                            {order.fulfillment_type !== 'digital' && <div className="mb-6">
                                 <OrderAmeexCard shipment={order.ameex_shipment} />
-                            </div>
+                            </div>}
 
                             {/* Attribution */}
                             {order.attribution && (

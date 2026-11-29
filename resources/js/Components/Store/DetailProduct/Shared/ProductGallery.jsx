@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { PLACEHOLDER_IMAGE } from '@/lib/image';
 
 export default function ProductGallery({
     images = [],
@@ -19,7 +20,7 @@ export default function ProductGallery({
     );
 
     const currentImageUrl =
-        getImageUrl(images[currentIndex]) || activeImage || '/placeholder.svg';
+        getImageUrl(images[currentIndex]) || activeImage || PLACEHOLDER_IMAGE;
 
     // Navigation
     const goPrev = () => {
@@ -39,13 +40,17 @@ export default function ProductGallery({
                 <img
                     src={currentImageUrl}
                     alt={title}
+                    width={600}
+                    height={600}
+                    fetchPriority="high"
+                    decoding="async"
                     className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-105"
                 />
 
                 {/* Badge de compteur d'images */}
                 {images.length > 1 && (
-                    <div className="absolute bottom-4 right-4 rounded-full border border-slate-200/80 bg-white/80 px-3 py-1 text-[11px] font-bold text-slate-700 backdrop-blur-md shadow-sm dark:border-slate-800 dark:bg-slate-950/80 dark:text-slate-300">
-                        <span className="text-[var(--color-primary)]">{currentIndex + 1}</span> / {images.length}
+                    <div className="absolute bottom-4 right-4 rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-[11px] font-bold text-slate-800 backdrop-blur-md shadow-sm dark:border-slate-800 dark:bg-slate-950/90 dark:text-slate-200">
+                        <span className="text-[var(--color-primary-text)]">{currentIndex + 1}</span> / {images.length}
                     </div>
                 )}
 
@@ -93,8 +98,12 @@ export default function ProductGallery({
                                     }`}
                             >
                                 <img
-                                    src={url || '/placeholder.svg'}
+                                    src={url || PLACEHOLDER_IMAGE}
                                     alt={`${title} - Vignette ${index + 1}`}
+                                    width={80}
+                                    height={80}
+                                    loading="lazy"
+                                    decoding="async"
                                     className="h-full w-full object-contain"
                                 />
                             </button>

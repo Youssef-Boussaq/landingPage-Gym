@@ -5,10 +5,11 @@ import ProductForm from '@/Pages/Admin/Products/ProductForm';
 import { router, useForm } from '@inertiajs/react';
 import { useMemo, useRef, useState } from 'react';
 
-export default function ProductEdit({ product, categories, types }) {
+export default function ProductEdit({ product, categories, types, digitalFile }) {
     const uploadToken = useMemo(() => crypto.randomUUID(), []);
     const filesRef = useRef([]);
     const [submitting, setSubmitting] = useState(false);
+    const [uploadProgress, setUploadProgress] = useState(null);
 
     const primaryImage = product.images?.find(
         (image) => image.is_primary
@@ -32,8 +33,7 @@ export default function ProductEdit({ product, categories, types }) {
 
         existing_primary_id: primaryImage?.id ?? null,
         removed_image_paths: [],
-
-        removed_image_paths: [],
+        digital_file: null,
     });
 
     const handleSubmit = (event) => {
@@ -113,6 +113,9 @@ export default function ProductEdit({ product, categories, types }) {
             );
         });
         body.append('upload_token', uploadToken);
+        if (form.data.type === 'digital' && form.data.digital_file) {
+            body.append('digital_file', form.data.digital_file);
+        }
 
         setSubmitting(true);
         form.clearErrors();
@@ -124,6 +127,7 @@ export default function ProductEdit({ product, categories, types }) {
             ),
             body,
             {
+                onProgress: (progress) => setUploadProgress(progress?.percentage ?? null),
                 onError: (errors) => {
                     form.setError(errors);
                 },
@@ -134,6 +138,7 @@ export default function ProductEdit({ product, categories, types }) {
 
                 onFinish: () => {
                     setSubmitting(false);
+                    setUploadProgress(null);
                 },
             }
         );
@@ -144,11 +149,11 @@ export default function ProductEdit({ product, categories, types }) {
             <AdminBreadcrumbs
                 items={[
                     {
-                        label: 'Admin',
+                        label: 'Administration',
                         href: route('admin.dashboard'),
                     },
                     {
-                        label: 'Products',
+                        label: 'Produits',
                         href: route('admin.products.index'),
                     },
                     {
@@ -166,6 +171,8 @@ export default function ProductEdit({ product, categories, types }) {
                     filesRef={filesRef}
                     form={form}
                     submitting={submitting}
+                    digitalFile={digitalFile}
+                    uploadProgress={uploadProgress}
                     categories={categories}
                     types={types}
                     existingImages={product.images || []}

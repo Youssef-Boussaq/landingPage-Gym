@@ -43,9 +43,9 @@ function SectionHeader({ icon: Icon, title, description, badge, isHot }) {
                 </div>
 
                 {/* Petite ligne/barre décorative sous le titre */}
-                <div className="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-400 group-hover:text-[var(--color-primary)] transition-colors duration-300">
+                <div className="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-600 group-hover:text-[var(--color-primary-text)] transition-colors duration-300">
                     <span>Explorer</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                 </div>
             </div>
 
@@ -75,15 +75,24 @@ export default function StoreIndex({
     storePromotion,
 }) {
     const isCategoryPage = Boolean(selectedCategory);
+    const hasShowcaseProducts = categories.some((cat) =>
+        (cat.children ?? []).some((child) => (child.products ?? []).length > 0)
+    );
+    const hasCatalogProducts = isCategoryPage
+        ? products.length > 0
+        : (hasShowcaseProducts || trendingProducts.length > 0 || bestSellers.length > 0 || offers.length > 0);
 
     return (
         <StoreLayout>
-            <Head title="Boutique" />
+            <Head title={isCategoryPage ? `${selectedCategory} - Boutique` : 'Boutique'} />
 
             <PromotionBanner promotion={storePromotion} />
             <div className="w-full min-h-screen font-inter py-6 mt-14 sm:mt-16 sm:py-12 text-slate-900 dark:text-slate-100">
-                <main className="w-full mt-4 sm:mt-8">
-                    {products.length === 0 ? (
+                <h1 className="sr-only">
+                    {isCategoryPage ? `Boutique Fit Youness — ${selectedCategory}` : 'Boutique Fit Youness — Suppléments, Équipements et Programmes'}
+                </h1>
+                <div className="w-full mt-4 sm:mt-8">
+                    {!hasCatalogProducts ? (
                         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                             <EmptyProducts />
                         </div>
@@ -101,7 +110,7 @@ export default function StoreIndex({
                                 <>
                                     {/* Vitrines des catégories */}
                                     <div className="space-y-16 sm:space-y-24">
-                                        {categories.map((category) => {
+                                        {categories.map((category, idx) => {
                                             const categoryProducts = (
                                                 category.children ?? []
                                             ).flatMap((child) => child.products ?? []);
@@ -113,6 +122,7 @@ export default function StoreIndex({
                                                     key={category.id}
                                                     category={category}
                                                     products={categoryProducts}
+                                                    isFirstShowcase={idx === 0}
                                                 />
                                             );
                                         })}
@@ -175,7 +185,7 @@ export default function StoreIndex({
                             )}
                         </div>
                     )}
-                </main>
+                </div>
             </div>
 
             <Footer />

@@ -5,13 +5,11 @@ import DigitalProductActions from './DigitalProductActions';
 export default function DigitalProductDetails({ product, onBuyNow }) {
     return (
         <div className="space-y-6">
-            <DigitalFileInfo 
-                format={product.file_format || 'PDF'} 
-                size={product.file_size || '2.4 MB'} 
-                pages={product.pages} 
-            />
-            
-            <DigitalProductActions onBuyNow={onBuyNow} />
+            {product.digital_file && <DigitalFileInfo
+                format={product.digital_file.format}
+                size={`${(product.digital_file.size / 1024 / 1024).toLocaleString('fr', { maximumFractionDigits: 2 })} Mo`}
+            />}
+            {product.digital_file ? <DigitalProductActions onBuyNow={onBuyNow} /> : <p role="status" className="text-sm text-slate-600">Ce produit numérique est momentanément indisponible.</p>}
         </div>
     );
 }

@@ -27,7 +27,7 @@ class StripeRefundService
                     'order_id' => $orderId,
                     'stripe_session_id' => $order->stripe_session_id,
                 ]);
-                return;
+                throw new \RuntimeException('No payment intent is available for the refund.');
             }
 
             Refund::create(
@@ -48,6 +48,7 @@ class StripeRefundService
                 'order_id' => $orderId,
                 'error' => $e->getMessage(),
             ]);
+            throw $e;
         }
     }
 }

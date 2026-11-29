@@ -16,8 +16,8 @@ export default function CategoryShow({ category }) {
         <AdminLayout title={category.name}>
             <AdminBreadcrumbs
                 items={[
-                    { label: 'Admin', href: route('admin.dashboard') },
-                    { label: 'Categories', href: route('admin.categories.index') },
+                    { label: 'Administration', href: route('admin.dashboard') },
+                    { label: 'Catégories', href: route('admin.categories.index') },
                     { label: category.name },
                 ]}
             />
@@ -43,11 +43,11 @@ export default function CategoryShow({ category }) {
 
             <div className="grid gap-6 xl:grid-cols-3">
                 <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Category information</h2>
+                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Informations sur la catégorie</h2>
                     <dl className="mt-3 space-y-2 text-sm">
-                        <div className="flex justify-between gap-3"><dt className="text-slate-500">Name</dt><dd className="font-semibold">{category.name}</dd></div>
+                        <div className="flex justify-between gap-3"><dt className="text-slate-500">Nom</dt><dd className="font-semibold">{category.name}</dd></div>
                         <div className="flex justify-between gap-3"><dt className="text-slate-500">Slug</dt><dd>{category.slug}</dd></div>
-                        <div className="flex justify-between gap-3"><dt className="text-slate-500">Parent</dt><dd>{category.parent?.name || 'No parent'}</dd></div>
+                        <div className="flex justify-between gap-3"><dt className="text-slate-500">Parent</dt><dd>{category.parent?.name || 'Aucune catégorie parente'}</dd></div>
                         <div className="flex justify-between gap-3"><dt className="text-slate-500">Created</dt><dd>{formatDate(category.created_at)}</dd></div>
                         <div className="flex justify-between gap-3"><dt className="text-slate-500">Updated</dt><dd>{formatDate(category.updated_at)}</dd></div>
                     </dl>
@@ -62,7 +62,7 @@ export default function CategoryShow({ category }) {
                                     {category.parent.name}
                                 </Link>
                             ) : (
-                                'No parent (root category)'
+                                'Catégorie principale'
                             )}
                         </div>
                         <ArrowDown className="h-4 w-4 text-slate-400" />
@@ -93,7 +93,7 @@ export default function CategoryShow({ category }) {
                 <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500">Media</h2>
                 {(category.media || []).length === 0 ? (
                     <div className="mt-4">
-                        <AdminEmptyState title="No media yet." />
+                        <AdminEmptyState title="Aucun média." />
                     </div>
                 ) : (
                     <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -120,9 +120,9 @@ export default function CategoryShow({ category }) {
             </section>
 
             <section className="mt-6">
-                <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">Products</h2>
+                <h2 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-500">Produits</h2>
                 {(category.products || []).length === 0 ? (
-                    <AdminEmptyState title="No products in this category." />
+                    <AdminEmptyState title="Cette catégorie ne contient aucun produit." />
                 ) : (
                     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                         {category.products.map((product) => (
@@ -134,7 +134,7 @@ export default function CategoryShow({ category }) {
 
             <AdminConfirmDialog
                 show={pendingDelete}
-                title="Delete this category?"
+                title="Supprimer cette catégorie ?"
                 message="This category cannot be deleted if it has children or attached products."
                 confirmLabel="Delete"
                 onClose={() => setPendingDelete(false)}

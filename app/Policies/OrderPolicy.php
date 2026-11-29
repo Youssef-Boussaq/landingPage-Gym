@@ -25,6 +25,10 @@ class OrderPolicy
         $request = request();
         $identity = CustomerIdentity::resolve($request);
 
+        if ($order->user_id === null && $this->hasGuestOrderAccess($order)) {
+            return true;
+        }
+
         if ($identity->isAuthenticated()) {
             if ($order->user_id !== null) {
                 return (int) $order->user_id === $identity->userId();
@@ -59,5 +63,21 @@ class OrderPolicy
     public function updateStatus(User $user, Order $order): bool
     {
         return $user->isAdmin();
+    }
+
+    public function download(?User $user, Order $order): bool
+    {
+        if ($user?->isAdmin() && (int) $order->user_id !== $user->id) {
+            return $order->user_id === null && (
+                $this->hasGuestOrderAccess($order) || $this->matchesGuestToken($order, request()->cookie('guest_token'))
+            );
+        }
+
+        return $this->view($user, $order);
+    }
+
+    private function hasGuestOrderAccess(Order $order): bool
+    {
+        return (int) request()->session()->get('guest_order_access.'.$order->id, 0) >= now()->timestamp;
     }
 }

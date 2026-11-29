@@ -87,10 +87,13 @@ public function share(Request $request): array
             ];
         },
 
-       'categories' => Category::with('children.children')
-            ->whereNull('parent_id')
-            ->orderBy('name', 'asc')
-            ->get(),
+        'categories' => \Illuminate\Support\Facades\Cache::remember('categories.nav_tree', now()->addHours(6), function () {
+            return Category::with('children.children')
+                ->whereNull('parent_id')
+                ->orderBy('name', 'asc')
+                ->get()
+                ->toArray();
+        }),
                 
         
 

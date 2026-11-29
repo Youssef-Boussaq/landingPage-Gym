@@ -2,10 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ClearsHomeCache;
 use Illuminate\Database\Eloquent\Model;
 
 class LandingSectionSetting extends Model
 {
+    use ClearsHomeCache;
     protected $fillable = [
         'section',
         'draft_config',
@@ -38,7 +40,7 @@ class LandingSectionSetting extends Model
                 'coach_heading'            => "Discipline.\nExperience.\nResults.",
                 'coach_description'        => 'A passion for fitness built through discipline, consistency, and the constant pursuit of becoming stronger — both physically and mentally.',
                 'coach_statement'          => 'Strength is built daily',
-                'coach_image'              => 'images/3.png',
+                'coach_image'              => 'images/3.webp',
                 'coach_image_alt'          => 'Fit Youness coach',
                 'coach_number'             => '01',
                 'cert_eyebrow'             => 'Professional certification',
@@ -46,7 +48,7 @@ class LandingSectionSetting extends Model
                 'cert_heading_highlight'   => 'Certified.',
                 'cert_description'         => 'Knowledge behind the training. Professional certification in fitness and nutrition, combining proven training principles with a personalized approach to help every client progress with confidence.',
                 'cert_statement'           => 'Knowledge • Training • Nutrition',
-                'cert_image'               => 'images/4.png',
+                'cert_image'               => 'images/4.webp',
                 'cert_image_alt'           => 'IFBB certified coach',
                 'cert_number'              => '02',
                 'bottom_statement'         => "Train with purpose.\nProgress with confidence.",
@@ -127,6 +129,10 @@ class LandingSectionSetting extends Model
         }
 
         if (str_starts_with($path, 'images/')) {
+            $webp = preg_replace('/\.(png|jpe?g)$/i', '.webp', $path);
+            if ($webp && file_exists(public_path($webp))) {
+                return asset($webp);
+            }
             return asset($path);
         }
 

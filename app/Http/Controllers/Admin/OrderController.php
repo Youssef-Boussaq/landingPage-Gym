@@ -7,7 +7,7 @@ use App\Enums\PaymentStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\AdminOrderStatusRequest;
 use App\Models\Order;
-use App\Services\Ameex\AmeexCityService;
+use App\Models\AmeexCity;
 use App\Support\AdminOrderPresenter;
 use App\Support\OrderStatusTransition;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -25,7 +25,7 @@ class OrderController extends Controller
         $this->authorize('viewAny', Order::class);
 
         $query = Order::query()
-            ->with(['user:id,name,email'])
+            ->with(['user:id,name,email', 'items.product'])
             ->latest();
 
         if ($search = trim((string) $request->query('search', ''))) {
@@ -98,10 +98,8 @@ class OrderController extends Controller
         ]);
     }
 
-    public function show(
-        Order $order,
-        AmeexCityService $ameexCityService
-    ): Response {
+    public function show(Order $order): Response
+    {
         $this->authorize('view', $order);
 
         $order->load([
@@ -117,8 +115,8 @@ class OrderController extends Controller
         return Inertia::render('Admin/Orders/Show', [
             'order' => AdminOrderPresenter::detail($order),
 
-            'ameexCities' => $ameexCityService
-                ->activeCities()
+            'ameexCities' => $order->fulfillmentType() === 'digital' ? [] : AmeexCity::query()
+                ->where('active', true)->orderBy('name')->get()
                 ->map(fn ($city) => [
                     'id' => $city->id,
                     'ameex_id' => $city->ameex_id,

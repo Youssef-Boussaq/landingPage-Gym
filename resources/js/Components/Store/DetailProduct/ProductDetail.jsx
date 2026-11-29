@@ -42,7 +42,7 @@ export default function ProductDetail({ product }) {
 
     const infoComponent = (
         <>
-            <ProductBreadcrumb productName={product.title} />
+            <ProductBreadcrumb productName={product.title} category={product.categories?.[0]} />
             <ProductInfo
                 title={product.title}
                 categoryName={product.categories?.[0]?.name}

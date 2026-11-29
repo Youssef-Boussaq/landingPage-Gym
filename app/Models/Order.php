@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 use App\Enums\OrderStatus;
+use App\Enums\PaymentStatus;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
@@ -25,6 +26,7 @@ class Order extends Model
     'total_amount',
     'shipping_fee',
     'payment_method',
+    'checkout_key',
     'transaction_id',
     'stripe_session_id',
     'stripe_payment_intent_id',
@@ -42,6 +44,8 @@ class Order extends Model
     'returned_at',
     'cancelled_at',
 ];
+
+    protected $hidden = ['checkout_key', 'guest_token', 'stripe_session_id', 'stripe_payment_intent_id'];
 
     protected function casts(): array
 {
@@ -81,6 +85,23 @@ class Order extends Model
     public function items(): HasMany
     {
         return $this->hasMany(OrderItem::class);
+    }
+
+    public function allowsDigitalDownloads(): bool
+    {
+        return $this->payment_method === 'stripe' && $this->payment_status === PaymentStatus::PAID;
+    }
+
+    public function fulfillmentType(): string
+    {
+        $this->loadMissing('items.product');
+        $digital = $this->items->filter(fn (OrderItem $item) => $item->isDigital())->count();
+
+        return match (true) {
+            $digital === 0 => 'physical',
+            $digital === $this->items->count() => 'digital',
+            default => 'mixed',
+        };
     }
 
     public function orderItems(): HasMany

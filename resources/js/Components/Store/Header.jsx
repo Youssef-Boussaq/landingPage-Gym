@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 
-import { ShoppingBag } from 'lucide-react';
+import { LayoutDashboard, ShoppingBag, User } from 'lucide-react';
 
-import { usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 import DesktopNavigation from '@/Components/Store/Navigation/DesktopNavigation';
 import MobileMenu from '@/Components/Store/Navigation/MobileMenu';
@@ -21,9 +21,13 @@ export default function Header({ onOpenCart }) {
     */
 
     const {
+        auth,
         categories = [],
         cart = {},
     } = usePage().props;
+
+    const currentUser = auth?.user ?? null;
+    const isAdmin = currentUser?.role === 'admin';
 
 
     /*
@@ -154,7 +158,39 @@ export default function Header({ onOpenCart }) {
                         ACTIONS
                     ================================================== */}
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 sm:gap-2">
+
+                        {/* ------------------------------------------------
+                            Admin Dashboard (in front of Profile)
+                        ------------------------------------------------ */}
+                        {isAdmin && (
+                            <Link
+                                href={route('admin.dashboard')}
+                                aria-label="Tableau de bord Admin"
+                                title="Tableau de bord Admin"
+                                className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-[var(--color-primary)] shadow-sm transition hover:bg-slate-800 hover:scale-105 active:scale-95"
+                            >
+                                <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                            </Link>
+                        )}
+
+                        {/* ------------------------------------------------
+                            Profile / Auth
+                        ------------------------------------------------ */}
+                        <Link
+                            href={currentUser ? route('profile.edit') : route('login')}
+                            aria-label={currentUser ? 'Mon profil' : 'Connexion'}
+                            title={currentUser ? 'Mon profil' : 'Connexion'}
+                            className="relative flex h-10 w-10 items-center justify-center rounded-full text-slate-700 transition hover:bg-slate-100 hover:text-slate-950"
+                        >
+                            <User className="h-5 w-5" aria-hidden="true" />
+                            {currentUser && (
+                                <span
+                                    aria-hidden="true"
+                                    className="absolute bottom-2 right-2 h-2 w-2 rounded-full bg-[var(--color-primary-dark)] ring-2 ring-white"
+                                />
+                            )}
+                        </Link>
 
                         {/* ------------------------------------------------
                             Notifications

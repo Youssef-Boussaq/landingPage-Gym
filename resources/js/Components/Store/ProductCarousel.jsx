@@ -4,6 +4,7 @@ import ProductCard from '@/Components/Store/ProductCard';
 export default function ProductCarousel({
     products = [],
     isFilterOpen = false,
+    prioritizeFirst = false,
 }) {
     const carouselRef = useRef(null);
 
@@ -106,7 +107,7 @@ export default function ProductCarousel({
                 "
             >
 
-                {products.map((product) => (
+                {products.map((product, index) => (
                     <div
                         key={product.id}
                         className={`
@@ -122,7 +123,7 @@ export default function ProductCarousel({
                             }
                         `}
                     >
-                        <ProductCard product={product} />
+                        <ProductCard product={product} priority={prioritizeFirst && index === 0} />
                     </div>
                 ))}
 

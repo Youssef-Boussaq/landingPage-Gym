@@ -3,11 +3,13 @@
 namespace App\Services\Checkout;
 
 use App\Events\OrderCreated;
+use App\Models\Order;
 use App\Services\Orders\InventoryService;
 use App\Services\Stripe\StripeCheckoutService;
 use App\Support\CustomerIdentity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class CheckoutService
 {
@@ -34,13 +36,13 @@ class CheckoutService
             $cart = session('cart', []);
 
             if (empty($cart)) {
-                throw new \RuntimeException('Votre panier est vide.');
+                throw ValidationException::withMessages(['cart' => 'Votre panier est vide.']);
             }
         } elseif ($checkoutMode === 'buy_now') {
             $buyNow = session('buy_now');
 
             if (!$buyNow) {
-                throw new \RuntimeException('Aucun achat direct en cours.');
+                throw ValidationException::withMessages(['cart' => 'Aucun achat direct en cours.']);
             }
 
             $cart = [
@@ -51,7 +53,7 @@ class CheckoutService
                 ],
             ];
         } else {
-            throw new \RuntimeException('Mode de commande invalide.');
+            throw ValidationException::withMessages(['checkout_mode' => 'Mode de commande invalide.']);
         }
 
         /*
@@ -68,7 +70,7 @@ class CheckoutService
             $customerEmail = $request->user()->email;
         } else {
             $customerName = $validated['customer_name'];
-            $customerEmail = $validated['customer_email'] ?: null;
+            $customerEmail = $validated['customer_email'] ?? null;
         }
 
         /*
@@ -89,6 +91,10 @@ class CheckoutService
         |
         */
 
+        $checkoutKey = isset($validated['checkout_token']) ? hash('sha256', json_encode([
+            $userId, $guestToken, $cart, $validated,
+        ], JSON_THROW_ON_ERROR)) : null;
+        $created = false;
         $order = DB::transaction(function () use (
             $request,
             $validated,
@@ -96,8 +102,13 @@ class CheckoutService
             $userId,
             $guestToken,
             $customerName,
-            $customerEmail
+            $customerEmail,
+            $checkoutKey,
+            &$created,
         ) {
+            if ($checkoutKey && ($existing = Order::where('checkout_key', $checkoutKey)->first())) {
+                return $existing;
+            }
             /*
             |--------------------------------------------------------------------------
             | Calculate cart using fresh DB prices / stock
@@ -105,6 +116,15 @@ class CheckoutService
             */
 
             $calculation = $this->cartCalculator->calculate($cart);
+            if ($calculation['has_digital'] && $validated['payment_method'] !== 'stripe') {
+                throw ValidationException::withMessages(['payment_method' => 'Les produits numériques doivent être réglés par carte bancaire.']);
+            }
+            if ($calculation['has_digital'] && !$customerEmail) {
+                throw ValidationException::withMessages(['customer_email' => 'Une adresse e-mail est nécessaire pour la livraison numérique.']);
+            }
+            if ($calculation['has_physical'] && !isset($validated['city'], $validated['customer_phone'], $validated['shipping_address'])) {
+                throw ValidationException::withMessages(['city' => 'Les coordonnées de livraison sont nécessaires pour ce panier.']);
+            }
 
             /*
             |--------------------------------------------------------------------------
@@ -120,6 +140,7 @@ class CheckoutService
                 guestToken: $guestToken,
                 customerName: $customerName,
                 customerEmail: $customerEmail,
+                checkoutKey: $checkoutKey,
             );
 
             /*
@@ -151,6 +172,7 @@ class CheckoutService
                 $this->inventoryService->reserveStock($order);
             }
 
+            $created = true;
             return $order;
         });
 
@@ -160,7 +182,9 @@ class CheckoutService
         |--------------------------------------------------------------------------
         */
 
-        OrderCreated::dispatch($order);
+        if ($created) {
+            OrderCreated::dispatch($order);
+        }
 
         /*
         |--------------------------------------------------------------------------

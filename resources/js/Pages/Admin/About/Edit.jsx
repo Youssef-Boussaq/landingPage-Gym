@@ -123,8 +123,8 @@ export default function Edit({
     };
 
     return (
-        <AdminLayout title="Gestion — About Coach">
-            <Head title="About Coach — Éditeur" />
+        <AdminLayout title="Présentation du coach">
+            <Head title="Présentation du coach" />
 
             <div className="fy-hero-editor pb-12">
                 {/* TOOLBAR */}
@@ -196,7 +196,7 @@ export default function Edit({
                     </form>
 
                     <div>
-                        <AboutPreviewCanvas config={liveConfig} title="Aperçu About en direct" />
+                        <AboutPreviewCanvas config={liveConfig} title="Aperçu de la présentation" />
                     </div>
                 </div>
             </div>

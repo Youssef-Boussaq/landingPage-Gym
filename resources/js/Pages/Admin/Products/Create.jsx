@@ -13,6 +13,7 @@ export default function ProductCreate({ categories, types }) {
     // Separate processing flag because router.post() bypasses useForm's internal
     // processing state (form.processing would stay false if we use router.post directly).
     const [submitting, setSubmitting] = useState(false);
+    const [uploadProgress, setUploadProgress] = useState(null);
 
     const form = useForm({
         title: '',
@@ -29,6 +30,7 @@ export default function ProductCreate({ categories, types }) {
         existing_primary_id: null,
         removed_image_paths: [],
         upload_token: uploadToken,
+        digital_file: null,
     });
 
     const handleSubmit = (event) => {
@@ -52,6 +54,9 @@ export default function ProductCreate({ categories, types }) {
         body.append('is_active', form.data.is_active ? '1' : '0');
         body.append('primary_index', String(form.data.primary_index ?? 0));
         body.append('upload_token', form.data.upload_token ?? '');
+        if (form.data.type === 'digital' && form.data.digital_file) {
+            body.append('digital_file', form.data.digital_file);
+        }
 
         (form.data.category_ids ?? []).forEach((id) =>
             body.append('category_ids[]', String(id))
@@ -66,9 +71,10 @@ export default function ProductCreate({ categories, types }) {
         form.clearErrors();
 
         router.post(route('admin.products.store'), body, {
+            onProgress: (progress) => setUploadProgress(progress?.percentage ?? null),
             onError: (errors) => { form.setError(errors); setSubmitting(false); },
             onSuccess: () => setSubmitting(false),
-            onFinish: () => setSubmitting(false),
+            onFinish: () => { setSubmitting(false); setUploadProgress(null); },
         });
     };
 
@@ -76,14 +82,14 @@ export default function ProductCreate({ categories, types }) {
         <AdminLayout title="Nouveau produit">
             <AdminBreadcrumbs
                 items={[
-                    { label: 'Admin', href: route('admin.dashboard') },
-                    { label: 'Products', href: route('admin.products.index') },
-                    { label: 'Create' },
+                    { label: 'Administration', href: route('admin.dashboard') },
+                    { label: 'Produits', href: route('admin.products.index') },
+                    { label: 'Créer' },
                 ]}
             />
 
             <h1 className="mb-6 font-archivo text-2xl uppercase text-slate-900">
-                Create product
+                Créer un produit
             </h1>
 
             <form onSubmit={handleSubmit}>
@@ -91,6 +97,7 @@ export default function ProductCreate({ categories, types }) {
                     filesRef={filesRef}
                     form={form}
                     submitting={submitting}
+                    uploadProgress={uploadProgress}
                     categories={categories}
                     types={types}
                     uploadToken={uploadToken}

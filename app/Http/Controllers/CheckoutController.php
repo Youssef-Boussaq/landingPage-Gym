@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Enums\ProductType;
 use App\Http\Requests\CheckoutRequest;
 use App\Models\AmeexCity;
 use App\Models\Order;
+use App\Support\DigitalDownloads;
 use App\Services\Checkout\CheckoutService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
@@ -65,7 +67,7 @@ public function index(Request $request)
 
         $quantity = (int) $buyNow['quantity'];
 
-        if ($product->manage_stock) {
+        if ($product->tracksStock()) {
 
             $availableStock = max(
                 0,
@@ -101,7 +103,7 @@ public function index(Request $request)
                 'quantity'   => $quantity,
                 'type'       => $product->type->value,
                 'variant_id' => $buyNow['variant_id'] ?? null,
-                'image'      => $product->primaryImage?->path,
+                'image'      => $product->primaryImage?->url,
             ]],
 
             'isAuthenticated' => auth()->check(),
@@ -161,10 +163,12 @@ public function index(Request $request)
             'buy_now_before'=> session('buy_now'),
         ]);
 
-        $result = $this->checkoutService->process(
-            $request,
-            $validated
-        );
+        try {
+            $result = $this->checkoutService->process($request, $validated);
+        } catch (\Stripe\Exception\ApiErrorException $exception) {
+            report($exception);
+            return back()->withErrors(['payment_method' => 'Le paiement est temporairement indisponible. Vous pouvez réessayer.']);
+        }
 
         // ── Nettoyage de la bonne session selon le mode ──────────────────────
         // On mémorise le mode dans la session pour que success() puisse
@@ -230,6 +234,12 @@ public function index(Request $request)
 
     $isStripe = $order->payment_method === 'stripe';
 
+    if ($isStripe && $order->payment_status === PaymentStatus::PENDING && $request->filled('session_id')) {
+        app(\App\Services\Stripe\StripeCheckoutService::class)
+            ->syncPaidOrderFromSession($order, (string) $request->query('session_id'));
+        $order->refresh();
+    }
+
     /*
     |--------------------------------------------------------------------------
     | Stripe still waiting for webhook
@@ -239,7 +249,8 @@ public function index(Request $request)
     if ($isStripe && $order->payment_status !== PaymentStatus::PAID) {
         return Inertia::render('Store/Checkout/Success', [
             'order'          => $order->load(['items.product.primaryImage']),
-            'paymentPending' => true,
+            'paymentPending' => $order->payment_status === PaymentStatus::PENDING,
+            'paymentFailed' => $order->payment_status !== PaymentStatus::PENDING,
         ]);
     }
 
@@ -276,6 +287,7 @@ public function index(Request $request)
     return Inertia::render('Store/Checkout/Success', [
         'order'          => $order->load(['items.product.primaryImage']),
         'paymentPending' => false,
+        'downloads' => DigitalDownloads::forOrder($order),
     ]);
 }
 
@@ -324,6 +336,16 @@ public function index(Request $request)
     */
 
     $this->authorize('view', $order);
+
+    if (
+        $order->payment_method === 'stripe'
+        && $order->payment_status === PaymentStatus::PENDING
+        && $order->stripe_session_id
+        && !app()->runningUnitTests()
+    ) {
+        app(\App\Services\Stripe\StripeCheckoutService::class)->syncPaidOrderFromSession($order);
+        $order->refresh();
+    }
 
     return response()->json([
         'paid' => $order->payment_status === PaymentStatus::PAID,
@@ -390,7 +412,7 @@ public function buyNow(Request $request)
 
     $product = Product::findOrFail($validated['product_id']);
 
-    if (!$product->is_active) {
+    if (!$product->is_active || ($product->type === ProductType::DIGITAL && !$product->digitalDeliverable()->exists())) {
         return back()->withErrors([
             'product' => "Ce produit n'est plus disponible.",
         ]);
@@ -398,7 +420,7 @@ public function buyNow(Request $request)
 
     $quantity = (int) $validated['quantity'];
 
-    if ($product->manage_stock) {
+    if ($product->tracksStock()) {
         $availableStock = max(
             0,
             (int) $product->stock_quantity -

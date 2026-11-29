@@ -18,24 +18,27 @@ class OrderStockService
 {
     public function decreaseForOrder(Order $order): StockResult
     {
-        foreach ($order->items as $item) {
-            $product = Product::whereKey($item->product_id)
+        $deductions = [];
+        $items = $order->items->reject(fn ($item) => $item->product_type === 'digital')->groupBy('product_id')->sortKeys();
+        foreach ($items as $productId => $lines) {
+            $product = Product::whereKey($productId)
                 ->lockForUpdate()
                 ->first();
 
             if (!$product) {
                 return new StockResult(
                     success: false,
-                    productId: $item->product_id,
+                    productId: $productId,
                     reason: 'Product no longer exists'
                 );
             }
 
-            if (!$product->manage_stock) {
+            if (!$product->tracksStock()) {
                 continue;
             }
 
-            if ($product->available_stock < $item->quantity) {
+            $quantity = $lines->sum('quantity');
+            if ($product->available_stock < $quantity) {
                 return new StockResult(
                     success: false,
                     productId: $product->id,
@@ -43,7 +46,11 @@ class OrderStockService
                 );
             }
 
-            $product->decrement('stock_quantity', $item->quantity);
+            $deductions[] = [$product, $quantity];
+        }
+
+        foreach ($deductions as [$product, $quantity]) {
+            $product->decrement('stock_quantity', $quantity);
         }
 
         return new StockResult(success: true);
