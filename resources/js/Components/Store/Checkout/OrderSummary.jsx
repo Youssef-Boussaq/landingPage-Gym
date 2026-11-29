@@ -1,3 +1,8 @@
+import {
+    amountUntilFreeShipping,
+    shippingFeeForSubtotal,
+} from '../../../utils/checkoutHelpers';
+
 export default function OrderSummary({ cart = [] }) {
     const subtotal = cart.reduce(
         (total, item) =>
@@ -6,9 +11,9 @@ export default function OrderSummary({ cart = [] }) {
         0
     );
 
-    const shipping = subtotal > 250 ? 0 : 35;
+    const shipping = shippingFeeForSubtotal(subtotal);
     const totalAmount = subtotal + shipping;
-    const amountForFreeShipping = 250 - subtotal;
+    const amountForFreeShipping = amountUntilFreeShipping(subtotal);
 
     return (
         <aside className="rounded-2xl border border-slate-200 bg-white p-6">

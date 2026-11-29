@@ -82,7 +82,7 @@ class CheckoutRequest extends FormRequest
             ],
 
             'customer_phone' => [
-                $identity->isGuest() ? 'required' : 'nullable',
+                'required',
                 'string',
                 'min:8',
                 'max:30',
@@ -102,10 +102,10 @@ class CheckoutRequest extends FormRequest
             ],
 
             'city' => [
-                'nullable',
-                'string',
-                'min:2',
-                'max:100',
+                'required',
+                'integer',
+                Rule::exists('ameex_cities', 'id')
+                    ->where('active', true),
             ],
 
             'shipping_postal_code' => [
@@ -196,6 +196,12 @@ class CheckoutRequest extends FormRequest
 
             'city.string' =>
                 'La ville doit être valide.',
+
+            'city.integer' =>
+                'Veuillez sélectionner une ville de livraison valide.',
+
+            'city.exists' =>
+                'La ville sélectionnée n\'est pas desservie.',
 
             'city.min' =>
                 'Le nom de la ville doit contenir au moins :min caractères.',

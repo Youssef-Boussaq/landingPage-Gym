@@ -59,7 +59,7 @@ export default function CustomerInformation({
 
                     <div>
                         <label className="mb-2 block text-sm font-medium">
-                            Email
+                            Email (optional)
                         </label>
 
                         <input

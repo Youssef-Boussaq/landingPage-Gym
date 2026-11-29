@@ -18,7 +18,7 @@ export default function useCheckout(checkoutMode = 'cart') {
 
         shipping_address: '',
         city: '',
-        postal_code: '',
+        shipping_postal_code: '',
 
         payment_method: 'stripe',
     });

@@ -12,6 +12,7 @@ import useCheckout from '../../../hooks/Store/Checkout/useCheckout';
 export default function CheckoutForm({
     isAuthenticated,
     user,
+    ameexCities = [],
     checkoutMode = 'cart',
 }) {
     const checkout = useCheckout(checkoutMode);
@@ -25,6 +26,7 @@ export default function CheckoutForm({
                 data={checkout.data}
                 setData={checkout.setData}
                 errors={checkout.errors}
+                ameexCities={ameexCities}
             />
 
             <ShippingInformation

@@ -4,6 +4,7 @@ namespace App\Services\Checkout;
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
+use App\Models\AmeexCity;
 use App\Models\Order;
 use Illuminate\Support\Str;
 
@@ -16,8 +17,12 @@ class OrderCreator
         ?int $userId,
         ?string $guestToken,
         string $customerName,
-        string $customerEmail,
+        ?string $customerEmail,
     ): Order {
+        $city = AmeexCity::query()
+            ->where('active', true)
+            ->findOrFail((int) $validated['city']);
+
         $order = Order::create([
             'user_id' => $userId,
             'guest_token' => $guestToken,
@@ -32,8 +37,8 @@ class OrderCreator
             'customer_email' => $customerEmail,
             'customer_phone' => $validated['customer_phone'],
             'shipping_address' => $validated['shipping_address'],
-            'city' => $validated['city'],
-            'postal_code' => $validated['postal_code'] ?? null,
+            'city' => $city->name,
+            'postal_code' => $validated['shipping_postal_code'] ?? null,
         ]);
 
         foreach ($cart as $item) {

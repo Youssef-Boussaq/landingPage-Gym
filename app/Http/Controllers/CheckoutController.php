@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Http\Requests\CheckoutRequest;
+use App\Models\AmeexCity;
 use App\Models\Order;
 use App\Services\Checkout\CheckoutService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
@@ -26,6 +27,15 @@ class CheckoutController extends Controller
 public function index(Request $request)
 {
     $mode = $request->input('mode', 'cart');
+    $ameexCities = AmeexCity::query()
+        ->where('active', true)
+        ->orderBy('name')
+        ->get()
+        ->map(fn ($city) => [
+            'id' => $city->id,
+            'name' => $city->name,
+        ])
+        ->values();
 
     /*
     |--------------------------------------------------------------------------
@@ -96,6 +106,7 @@ public function index(Request $request)
 
             'isAuthenticated' => auth()->check(),
             'user'            => auth()->user(),
+            'ameexCities'     => $ameexCities,
             'checkoutMode'    => 'buy_now',
         ]);
     }
@@ -130,6 +141,7 @@ public function index(Request $request)
 
         'isAuthenticated' => auth()->check(),
         'user'            => auth()->user(),
+        'ameexCities'     => $ameexCities,
         'checkoutMode'    => 'cart',
     ]);
 }

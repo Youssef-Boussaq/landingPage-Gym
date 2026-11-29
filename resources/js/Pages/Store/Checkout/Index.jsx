@@ -9,6 +9,7 @@ export default function Index({
     cart,
     isAuthenticated,
     user,
+    ameexCities = [],
     checkoutMode = 'cart',
 }) {
     return (
@@ -25,6 +26,7 @@ export default function Index({
                     <CheckoutForm
                         isAuthenticated={isAuthenticated}
                         user={user}
+                        ameexCities={ameexCities}
                         checkoutMode={checkoutMode}
                     />
 

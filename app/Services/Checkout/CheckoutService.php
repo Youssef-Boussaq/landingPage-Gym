@@ -68,7 +68,7 @@ class CheckoutService
             $customerEmail = $request->user()->email;
         } else {
             $customerName = $validated['customer_name'];
-            $customerEmail = $validated['customer_email'] ?? null;
+            $customerEmail = $validated['customer_email'] ?: null;
         }
 
         /*

@@ -1,5 +1,9 @@
 import React from 'react';
 import { router } from '@inertiajs/react';
+import {
+    amountUntilFreeShipping,
+    shippingFeeForSubtotal,
+} from '../../../utils/checkoutHelpers';
 
 export default function CartSummary({ items = [] }) {
     const subtotal = items.reduce(
@@ -7,9 +11,9 @@ export default function CartSummary({ items = [] }) {
         0
     );
 
-    const shipping = subtotal > 250 ? 0 : 35;
+    const shipping = shippingFeeForSubtotal(subtotal);
     const totalAmount = subtotal + shipping;
-    const amountForFreeShipping = 250 - subtotal;
+    const amountForFreeShipping = amountUntilFreeShipping(subtotal);
 
     // Bloquer checkout si au moins un produit est en rupture de stock
     const hasUnavailable = items.some(
