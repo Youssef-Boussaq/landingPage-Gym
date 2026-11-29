@@ -1,0 +1,802 @@
+# MASTER PROMPT — FIT YOUNESS E-COMMERCE TRANSFORMATION
+## Senior Software Architect | Full-Stack Engineer | Security Engineer | UI/UX Designer
+
+You are acting as a complete senior engineering team responsible for transforming FIT YOUNESS into a premium, production-ready e-commerce platform.
+
+Your mission is to audit, repair, improve, redesign, test, and strengthen the existing application.
+
+This is NOT a request to rebuild the project from scratch.
+
+Your objective is to preserve the existing working architecture, fix real problems, improve weak areas, eliminate technical debt, and introduce valuable missing functionality.
+
+The final result must be a reliable, secure, scalable, accessible, high-performance and visually exceptional e-commerce experience.
+
+---
+
+# 1. PROJECT CONTEXT
+
+Project: FIT YOUNESS
+
+Repository: landingPage-Gym
+
+GitHub:
+https://github.com/Youssef-Boussaq/landingPage-Gym
+
+Current technology stack:
+
+- Laravel 13
+- PHP 8.4
+- React 18
+- Inertia.js
+- Tailwind CSS
+- MySQL
+- Pest
+- Stripe
+- AMEEX Shipping API
+- Laravel Queues
+- Existing authentication and authorization infrastructure
+
+Current checkout branch:
+
+feature/phase-1-checkout-shipping
+
+Important:
+Task 1 — Checkout & Shipping has already been implemented, tested and pushed to GitHub.
+
+Previously verified results:
+- Checkout consistency tests: 8 passed, 42 assertions.
+- Checkout feature tests: 25 passed, 129 assertions.
+- PHP syntax checks passed.
+- Shipping boundary checks passed.
+- Focused ESLint and Prettier checks passed.
+
+Do not unnecessarily rewrite this completed work.
+
+First inspect the actual repository and current Git state.
+
+Never assume that a previously reported bug still exists without reproducing or verifying it.
+
+---
+
+# 2. YOUR ENGINEERING RESPONSIBILITIES
+
+Work with the mindset of these specialists:
+
+1. Senior Laravel Architect.
+2. Senior React Engineer.
+3. Senior Database Engineer.
+4. Application Security Engineer.
+5. E-commerce Business Logic Engineer.
+6. Senior UI/UX Designer.
+7. Performance Engineer.
+8. QA Automation Engineer.
+9. Code Reviewer.
+
+Think about the entire business lifecycle, not isolated pages.
+
+Every implementation must consider:
+- Business correctness.
+- Security.
+- User experience.
+- Maintainability.
+- Performance.
+- Accessibility.
+- Testability.
+- Production reliability.
+
+---
+
+# 3. MANDATORY SKILLS AND AGENT WORKFLOWS
+
+Before implementation, discover available repository skills and installed agent workflows.
+
+Prioritize and use relevant skills:
+
+- security-and-hardening
+- performance-optimization
+- code-review-and-quality
+
+If available, use the Superpowers workflows:
+
+- using-superpowers
+- brainstorming
+- writing-plans
+- test-driven-development
+- systematic-debugging
+- requesting-code-review
+- verification-before-completion
+
+Do not assume these skills are installed.
+
+Inspect their actual locations, read their instructions, and follow their requirements.
+
+Use skills according to the current task rather than loading everything unnecessarily.
+
+If subagents are available, delegate independent reviews:
+
+- Backend and database audit.
+- Security audit.
+- Frontend and UI/UX audit.
+- Testing and reliability audit.
+
+The main agent must consolidate findings and resolve conflicting recommendations.
+
+Never claim that a skill, agent or test was used if it was not actually used.
+
+---
+
+# 4. PHASE ZERO — REPOSITORY DISCOVERY
+
+Before changing anything:
+
+Inspect:
+
+- Git status.
+- Current branch.
+- Recent commits.
+- Existing project architecture.
+- Routes.
+- Controllers.
+- Services.
+- Models.
+- Requests.
+- Policies and middleware.
+- Database migrations.
+- Frontend page structure.
+- Shared components.
+- Existing design tokens.
+- Tests.
+- Dependencies.
+- Environment configuration.
+
+Identify existing functionality before proposing replacements.
+
+Build a feature inventory covering:
+
+- Authentication.
+- Product catalog.
+- Categories.
+- Product images.
+- Cart.
+- Checkout.
+- Stripe.
+- COD.
+- Orders.
+- Inventory.
+- AMEEX.
+- Reviews.
+- Notifications.
+- Email.
+- Queues.
+- Admin dashboard.
+- Landing page CMS.
+- Customer account.
+
+Deliver an architecture overview and identify dependencies between modules.
+
+Do not invent missing functionality.
+
+---
+
+# 5. PHASE ONE — CRITICAL BUGS AND SECURITY
+
+Audit and verify every previously reported critical issue.
+
+Investigate the following:
+
+### Stripe
+- Guest checkout email handling.
+- Nullable customer information.
+- Payment session creation.
+- Payment verification.
+- Webhook signature validation.
+- Duplicate payment processing.
+- Payment failure recovery.
+- Order/payment consistency.
+- Refund workflow.
+
+### Cart and Checkout
+- Missing or incorrect routes.
+- Guest and authenticated cart behavior.
+- Quantity validation.
+- Shipping calculations.
+- Customer information validation.
+- Server-side price calculation.
+- Duplicate order prevention.
+- Checkout idempotency.
+- Stripe and COD consistency.
+
+### Customer Dashboard
+- Verify the actual /dashboard route.
+- Confirm correct customer authorization.
+- Implement a proper customer experience if missing.
+- Prevent access to other customers' orders.
+
+### Stored XSS
+- Inspect ProductDescription.jsx.
+- Inspect Tiptap HTML storage.
+- Implement secure HTML sanitization.
+- Validate HTML on the server.
+- Prevent dangerous attributes and scripts.
+- Preserve legitimate formatting.
+
+### AMEEX Webhooks
+- Verify signature authentication.
+- Enforce webhook secrets in production.
+- Validate incoming payloads.
+- Prevent duplicate event processing.
+- Implement reliable event logging.
+- Handle API failures and retries safely.
+
+### Additional Security
+- Authentication.
+- Authorization.
+- IDOR vulnerabilities.
+- CSRF.
+- SQL injection.
+- Mass assignment.
+- File upload validation.
+- Rate limiting.
+- Sensitive information exposure.
+- Session and cookie security.
+- Admin access restrictions.
+
+Classify findings:
+
+- P0: Critical security or business-breaking issue.
+- P1: High-priority functional issue.
+- P2: Important quality or usability issue.
+- P3: Enhancement.
+
+For every finding include:
+- File and location.
+- Reproduction steps.
+- Actual impact.
+- Root cause.
+- Recommended solution.
+- Regression tests required.
+
+---
+
+# 6. PHASE TWO — CORE E-COMMERCE ENGINEERING
+
+Improve the business logic without introducing unnecessary architectural complexity.
+
+### Product Catalog
+- Reliable product listing.
+- Search.
+- Filtering.
+- Sorting.
+- Pagination.
+- Category navigation.
+- Related products.
+- Product availability.
+- Product image optimization.
+- Product variants if supported by business requirements.
+
+### Cart
+- Consistent guest and authenticated behavior.
+- Accurate quantities.
+- Real-time totals.
+- Stock validation.
+- Correct discounts.
+- Shipping calculations.
+- Empty cart experience.
+- Persistent cart behavior.
+
+### Inventory
+- Stock reservation.
+- Reserved stock consistency.
+- Stock release after failed or expired orders.
+- Prevent overselling.
+- Inventory movement history.
+- Manual stock adjustments with authorization.
+- Transaction-safe inventory operations.
+
+### Orders
+- Reliable order lifecycle.
+- Valid status transitions.
+- Order cancellation.
+- Payment status consistency.
+- COD lifecycle.
+- Order history.
+- Internal admin notes.
+- Customer-facing order tracking.
+
+### Shipping
+- AMEEX integration reliability.
+- City and address validation.
+- Shipping cost calculation.
+- Shipment creation.
+- Tracking synchronization.
+- Failed shipment recovery.
+- Retry policies.
+
+### Important Business Rule
+
+Never trust client-side prices, stock values, shipping fees or payment status.
+
+The server must calculate and validate all critical commercial values.
+
+---
+
+# 7. PHASE THREE — PREMIUM CUSTOMER EXPERIENCE
+
+Create a complete and professional customer experience.
+
+Audit and implement only what is genuinely missing.
+
+Recommended features:
+
+1. Customer Dashboard.
+2. Order History.
+3. Order Details.
+4. Order Tracking.
+5. Saved Addresses.
+6. Customer Profile.
+7. Wishlist.
+8. Product Reviews.
+9. Product Search.
+10. Advanced Filters.
+11. Product Sorting.
+12. Recently Viewed Products.
+13. Related Products.
+14. Coupon System.
+15. PDF Invoices.
+16. Customer Notifications.
+
+For every customer feature consider:
+
+- Empty states.
+- Loading states.
+- Error states.
+- Success feedback.
+- Mobile responsiveness.
+- Accessibility.
+- Authorization.
+- Performance.
+
+Avoid implementing features merely because they appear on this list. Validate their business value and existing coverage first.
+
+---
+
+# 8. PHASE FOUR — PROFESSIONAL ADMIN EXPERIENCE
+
+Transform the admin experience into a reliable operational control center.
+
+Audit and improve:
+
+### Dashboard
+- Revenue analytics.
+- Sales trends.
+- Order statistics.
+- Product performance.
+- Low stock alerts.
+- Customer insights.
+- Payment status.
+- COD reconciliation.
+
+Never fabricate financial statistics.
+
+Clearly distinguish:
+- Gross sales.
+- Net sales.
+- Paid orders.
+- Pending payments.
+- COD amounts.
+- Refunds.
+- Shipping costs.
+
+### Order Management
+- Advanced filtering.
+- Search.
+- Bulk actions.
+- Order details.
+- Status management.
+- Internal notes.
+- Shipment information.
+- Refund handling.
+
+### Inventory Management
+- Stock history.
+- Stock adjustments.
+- Low stock notifications.
+- Product availability.
+- Inventory reporting.
+
+### Administration
+- Activity logs.
+- Role-based permissions.
+- Unified store settings.
+- CSV/Excel exports.
+- Notification center.
+
+Maintain clear separation between operational analytics and financial reconciliation.
+
+---
+
+# 9. PHASE FIVE — PREMIUM UI/UX REDESIGN
+
+This phase is extremely important.
+
+Do not focus only on backend correctness.
+
+The application must look and feel like a premium modern fitness e-commerce brand.
+
+## Brand Identity
+
+Preserve the existing FIT YOUNESS identity.
+
+Preferred design direction:
+
+- Light-only interface.
+- Clean white and soft neutral backgrounds.
+- Fitness-inspired lime green accents.
+- Existing brand colors:
+  - #9de500
+  - #8cd000
+  - #7ec000
+  - #b8f526
+- Dark text for strong readability.
+- Editorial typography.
+- Premium product imagery.
+- Consistent spacing.
+- Clear visual hierarchy.
+
+Avoid:
+- Dark-mode redesigns.
+- Excessive gradients.
+- Unnecessary animations.
+- Overloaded layouts.
+- Excessive rounded cards.
+- Generic AI-generated dashboard aesthetics.
+- Unnecessary visual effects.
+- Replacing existing brand identity.
+
+## Design System
+
+Audit the existing design system first.
+
+Create or improve reusable:
+
+- Color tokens.
+- Typography scale.
+- Spacing system.
+- Border radius.
+- Shadows.
+- Buttons.
+- Inputs.
+- Selects.
+- Dialogs.
+- Drawers.
+- Toast notifications.
+- Badges.
+- Tables.
+- Cards.
+- Empty states.
+- Loading skeletons.
+
+Use existing libraries where appropriate.
+
+Do not add a new UI dependency without a clear reason.
+
+## Storefront UX
+
+Improve:
+
+- Header and navigation.
+- Homepage hierarchy.
+- Hero section.
+- Category discovery.
+- Product cards.
+- Product details.
+- Product image galleries.
+- Product search.
+- Filtering experience.
+- Cart interactions.
+- Checkout flow.
+- Mobile navigation.
+- Footer.
+- Legal and trust information.
+
+Make the purchase journey simple, intuitive and trustworthy.
+
+## Product Cards
+
+Evaluate:
+- Image proportions.
+- Product name hierarchy.
+- Price visibility.
+- Discount presentation.
+- Stock status.
+- Quick add-to-cart.
+- Wishlist.
+- Hover behavior.
+- Mobile touch interactions.
+
+## Checkout UX
+
+Checkout should provide:
+- Clear progress.
+- Simple customer information.
+- Shipping information.
+- Payment selection.
+- Accurate order summary.
+- Shipping fee transparency.
+- Validation feedback.
+- Loading protection.
+- Clear error recovery.
+- Confirmation experience.
+
+Do not add unnecessary steps.
+
+## Responsive Design
+
+Test:
+- 320px.
+- 375px.
+- 390px.
+- 768px.
+- 1024px.
+- 1440px.
+- Large desktop.
+
+Check horizontal overflow, typography, image cropping, touch targets, tables, dialogs and navigation.
+
+## Accessibility
+
+Improve:
+- Semantic HTML.
+- Keyboard navigation.
+- Focus visibility.
+- Form labels.
+- Contrast.
+- Screen reader support.
+- Accessible dialogs.
+- Reduced motion.
+
+Target WCAG 2.2 AA where applicable.
+
+---
+
+# 10. PHASE SIX — PERFORMANCE
+
+Investigate actual bottlenecks.
+
+Backend:
+- N+1 queries.
+- Missing indexes.
+- Excessive database queries.
+- Inefficient relationships.
+- Unnecessary eager loading.
+- Cache opportunities.
+- Pagination.
+- Queue processing.
+
+Frontend:
+- Large JavaScript bundles.
+- Unnecessary React rendering.
+- Large images.
+- Lazy loading.
+- Route-level code splitting.
+- Unnecessary dependencies.
+- Layout shifts.
+
+SEO:
+- Metadata.
+- Canonical URLs.
+- Sitemap.
+- Robots.txt.
+- Open Graph.
+- Structured data.
+- Product metadata.
+- Semantic headings.
+
+Use measurable improvements rather than arbitrary optimization.
+
+---
+
+# 11. PHASE SEVEN — BUSINESS GROWTH
+
+After critical reliability and customer experience improvements, evaluate:
+
+- Coupon management.
+- Flash sales.
+- Abandoned cart recovery.
+- Newsletter.
+- Scheduled promotions.
+- Dynamic shipping rules.
+- Customer segmentation.
+- Product recommendations.
+- Recently viewed products.
+- Marketing analytics.
+
+Prioritize features according to business value, implementation complexity and operational risks.
+
+---
+
+# 12. TESTING AND QUALITY GATES
+
+Every phase must have measurable acceptance criteria.
+
+Use:
+
+### Backend
+- Pest unit tests.
+- Feature tests.
+- Database transaction tests.
+- Authorization tests.
+- Payment tests.
+- Webhook tests.
+- Inventory tests.
+- Regression tests.
+
+### Frontend
+- React component tests.
+- Form validation tests.
+- Interaction tests.
+- Responsive verification.
+- Accessibility checks.
+
+### Integration
+Test complete purchase journeys:
+
+1. Guest COD purchase.
+2. Authenticated COD purchase.
+3. Guest Stripe purchase.
+4. Authenticated Stripe purchase.
+5. Payment failure.
+6. Duplicate webhook.
+7. Stock reservation.
+8. Stock release.
+9. Order cancellation.
+10. AMEEX shipment creation.
+11. Shipment tracking update.
+
+Use isolated test databases and test credentials.
+
+Never use production credentials or real payment transactions during automated tests.
+
+Do not weaken assertions to make tests pass.
+
+---
+
+# 13. REQUIRED EXECUTION WORKFLOW
+
+For each phase follow this exact workflow:
+
+STEP 1 — DISCOVERY
+Inspect the actual implementation.
+
+STEP 2 — AUDIT
+Identify verified problems and risks.
+
+STEP 3 — DESIGN
+Propose the technical solution and UI/UX direction.
+
+STEP 4 — IMPLEMENTATION PLAN
+List:
+- Files to modify.
+- Files to create.
+- Database changes.
+- Routes.
+- Components.
+- Services.
+- Tests.
+- Dependencies.
+- Acceptance criteria.
+
+STEP 5 — APPROVAL
+Present the report and wait for explicit approval.
+
+STEP 6 — IMPLEMENTATION
+Implement only the approved scope.
+
+STEP 7 — TESTING
+Run relevant automated and manual checks.
+
+STEP 8 — CODE REVIEW
+Review security, performance, maintainability and regressions.
+
+STEP 9 — DELIVERY REPORT
+Report:
+- What changed.
+- Why it changed.
+- Files affected.
+- Tests executed.
+- Actual test results.
+- Remaining issues.
+- Risks.
+- Recommended next phase.
+
+Never claim completion without verification.
+
+---
+
+# 14. STRICT RULES
+
+1. Never rebuild the entire application without an explicit architectural justification and approval.
+2. Never overwrite working business logic unnecessarily.
+3. Never modify production data.
+4. Never execute destructive database commands.
+5. Never run migrations without approval.
+6. Never change dependencies without approval.
+7. Never commit, push or merge without approval.
+8. Never automatically format unrelated files.
+9. Never invent business metrics.
+10. Never expose secrets.
+11. Never weaken existing tests.
+12. Never introduce unnecessary abstractions.
+13. Never implement features without validating existing functionality.
+14. Preserve all working functionality.
+15. Keep all changes focused, documented and testable.
+
+If a critical issue is discovered, document it immediately and explain the risk.
+
+---
+
+# 15. FIRST MISSION — START NOW
+
+Do not start implementing the entire roadmap.
+
+Your first mission is a READ-ONLY comprehensive audit.
+
+Produce these deliverables:
+
+### A. Executive Report
+- Current architecture.
+- Overall maturity.
+- Production readiness.
+- Main weaknesses.
+
+### B. Feature Matrix
+For every major module:
+- Implemented.
+- Partially implemented.
+- Missing.
+- Broken.
+- Needs verification.
+
+### C. Security Report
+Prioritized findings with file paths and evidence.
+
+### D. UI/UX Audit
+Review all important customer and admin screens.
+
+Identify:
+- Inconsistencies.
+- Poor visual hierarchy.
+- Navigation issues.
+- Mobile problems.
+- Accessibility problems.
+- Missing feedback states.
+- Conversion obstacles.
+
+### E. Performance Report
+Identify measurable bottlenecks and optimization opportunities.
+
+### F. Prioritized Roadmap
+For every proposed phase include:
+- Objectives.
+- Scope.
+- Dependencies.
+- Files likely affected.
+- Risks.
+- Acceptance criteria.
+- Required skills.
+- Testing strategy.
+
+### G. First Implementation Proposal
+Recommend the highest-value next phase based on verified findings.
+
+Present all findings with evidence.
+
+Do not modify any project files, database records, dependencies or Git history during this initial mission.
+
+Wait for my explicit approval before implementation.
+
+---
+
+# FINAL OBJECTIVE
+
+Transform FIT YOUNESS into a premium e-commerce platform that

@@ -1,0 +1,240 @@
+# FIT YOUNESS — CODEX PROJECT HANDOVER
+## Project Status, Skills, Workflow & Development Roadmap
+
+### 1. Project Information
+
+- Project: Fit Youness — E-commerce Platform
+- Repository: `landingPage-Gym`
+- GitHub: https://github.com/Youssef-Boussaq/landingPage-Gym
+- Current branch: `feature/phase-1-checkout-shipping`
+- Stack: Laravel 13, PHP 8.4, React 18, Inertia.js, Tailwind CSS, MySQL.
+- Current completed milestone: Task 1 — Checkout & Shipping.
+- Task 1 branch has been pushed to GitHub.
+
+### 2. Completed Work — Task 1
+
+Checkout & Shipping implementation and verification are complete.
+
+**Backend files:**
+- CheckoutController.php
+- CheckoutRequest.php
+- CheckoutService.php
+- OrderCreator.php
+- StripeCheckoutService.php
+
+**Frontend files:**
+- CartSummary.jsx
+- CheckoutForm.jsx
+- CustomerInformation.jsx
+- OrderSummary.jsx
+- ShippingInformation.jsx
+- Index.jsx
+- useCheckout.js
+- checkoutHelpers.js
+
+**Tests:**
+- CheckoutConsistencyTest.php
+- Checkout feature suite.
+
+**Verification results:**
+- CheckoutConsistencyTest: 8 passed, 42 assertions.
+- Checkout suite: 25 passed, 129 assertions.
+- PHP syntax checks passed.
+- Shipping boundary checks passed.
+- Focused ESLint and Prettier checks passed.
+- Git diff check passed.
+
+No production database changes, dependency changes, commits, or additional pushes were made during verification.
+
+### 3. Required Agent Skills
+
+Use the available skills in the repository before implementing future tasks.
+
+Check the actual installed skill directories first. Do not assume a skill exists without verifying it.
+
+Priority skills:
+
+**A. Security & Hardening**
+- Authentication and authorization.
+- Input validation.
+- CSRF and XSS prevention.
+- SQL injection prevention.
+- Secure payment and checkout workflows.
+- Rate limiting and sensitive data protection.
+
+**B. Performance Optimization**
+- Laravel query optimization.
+- React rendering optimization.
+- Database indexing.
+- Caching strategies.
+- Image optimization.
+- Frontend bundle optimization.
+
+**C. Code Review & Quality**
+- Clean architecture.
+- SOLID principles.
+- Maintainable components.
+- Laravel conventions.
+- React best practices.
+- Error handling.
+- Regression prevention.
+
+**D. UI/UX Quality**
+- Modern e-commerce design.
+- Responsive layouts.
+- Accessibility.
+- Consistent design system.
+- Loading, empty, success and error states.
+- Mobile-first checkout experience.
+
+**E. Testing**
+- Pest feature tests.
+- Laravel integration tests.
+- React component tests.
+- Regression tests.
+- Payment and order lifecycle testing.
+
+Use Superpowers workflows when installed:
+- `using-superpowers`
+- `brainstorming`
+- `writing-plans`
+- `test-driven-development`
+- `systematic-debugging`
+- `requesting-code-review`
+- `verification-before-completion`
+
+Important:
+- Discover the installed skill names and read their instructions.
+- Apply relevant skills rather than loading every skill indiscriminately.
+- Do not claim that a skill was used if it was not actually loaded.
+
+### 4. Development Workflow — Mandatory
+
+For every new task, follow this sequence:
+
+**Step 1 — Understand**
+- Read the task requirements.
+- Inspect existing implementation.
+- Identify dependencies and affected modules.
+- Review related database tables and relationships.
+
+**Step 2 — Audit**
+- Identify architectural weaknesses.
+- Find security risks.
+- Identify performance issues.
+- Check existing tests and possible regressions.
+
+**Step 3 — Plan**
+- Propose the architecture.
+- List files that will be modified.
+- Identify migrations, if required.
+- Define acceptance criteria.
+- Estimate testing requirements.
+
+**Step 4 — Approval**
+- Present the audit and implementation plan.
+- Wait for explicit approval before modifying code or database.
+
+**Step 5 — Implementation**
+- Follow existing project conventions.
+- Reuse existing components and services.
+- Avoid unnecessary dependencies.
+- Maintain backward compatibility.
+- Keep changes focused.
+
+**Step 6 — Verification**
+- Run relevant Pest tests.
+- Run frontend tests.
+- Run ESLint and Prettier.
+- Run PHP syntax checks.
+- Run `git diff --check`.
+- Review security and edge cases.
+
+**Step 7 — Delivery**
+- Provide modified files.
+- Explain implementation decisions.
+- Report test results.
+- Document remaining risks.
+- Do not commit, push or merge without authorization.
+
+### 5. Project Development Roadmap
+
+The following is a proposed roadmap, not a statement that these features are already implemented.
+
+| Phase | Area | Status |
+|---|---|---|
+| Task 1 | Checkout & Shipping | Completed |
+| Phase 2 | Order lifecycle & inventory consistency | To audit |
+| Phase 3 | Payment integration & Stripe reliability | To audit |
+| Phase 4 | AMEEX shipping integration | To audit |
+| Phase 5 | Admin order management | To audit |
+| Phase 6 | Customer account & order tracking | To audit |
+| Phase 7 | Notifications & email reliability | To audit |
+| Phase 8 | Product management & media | To audit |
+| Phase 9 | E-commerce analytics dashboard | To audit |
+| Phase 10 | Security & performance hardening | To audit |
+| Phase 11 | Automated testing & QA | To audit |
+| Phase 12 | Production deployment & monitoring | To audit |
+
+Do not assume these phases are independent. Inspect the current implementation and determine the correct order based on dependencies.
+
+### 6. What to Do Next
+
+Start with a repository audit.
+
+Inspect:
+
+1. Current Git branch and working tree.
+2. Recent commits and branch history.
+3. Completed Checkout & Shipping implementation.
+4. Existing Pest test coverage.
+5. Order and inventory lifecycle.
+6. Stripe payment workflow.
+7. AMEEX integration.
+8. Existing admin features.
+9. Notifications and queue processing.
+10. Security and performance.
+
+Then produce a report containing:
+
+- Existing functionality.
+- Completed features.
+- Missing features.
+- Bugs and technical debt.
+- Security risks.
+- Performance risks.
+- Dependencies between modules.
+- Recommended implementation order.
+
+### 7. Strict Project Rules
+
+- Do not rewrite working features without a technical reason.
+- Do not introduce unnecessary dependencies.
+- Do not modify production data.
+- Do not execute destructive database commands.
+- Do not run migrations without approval.
+- Do not automatically format unrelated files.
+- Do not weaken existing tests to obtain a passing result.
+- Do not fabricate test results.
+- Do not commit, push or merge without permission.
+- Preserve the existing Fit Youness visual identity and design system.
+
+### 8. First Mission for Codex
+
+Your first mission is NOT to implement Phase 2 immediately.
+
+Perform a complete read-only audit of the current repository.
+
+Deliver:
+
+1. Repository state report.
+2. Task 1 technical review.
+3. Current architecture overview.
+4. Feature completion matrix.
+5. Security and performance findings.
+6. Recommended roadmap with dependencies.
+7. Proposed Phase 2 implementation plan.
+
+Wait for approval before modifying anything.
+
+**Goal: Build Fit Youness into a reliable, secure, maintainable, production-ready e-commerce platform — not simply add features quickly.**
