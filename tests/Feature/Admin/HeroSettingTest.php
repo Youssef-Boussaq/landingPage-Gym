@@ -232,3 +232,16 @@ test('admins can configure coach quote and toggle goal selector', function () {
             ->where('heroConfig.showTrustStrip', true)
         );
 });
+
+test('the public page and admin editor share one hero after the auto-increment sequence has advanced', function () {
+    $previous = HeroSetting::forceCreate(['id' => 62000]);
+    $previous->delete();
+
+    $this->get(route('home'))->assertOk();
+    $this->actingAs(User::factory()->admin()->create())
+        ->get(route('admin.hero.edit'))
+        ->assertOk();
+
+    $this->assertDatabaseCount('hero_settings', 1);
+    $this->assertDatabaseHas('hero_settings', ['id' => 1]);
+});

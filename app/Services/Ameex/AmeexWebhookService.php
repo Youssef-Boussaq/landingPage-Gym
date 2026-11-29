@@ -22,11 +22,9 @@ class AmeexWebhookService
 
     public function handle(Request $request): void
     {
-        $payload = $this->normalizePayload(
-            $request
-        );
+        $this->verifySignature($request);
 
-        $this->verifySignature(
+        $payload = $this->normalizePayload(
             $request
         );
 
@@ -40,6 +38,10 @@ class AmeexWebhookService
             throw new RuntimeException(
                 "Aucun colis AMEEX trouvé pour le parcel_code : {$parcelCode}"
             );
+        }
+
+        if ((bool) $shipment->sandbox !== $payload['sandbox']) {
+            return;
         }
 
         DB::transaction(function () use (
@@ -223,14 +225,8 @@ class AmeexWebhookService
             'services.ameex.webhook_secret'
         );
 
-        /*
-         * If no webhook secret is configured,
-         * signature verification is skipped.
-         *
-         * For production, configure the secret.
-         */
-        if (!$secret) {
-            return;
+        if (!is_string($secret) || trim($secret) === '') {
+            abort(503, 'AMEEX webhook is unavailable.');
         }
 
         $signature = $request->header(
@@ -238,9 +234,7 @@ class AmeexWebhookService
         );
 
         if (!$signature) {
-            throw new RuntimeException(
-                'AMEEX webhook signature is missing.'
-            );
+            abort(403, 'Invalid AMEEX webhook signature.');
         }
 
         /*
@@ -272,9 +266,7 @@ class AmeexWebhookService
             !$timestamp ||
             !$receivedSignature
         ) {
-            throw new RuntimeException(
-                'AMEEX webhook signature format is invalid.'
-            );
+            abort(403, 'Invalid AMEEX webhook signature.');
         }
 
         $signedPayload =
@@ -292,9 +284,7 @@ class AmeexWebhookService
                 $receivedSignature
             )
         ) {
-            throw new RuntimeException(
-                'AMEEX webhook signature is invalid.'
-            );
+            abort(403, 'Invalid AMEEX webhook signature.');
         }
     }
 

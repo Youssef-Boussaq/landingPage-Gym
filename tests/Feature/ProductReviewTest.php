@@ -230,6 +230,8 @@ test('public product page only displays approved reviews', function () {
     $response->assertInertia(fn (Assert $page) => $page
         ->component('Store/Products/Show')
         ->has('product.reviews', 1)
+        ->missing('product.approved_reviews')
+        ->missing('product.reviews.0.reviewer_email')
         ->where('product.reviews.0.content', 'Avis approuvé visible')
         ->where('product.reviews_count', 1)
     );

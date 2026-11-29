@@ -236,7 +236,7 @@ public function index(Request $request)
     |--------------------------------------------------------------------------
     */
 
-    if ($isStripe && $order->status !== OrderStatus::PAID) {
+    if ($isStripe && $order->payment_status !== PaymentStatus::PAID) {
         return Inertia::render('Store/Checkout/Success', [
             'order'          => $order->load(['items.product.primaryImage']),
             'paymentPending' => true,
@@ -295,7 +295,7 @@ public function index(Request $request)
         |--------------------------------------------------------------------------
         */
 
-        if ($order->status !== OrderStatus::PAID) {
+        if ($order->payment_status !== PaymentStatus::PAID) {
             return response()->json([
                 'message' => 'Order is not paid.',
             ], 422);
@@ -326,7 +326,7 @@ public function index(Request $request)
     $this->authorize('view', $order);
 
     return response()->json([
-        'paid' => $order->status === OrderStatus::PAID,
+        'paid' => $order->payment_status === PaymentStatus::PAID,
         'status' => $order->status->value,
         'payment_status' => $order->payment_status->value,
     ]);

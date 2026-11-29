@@ -1,10 +1,20 @@
-const SHIPPING_THRESHOLD = 250;
-const FIRST_FREE_SHIPPING_SUBTOTAL = 250.01;
+const SHIPPING_THRESHOLD_IN_CENTIMES = 25_000;
+
+function toCentimes(amount) {
+    return Math.round(Number(amount) * 100);
+}
+
+export function subtotalForItems(items) {
+    return items.reduce(
+        (total, item) => total + toCentimes(item.price ?? 0) * Number(item.quantity ?? 0),
+        0,
+    ) / 100;
+}
 
 export function shippingFeeForSubtotal(subtotal) {
-    return Number(subtotal) > SHIPPING_THRESHOLD ? 0 : 35;
+    return toCentimes(subtotal) > SHIPPING_THRESHOLD_IN_CENTIMES ? 0 : 35;
 }
 
 export function amountUntilFreeShipping(subtotal) {
-    return Math.max(0, FIRST_FREE_SHIPPING_SUBTOTAL - Number(subtotal));
+    return Math.max(0, SHIPPING_THRESHOLD_IN_CENTIMES + 1 - toCentimes(subtotal)) / 100;
 }

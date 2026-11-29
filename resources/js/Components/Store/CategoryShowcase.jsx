@@ -280,7 +280,7 @@ export default function CategoryShowcase({
                                     CTA
                                 ================================================== */}
                                 <a
-                                    href={`/store/category/${category.slug}`}
+                                    href={route('store.index', { category: category.slug })}
                                     className="
                                         group/cta
 
@@ -418,7 +418,7 @@ export default function CategoryShowcase({
                         </div>
 
                         <a
-                            href={`/store/category/${category.slug}`}
+                            href={route('store.index', { category: category.slug })}
                             className="
                                 group
                                 hidden

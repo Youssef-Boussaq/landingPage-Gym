@@ -1,6 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import Navbar from '@/Components/Nafication/Navbar';
-import Header from '@/Components/Landing/Header';
+import Header from '@/Components/Landing/header';
 import MobileHeader from '@/Components/Landing/MobileHeader';
 
 import CartDrawer from '@/Components/Store/Cart/CartDrawer';

@@ -56,6 +56,7 @@ export default function ShippingInformation({
                         <select
                             value={data.city}
                             required
+                            disabled={ameexCities.length === 0}
                             aria-invalid={Boolean(errors?.city)}
                             onChange={(event) =>
                                 setData('city', event.target.value)
@@ -69,6 +70,11 @@ export default function ShippingInformation({
                                 </option>
                             ))}
                         </select>
+                        {ameexCities.length === 0 && (
+                            <span role="status" className="mt-1 block text-sm text-slate-600">
+                                Delivery cities are unavailable. Refresh the page to try again.
+                            </span>
+                        )}
                         {errors?.city && (
                             <p className="mt-1 text-sm text-red-500">
                                 {errors.city}

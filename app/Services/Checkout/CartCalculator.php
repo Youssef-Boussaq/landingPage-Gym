@@ -18,7 +18,7 @@ class CartCalculator
             ->get()
             ->keyBy('id');
 
-        $subtotal = 0;
+        $subtotalInCentimes = 0;
 
         foreach ($cart as $item) {
             $product = $products->get($item['id']);
@@ -56,16 +56,16 @@ class CartCalculator
 
             $unitPrice = $product->sale_price ?? $product->price;
 
-            $subtotal += (float) $unitPrice * $quantity;
+            $subtotalInCentimes += (int) round((float) $unitPrice * 100) * $quantity;
         }
 
-        $shippingFee = $subtotal > 250 ? 0 : 35;
+        $shippingFee = $subtotalInCentimes > 25_000 ? 0 : 35;
 
         return [
             'products' => $products,
-            'subtotal' => $subtotal,
+            'subtotal' => $subtotalInCentimes / 100.0,
             'shipping_fee' => $shippingFee,
-            'total' => $subtotal + $shippingFee,
+            'total' => ($subtotalInCentimes + $shippingFee * 100) / 100.0,
         ];
     }
 }

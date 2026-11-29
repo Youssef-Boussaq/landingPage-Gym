@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class HeroSetting extends Model
 {
     protected $fillable = [
+        'id',
         'badge',
         'title_line1',
         'title_highlight',

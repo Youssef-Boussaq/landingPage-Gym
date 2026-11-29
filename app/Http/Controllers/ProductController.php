@@ -274,7 +274,7 @@ class ProductController extends Controller
             ];
         })->values();
 
-        $productData = $product->toArray();
+        $productData = $product->withoutRelation('approvedReviews')->toArray();
         $productData['reviews'] = $reviews;
         $productData['review_stats'] = $reviewStats;
         $productData['average_rating'] = $reviewStats['average_rating'];

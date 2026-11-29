@@ -80,6 +80,20 @@ test('shipping is free at a 250.01 DH subtotal', function () {
         ->and($calculation['total'])->toBe(250.01);
 });
 
+test('mixed decimal prices totaling 250 DH still incur shipping', function () {
+    $first = checkoutConsistencyProduct(32.13);
+    $second = checkoutConsistencyProduct(153.61);
+
+    $calculation = app(CartCalculator::class)->calculate([
+        ['id' => $first->id, 'quantity' => 3],
+        ['id' => $second->id, 'quantity' => 1],
+    ]);
+
+    expect($calculation['subtotal'])->toBe(250.0)
+        ->and($calculation['shipping_fee'])->toBe(35)
+        ->and($calculation['total'])->toBe(285.0);
+});
+
 test('checkout page offers only active AMEEX cities', function () {
     $response = $this->withSession([
         'cart' => [[
@@ -97,6 +111,16 @@ test('checkout page offers only active AMEEX cities', function () {
         ->where('ameexCities.0.id', $this->activeCity->id)
         ->where('ameexCities.0.name', 'Casablanca')
     );
+});
+
+test('empty checkout returns to the storefront cart page', function () {
+    $this->get(route('checkout.index'))->assertRedirect(route('store.cart.index'));
+
+    $this->get(route('store.cart.index'))->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('Store/Cart/Index')
+            ->has('cart', 0)
+        );
 });
 
 test('guest COD checkout succeeds without an email and persists the selected city and postal code', function () {

@@ -27,13 +27,13 @@ test('stripe polling status endpoint returns pending payment status for authenti
         ]);
 });
 
-test('stripe polling status endpoint returns paid status for guest owner once webhook marks order paid', function () {
+test('stripe polling reports a paid guest order after fulfillment has started', function () {
     $guestToken = (string) Str::uuid();
     $order = Order::factory()->create([
         'user_id' => null,
         'guest_token' => $guestToken,
         'payment_method' => 'stripe',
-        'status' => OrderStatus::PAID,
+        'status' => OrderStatus::PROCESSING,
         'payment_status' => PaymentStatus::PAID,
     ]);
 
@@ -44,7 +44,7 @@ test('stripe polling status endpoint returns paid status for guest owner once we
     $response->assertOk()
         ->assertExactJson([
             'paid' => true,
-            'status' => 'paid',
+            'status' => 'processing',
             'payment_status' => 'paid',
         ]);
 });

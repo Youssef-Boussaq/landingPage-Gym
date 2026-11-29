@@ -3,13 +3,11 @@ import { router } from '@inertiajs/react';
 import {
     amountUntilFreeShipping,
     shippingFeeForSubtotal,
+    subtotalForItems,
 } from '../../../utils/checkoutHelpers';
 
 export default function CartSummary({ items = [] }) {
-    const subtotal = items.reduce(
-        (total, item) => total + Number(item.price) * Number(item.quantity),
-        0
-    );
+    const subtotal = subtotalForItems(items);
 
     const shipping = shippingFeeForSubtotal(subtotal);
     const totalAmount = subtotal + shipping;
@@ -26,10 +24,10 @@ export default function CartSummary({ items = [] }) {
             <div className="mb-5 rounded-xl border border-slate-100 bg-slate-50 p-4">
                 <div className="flex items-center gap-3">
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-xl shadow-sm">
-                        {subtotal > 250 ? '🎉' : '🚚'}
+                        {shipping === 0 ? '🎉' : '🚚'}
                     </div>
                     <div className="flex-1">
-                        {subtotal > 250 ? (
+                        {shipping === 0 ? (
                             <p className="font-bold text-green-600">
                                 Livraison gratuite offerte !
                             </p>

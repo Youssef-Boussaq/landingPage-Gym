@@ -26,13 +26,13 @@ export default function CheckoutForm({
                 data={checkout.data}
                 setData={checkout.setData}
                 errors={checkout.errors}
-                ameexCities={ameexCities}
             />
 
             <ShippingInformation
                 data={checkout.data}
                 setData={checkout.setData}
                 errors={checkout.errors}
+                ameexCities={ameexCities}
             />
 
             <PaymentMethod
@@ -48,6 +48,7 @@ export default function CheckoutForm({
 
             <CheckoutSubmit
                 processing={checkout.processing}
+                unavailable={ameexCities.length === 0}
             />
 
         </form>
